@@ -146,7 +146,7 @@ Create `src/modules/tour/overlay.tsx`:
 
 import React from "react";
 import { useTheme } from "@omerdlw/base-framework/theme";
-import { Button } from "@omerdlw/base-framework/ui";
+import { ThemeButton as Button } from "@omerdlw/base-framework/theme";
 import { useTour } from "./context";
 import { tourTheme } from "./constants";
 

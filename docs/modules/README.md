@@ -163,7 +163,7 @@ Every page follows this skeleton (omit sections that do not apply). Keep it **ve
 src/app ─┐
 src/features ─┼─▶ @omerdlw/base-framework/<module> ──▶ @omerdlw/base-framework/kernel ──▶ @omerdlw/base-framework/{utils,hooks,events,result}
 src/core/provider.tsx ┘         │
-                               └──▶ @omerdlw/base-framework/ui, @omerdlw/base-framework/theme
+                               └──▶ @omerdlw/base-framework/theme
 ```
 
 Modules are installed by `CoreProvider` from the list the app passes; orchestration drives modules through their `defineModule` definitions and never imports them.

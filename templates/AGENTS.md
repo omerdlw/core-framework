@@ -11,7 +11,7 @@
 - **Core Framework:** `@omerdlw/base-framework` (Microkernel & Declarative UI Modules)
 - **Styling:** Tailwind CSS v4 (the app owns every token and utility; the framework ships no CSS)
 - **Motion:** Motion (v13) with hardware GPU acceleration (`translate3d`, `scale`). Framework modules ship no animation of their own: the dock, modal, toast, context-menu and background motion lives in this app's theme files (`motion` next to `slots`), with tempo and vocabulary from `defineMotion`. Change module animation there, never in the framework.
-- **Icons:** `@iconify-icon/react` via `<Icon icon="solar:..." />`
+- **Icons:** the app's own `<Icon icon="solar:..." />`; the framework's modules draw with it through `ThemeProvider` `components` and name their icons by key (`icons`)
 
 ---
 
@@ -123,9 +123,10 @@ Always import from the exact subpaths exposed by `@omerdlw/base-framework`:
 | `useModal`, `useModalContext`          | `@omerdlw/base-framework/modal`        |
 | `useAmbientTheme`                      | `@omerdlw/base-framework/ambient`      |
 | `report`, `createStore`                | `@omerdlw/base-framework/utils`        |
-| `cn`, `defineUi`                       | `@omerdlw/base-framework/recipes`      |
+| `cn`, `defineRecipe`, `splitVariants`  | `@omerdlw/base-framework/recipes`      |
+| `ThemeProvider`, `defineTheme`         | `@omerdlw/base-framework/theme`        |
 | `useClickOutside`, `useGlobalEvent`    | `@omerdlw/base-framework/hooks`        |
-| `Button`, `Icon`, `Spinner`, `Tooltip` | `@omerdlw/base-framework/ui`           |
+| `Button`, `Icon`, `Spinner`, `Tooltip` | the app's own `src/design/components`  |
 
 ### Rule 5: Modals and Surfaces Must Be Declared or Scoped
 

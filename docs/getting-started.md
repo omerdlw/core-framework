@@ -20,7 +20,7 @@ Before installing `@omerdlw/base-framework`, verify your environment:
 Install `@omerdlw/base-framework` alongside its required peer dependencies:
 
 ```bash
-npm install @omerdlw/base-framework motion @iconify-icon/react tailwind-merge
+npm install @omerdlw/base-framework motion tailwind-merge
 ```
 
 ### Peer Dependencies Breakdown
@@ -28,14 +28,13 @@ npm install @omerdlw/base-framework motion @iconify-icon/react tailwind-merge
 | Package               | Purpose in Base Framework                                                         |
 | :-------------------- | :-------------------------------------------------------------------------------- |
 | `motion` (`>=12.0.0`) | Hardware GPU-accelerated motion presets (`translate3d`, `scale`, spring physics). |
-| `@iconify-icon/react` | Unified SVG-free icon rendering via `<Icon icon="solar:..." />`.                  |
 | `tailwind-merge`      | Conflict resolution behind `cn()` class merging.                                  |
 
 ---
 
 ## 3. Styling
 
-The framework ships no CSS and no class names: Tailwind has nothing to scan in the package. Every class lives in your app, in your module themes ([theming.md](./theming.md)) and your `defineUi` ([design.md](./design.md)), so Tailwind finds it in your own sources. Your stylesheet is entirely yours:
+The framework ships no CSS and no class names: Tailwind has nothing to scan in the package. Every class lives in your app, in your module themes ([theming.md](./theming.md)) and in your own components ([design.md](./design.md)), so Tailwind finds it in your own sources. Your stylesheet is entirely yours:
 
 ```css
 /* src/app/globals.css */
@@ -125,7 +124,7 @@ Create `src/app/page.tsx`:
 "use client";
 
 import { usePage } from "@omerdlw/base-framework/kernel";
-import { Button, Icon } from "@omerdlw/base-framework/ui";
+import { Button, Icon } from "@/design/components"; // your own components
 
 export default function HomePage() {
   const page = usePage({
@@ -180,7 +179,6 @@ export default function HomePage() {
 | `@omerdlw/base-framework/result`   | Functional error handling                   | `Result<T, E>`, `ok()`, `err()`, `isResult()`, `createSafeAction()`                                                         |
 | `@omerdlw/base-framework/events`   | Cross-cutting event bus                     | `globalEvents`, `EVENT_TYPES`, `FrameworkEventMap`                                                                          |
 | `@omerdlw/base-framework/theme`    | Declarative theme engine (slots and motion) | `defineThemeSpec()`, `defineTheme()`, `ThemeProvider`, `useTheme()`, `useModuleMotion()`, `useMotionTokens()`               |
-| `@omerdlw/base-framework/ui`       | Unstyled components your `defineUi` styles  | `Button`, `Icon`, `Select`, `Carousel`, `UiProvider`, …                                                                     |
 | `@omerdlw/base-framework/hooks`    | Universal React hooks                       | `useStore()`, `useClickOutside()`, `useGlobalEvent()`, `useRequiredContext()`                                               |
 | `@omerdlw/base-framework/utils`    | Pure runtime utilities                      | `clamp()`, `debounce()`, `throttle()`, `createStore()`, `createScheduler()`, `report()`, `defineMotion()`, `gpuTransform()` |
 | `@omerdlw/base-framework/error`    | Isolated error boundaries                   | `GlobalError`, `ModuleError`, `UserError`, `toUserMessage()`                                                                |

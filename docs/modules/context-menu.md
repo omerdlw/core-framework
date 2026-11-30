@@ -244,6 +244,6 @@ No classes or colors in the module, except the pointer-following `left/top/posit
 
 ## 9. Dependencies
 
-- **Uses:** `@omerdlw/base-framework/kernel` (`defineModule`, `useModuleRegistration`, `useRegistryEntries`, `useModuleState`), `@omerdlw/base-framework/utils`, `@omerdlw/base-framework/hooks`, `@omerdlw/base-framework/ui` (`Icon`), `@omerdlw/base-framework/theme`, `next/navigation`, `motion/react`.
+- **Uses:** `@omerdlw/base-framework/kernel` (`defineModule`, `useModuleRegistration`, `useRegistryEntries`, `useModuleState`), `@omerdlw/base-framework/utils`, `@omerdlw/base-framework/hooks`, `@omerdlw/base-framework/theme` (`ThemeIcon`), `@omerdlw/base-framework/theme`, `next/navigation`, `motion/react`.
 - **Peer:** `dock` — read with `useModuleState("dock", selectDockPageCard, null)`; works (without a default header) when the dock is not installed.
 - **Used by:** `src/core/provider.tsx` (installs it), `page.modules.contextMenu`, and features that register menus.

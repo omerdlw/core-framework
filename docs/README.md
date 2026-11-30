@@ -35,8 +35,7 @@ Foundational Libraries & Primitives:
   ├─ @omerdlw/base-framework/theme     (Theme engine: defineThemeSpec, defineTheme, ThemeProvider, useTheme)
   ├─ @omerdlw/base-framework/result    (Functional Result<T, E> error handling: ok, err, createSafeAction)
   ├─ @omerdlw/base-framework/events    (Cross-cutting decoupled event bus: globalEvents, EVENT_TYPES)
-  ├─ @omerdlw/base-framework/ui        (Unstyled components your app gives a look: Button, Input, Select, Switch, Checkbox, SegmentedControl, Carousel, …)
-  ├─ @omerdlw/base-framework/recipes (Server-safe defineUi, recipes, cn, createCn, ANATOMY)
+  ├─ @omerdlw/base-framework/recipes (Server-safe defineRecipe, splitVariants, cn, createCn)
   ├─ @omerdlw/base-framework/hooks     (useStore, useGlobalEvent, useClickOutside, useRequiredContext)
   ├─ @omerdlw/base-framework/utils     (clamp, debounce, throttle, createStore, createScheduler, report)
   └─ @omerdlw/base-framework/error     (GlobalError, ModuleError, UserError, toUserMessage)
@@ -50,16 +49,16 @@ Whether you are a software architect or an AI Pair Programmer (Antigravity, Curs
 
 ### 2.1 General Architecture Guides
 
-| Document                                                       | Primary Audience       | Scope & Contents                                                                                                                     |
-| :------------------------------------------------------------- | :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| **[`getting-started.md`](./getting-started.md)**               | All Developers         | Step-by-step Next.js 16 installation, Tailwind CSS v4 `@source` configuration, and root layout setup.                                |
-| **[`architecture-and-rules.md`](./architecture-and-rules.md)** | Architects & Agents    | The package layer hierarchy, 10 inviolable rules, import boundaries, decision tree, anti-patterns.                                   |
-| **[`design.md`](./design.md)**                                 | Designers & Developers | The component library: `defineUi()`, recipes and overrides, `<UiProvider>`, tokens stylesheet, every component's parts and variants. |
-| **[`theming.md`](./theming.md)**                               | Designers & Developers | Visual customization guide: `defineThemeSpec()`, `defineTheme()`, `<ThemeProvider>`, and slot reference.                             |
-| **[`custom-modules.md`](./custom-modules.md)**                 | Advanced Developers    | Authoring custom modules via `defineModule()`, topological dependencies, and `usePage()` augmentation.                               |
-| **[`core-engine.md`](./core-engine.md)**                       | Developers & Agents    | `CoreProvider`, Theme engine, Event bus, Motion retiming, Pure utils, scheduler, and reactive stores.                                |
-| **[`testing.md`](./testing.md)**                               | Developers & QA        | Running the test suite, `happy-dom` harness (`renderHook`, `Themed`), and downstream component testing.                              |
-| **[`templates/AGENTS.md`](../templates/AGENTS.md)**            | AI Agents & Tech Leads | **Drop-in instructions** for AI coding assistants in projects using `@omerdlw/base-framework`.                                       |
+| Document                                                       | Primary Audience       | Scope & Contents                                                                                                             |
+| :------------------------------------------------------------- | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| **[`getting-started.md`](./getting-started.md)**               | All Developers         | Step-by-step Next.js 16 installation, Tailwind CSS v4 `@source` configuration, and root layout setup.                        |
+| **[`architecture-and-rules.md`](./architecture-and-rules.md)** | Architects & Agents    | The package layer hierarchy, 10 inviolable rules, import boundaries, decision tree, anti-patterns.                           |
+| **[`design.md`](./design.md)**                                 | Designers & Developers | Why the framework ships no UI: the `components` and `icons` the app hands `ThemeProvider`, the framework icon keys, recipes. |
+| **[`theming.md`](./theming.md)**                               | Designers & Developers | Visual customization guide: `defineThemeSpec()`, `defineTheme()`, `<ThemeProvider>`, and slot reference.                     |
+| **[`custom-modules.md`](./custom-modules.md)**                 | Advanced Developers    | Authoring custom modules via `defineModule()`, topological dependencies, and `usePage()` augmentation.                       |
+| **[`core-engine.md`](./core-engine.md)**                       | Developers & Agents    | `CoreProvider`, Theme engine, Event bus, Motion retiming, Pure utils, scheduler, and reactive stores.                        |
+| **[`testing.md`](./testing.md)**                               | Developers & QA        | Running the test suite, `happy-dom` harness (`renderHook`, `Themed`), and downstream component testing.                      |
+| **[`templates/AGENTS.md`](../templates/AGENTS.md)**            | AI Agents & Tech Leads | **Drop-in instructions** for AI coding assistants in projects using `@omerdlw/base-framework`.                               |
 
 ### 2.2 Module Reference — [`modules/`](./modules/README.md)
 

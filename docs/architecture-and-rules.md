@@ -8,12 +8,12 @@
 
 The source is split into four layers. A file's layer is its first folder under `src/`:
 
-| Layer | Folder           | Contents                                                                           | Public subpaths                                                                      |
-| :---- | :--------------- | :--------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
-| 0     | `src/foundation` | No React, server and edge safe: `result`, `events`, `utils`, `recipes`             | `/result`, `/events`, `/utils`, `/recipes`                                           |
-| 1     | `src/react`      | React primitives: `context`, `hooks`, `theme`, `ui` (components and `UiProvider`)  | `/hooks`, `/theme`, `/ui`                                                            |
-| 2     | `src/core`       | Orchestration: `kernel`, `error`, `provider`, `navigation` (the navigator machine) | `/kernel`, `/error`, `/provider`                                                     |
-| 3     | `src/modules`    | The UI modules and `modules/index.ts` (`defaultModules`)                           | `/modules`, `/<module>` (`/dock`, `/modal`, …), `/ambient/server`, `/ambient/worker` |
+| Layer | Folder           | Contents                                                                               | Public subpaths                                                                      |
+| :---- | :--------------- | :------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| 0     | `src/foundation` | No React, server and edge safe: `result`, `events`, `utils`, `recipes`                 | `/result`, `/events`, `/utils`, `/recipes`                                           |
+| 1     | `src/react`      | React primitives: `context`, `hooks`, `theme` (themes, the app's components and icons) | `/hooks`, `/theme`                                                                   |
+| 2     | `src/core`       | Orchestration: `kernel`, `error`, `provider`, `navigation` (the navigator machine)     | `/kernel`, `/error`, `/provider`                                                     |
+| 3     | `src/modules`    | The UI modules and `modules/index.ts` (`defaultModules`)                               | `/modules`, `/<module>` (`/dock`, `/modal`, …), `/ambient/server`, `/ambient/worker` |
 
 `src/index.ts` and `src/modules/index.ts` are barrels and may import from any layer.
 
@@ -179,10 +179,10 @@ It runs `format:check`, `lint`, `type-check`, `check:architecture`, `test`, `bui
 What are you adding?
 ├─ Pure helper, store or scheduler (clamp, createStore)       -> src/foundation/utils/
 ├─ Result type or event bus addition                          -> src/foundation/result/, src/foundation/events/
-├─ Recipe, anatomy or class helper (defineUi, cn)             -> src/foundation/recipes/
+├─ Recipe or class helper (defineRecipe, cn)                  -> src/foundation/recipes/
 ├─ Universal React hook (useStore, useClickOutside)           -> src/react/hooks/
 ├─ Theme or motion plumbing (defineTheme, useModuleMotion)    -> src/react/theme/
-├─ Reusable component (Button, Icon, Select, Carousel)        -> src/react/ui/components/
+├─ A piece a module draws (button, icon, spinner, tooltip)    -> a slot in src/react/theme/parts.tsx; the app supplies it
 ├─ Orchestration (registry, page controller, provider)        -> src/core/kernel/, src/core/provider/
 ├─ Error handling and reporting (boundary, listener)          -> src/core/error/
 ├─ Navigation machine shared by modules                       -> src/core/navigation/

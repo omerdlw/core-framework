@@ -229,5 +229,5 @@ Flat layout ([architecture §2.1](../architecture-and-rules.md#21-flat-layout-de
 
 ## 10. Dependencies
 
-- **Uses:** `@omerdlw/base-framework/kernel` (`defineModule`, `useModuleRegistration`, `useRegistryEntries`, `ModuleBoundary`), `@omerdlw/base-framework/utils` (`acquireGlobalScrollLock`, `createStore`), `@omerdlw/base-framework/ui` (`Button`, `Icon`), `@omerdlw/base-framework/theme`, `motion/react`.
+- **Uses:** `@omerdlw/base-framework/kernel` (`defineModule`, `useModuleRegistration`, `useRegistryEntries`, `ModuleBoundary`), `@omerdlw/base-framework/utils` (`acquireGlobalScrollLock`, `createStore`), `@omerdlw/base-framework/theme` (`ThemeButton`, `ThemeIcon`), `@omerdlw/base-framework/theme`, `motion/react`.
 - **Used by:** `src/core/provider.tsx` (installs it), pages and features through `useModal` / `page.modules.modal`.

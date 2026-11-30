@@ -10,11 +10,10 @@
 | :--------------------------------- | :-------------------- | :----------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@omerdlw/base-framework/utils`    | `foundation/utils/`   |      ✅      | Scheduling, stores, string/number/object helpers, motion retiming (`defineMotion`, `retime`), `report`, `toUserMessage`. Foundation layer: imports nothing from other layers. |
 | `@omerdlw/base-framework/result`   | `foundation/result/`  |      ✅      | `Result<T, E>`, `createSafeAction`. → [result.md](./modules/result.md)                                                                                                        |
-| `@omerdlw/base-framework/recipes`  | `foundation/recipes/` |      ✅      | Server-safe `defineUi`, recipes, `cn`, `createCn`, `ANATOMY`. → [design.md](./design.md)                                                                                      |
+| `@omerdlw/base-framework/recipes`  | `foundation/recipes/` |      ✅      | Server-safe `defineRecipe`, `splitVariants`, `cn`, `createCn`. → [design.md](./design.md)                                                                                     |
 | `@omerdlw/base-framework/events`   | `foundation/events/`  |      ✅      | `globalEvents` bus, `EVENT_TYPES`, `FrameworkEventMap`.                                                                                                                       |
 | `@omerdlw/base-framework/hooks`    | `react/hooks/`        |    client    | Universal React hooks.                                                                                                                                                        |
-| `@omerdlw/base-framework/theme`    | `react/theme/`        |    client    | Theme specs and provider (shared by core and modules).                                                                                                                        |
-| `@omerdlw/base-framework/ui`       | `react/ui/`           |    client    | Styled components (`Button`, `Icon`, `Loader`, `Tooltip`, …) the modules render with too. → [design.md](./design.md)                                                          |
+| `@omerdlw/base-framework/theme`    | `react/theme/`        |    client    | Theme specs and provider (shared by core and modules); the app's `components` and `icons` the modules draw with. → [design.md](./design.md)                                   |
 | `@omerdlw/base-framework/kernel`   | `core/kernel/`        |    client    | Module host, registry, `usePage`. → [kernel.md](./modules/kernel.md)                                                                                                          |
 | `@omerdlw/base-framework/error`    | `core/error/`         |    client    | Boundaries, reporter. → [error-boundary.md](./modules/error-boundary.md)                                                                                                      |
 | `@omerdlw/base-framework/provider` | `core/provider/`      |    client    | `CoreProvider`: the one component that assembles everything.                                                                                                                  |
@@ -40,16 +39,15 @@ Server-safe entries (`utils`, `recipes`, `result`, `events`) must not import Rea
 </Compose>
 ```
 
-| Prop              | Type                                                | Meaning                                                                                                                                                                             |
-| :---------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modules`         | `readonly AnyCoreModule[]`                          | **Required.** Which modules to install (order does not matter; `uses` sorts them). Listing only some (`[dockModule, notificationModule]`) ships only those. Read **once** at mount. |
-| `registryEntries` | `readonly AppRegistryEntry[]`                       | Initial (static) registry entries: dock cards, global context menus… `{ type, items: { key: value } }`.                                                                             |
-| `providers`       | `readonly ProviderEntry[]`                          | Extra providers nested **inside** the module host (so they can use modules). A provider is a component or `[Component, props]`.                                                     |
-| `overlays`        | `ReactNode`                                         | Rendered after `children`, inside the pipeline.                                                                                                                                     |
-| `slots`           | `{ beforeContent?, afterContent?, overlays? }`      | Positional content around `children`.                                                                                                                                               |
-| `tooltip`         | `boolean \| { delayDuration?, skipDelayDuration? }` | The framework's `TooltipProvider` (default on: 300 / 150 ms). `false` removes it (then `Tooltip` components need their own provider).                                               |
+| Prop              | Type                                           | Meaning                                                                                                                                                                             |
+| :---------------- | :--------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modules`         | `readonly AnyCoreModule[]`                     | **Required.** Which modules to install (order does not matter; `uses` sorts them). Listing only some (`[dockModule, notificationModule]`) ships only those. Read **once** at mount. |
+| `registryEntries` | `readonly AppRegistryEntry[]`                  | Initial (static) registry entries: dock cards, global context menus… `{ type, items: { key: value } }`.                                                                             |
+| `providers`       | `readonly ProviderEntry[]`                     | Extra providers nested **inside** the module host (so they can use modules). A provider is a component or `[Component, props]`.                                                     |
+| `overlays`        | `ReactNode`                                    | Rendered after `children`, inside the pipeline.                                                                                                                                     |
+| `slots`           | `{ beforeContent?, afterContent?, overlays? }` | Positional content around `children`.                                                                                                                                               |
 
-Resulting tree: `GlobalError` → `TooltipProvider` → `ModuleHost` (registry, page controller stack, module providers, backdrops, **children**, overlays; each module UI inside `ModuleError`) → your `providers` → `beforeContent`, `children`, `afterContent`, `overlays`, `slots.overlays`, `GlobalErrorListener`.
+Resulting tree: `GlobalError` → `ModuleHost` (registry, page controller stack, module providers, backdrops, **children**, overlays; each module UI inside `ModuleError`) → your `providers` → `beforeContent`, `children`, `afterContent`, `overlays`, `slots.overlays`, `GlobalErrorListener`.
 
 `Compose` (from `@omerdlw/base-framework/kernel`) is the helper that nests provider lists; use it for your own pipelines.
 
@@ -170,7 +168,7 @@ The only numbers left in module code are relative stacking inside a module's own
 
 ## 9. Gotchas
 
-- Importing `@omerdlw/base-framework/hooks` or `@omerdlw/base-framework/ui` from a server-safe entry breaks the lint boundary and the Edge bundle.
+- Importing `@omerdlw/base-framework/hooks` or `@omerdlw/base-framework/theme` from a server-safe entry breaks the lint boundary and the Edge bundle.
 - `createStore` snapshots are frozen in development: mutate through `publish`/`setState`, never in place.
 - `useStore` without a selector re-renders on every change; select a slice.
 - A theme file that is not listed in `src/config/index.ts` crashes the first component that uses it (by design, with a clear message).
