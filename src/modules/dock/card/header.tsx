@@ -31,7 +31,7 @@ const HEADER_IDENTITY_STYLE = {
 } as const;
 
 function resolvePlaybackIcon(isPlaying: boolean): string {
-  return isPlaying ? "mdi:pause" : "mdi:play";
+  return isPlaying ? "pause" : "play";
 }
 
 function resolveIconAriaLabel(

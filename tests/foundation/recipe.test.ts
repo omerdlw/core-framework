@@ -5,9 +5,7 @@ import {
   cn,
   compileRecipe,
   createCn,
-  defaultUi,
   defineRecipe,
-  defineUi,
   extendRecipe,
   resolveRecipe,
 } from "../../src/foundation/recipes/index.ts";
@@ -121,83 +119,7 @@ describe("createCn", () => {
   });
 });
 
-describe("defineUi", () => {
-  test("ships every part of the anatomy, all unstyled", () => {
-    for (const component of [
-      "button",
-      "input",
-      "switch",
-      "checkbox",
-      "segmented",
-      "select",
-      "carousel",
-      "tooltip",
-      "loader",
-      "skeleton",
-      "image",
-      "avatar",
-      "highlight",
-    ]) {
-      assert.ok(component in defaultUi.parts, component);
-      for (const part of Object.values(
-        defaultUi.parts[component as keyof typeof defaultUi.parts],
-      )) {
-        assert.equal((part as () => string)(), "", component);
-      }
-    }
-  });
-
-  test("a later class of the same family wins through the ui's cn", () => {
-    const ui = defineUi({
-      merge: { theme: { radius: ["card", "panel"] } },
-      parts: {
-        button: {
-          root: {
-            base: "rounded-card",
-            variants: { shape: { card: "rounded-panel" } },
-          },
-        },
-      },
-    });
-    const classes = ui.parts.button.root({ shape: "card" }).split(" ");
-    assert.ok(classes.includes("rounded-panel"));
-    assert.ok(!classes.includes("rounded-card"));
-  });
-
-  test("an app variant value and an app component", () => {
-    const ui = defineUi({
-      parts: {
-        button: { root: { variants: { intent: { brand: "bg-brand" } } } },
-        badge: { root: { base: "badge", variants: { tone: { info: "i" } } } },
-      },
-    });
-    assert.match(ui.parts.button.root({ intent: "brand" }), /\bbg-brand\b/);
-    assert.equal(ui.parts.badge.root({ tone: "info" }), "badge i");
-  });
-
-  test("motion and icons come only from the app; labels have defaults", () => {
-    assert.deepEqual(defaultUi.motion, {});
-    assert.deepEqual(defaultUi.icons, {});
-    const ui = defineUi({
-      motion: { follow: { stiffness: 1 } },
-      icons: { check: "x:check" },
-      labels: { empty: "Nothing" },
-    });
-    assert.deepEqual(ui.motion.follow, { stiffness: 1 });
-    assert.equal(ui.icons.check, "x:check");
-    assert.equal(ui.icons.chevron, undefined);
-    assert.equal(ui.labels.empty, "Nothing");
-    assert.equal(ui.labels.loading, defaultUi.labels.loading);
-  });
-
-  test("component state variants are part of the anatomy", () => {
-    const ui = defineUi({
-      parts: { checkbox: { box: { variants: { checked: { true: "on" } } } } },
-    });
-    assert.equal(ui.parts.checkbox.box({ checked: true }), "on");
-    assert.equal(ui.parts.checkbox.box({ checked: false }), "");
-  });
-
+describe("compileRecipe", () => {
   test("a compiled recipe exposes its data", () => {
     const recipe = compileRecipe(chip, createCn());
     assert.equal(recipe.def, chip);

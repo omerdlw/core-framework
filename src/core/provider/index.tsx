@@ -11,15 +11,6 @@ import {
   type ProviderEntry,
 } from "@/core/kernel";
 import { ModuleMotionConfig } from "@/react/theme";
-import { TooltipProvider } from "@/react/ui/components/tooltip/tooltip";
-
-const DEFAULT_TOOLTIP_DELAY = 300;
-const DEFAULT_TOOLTIP_SKIP_DELAY = 150;
-
-interface CoreTooltipConfig {
-  delayDuration?: number;
-  skipDelayDuration?: number;
-}
 
 interface CoreProviderSlots {
   afterContent?: ReactNode;
@@ -40,22 +31,9 @@ function ModuleBoundary({ children, name }: ModuleBoundaryProps): JSX.Element {
   );
 }
 
-function resolveTooltipConfig(
-  tooltip: boolean | CoreTooltipConfig,
-): CoreTooltipConfig | null {
-  if (tooltip === false) return null;
-
-  const custom = typeof tooltip === "object" ? tooltip : {};
-
-  return {
-    delayDuration: custom.delayDuration || DEFAULT_TOOLTIP_DELAY,
-    skipDelayDuration: custom.skipDelayDuration || DEFAULT_TOOLTIP_SKIP_DELAY,
-  };
-}
-
 /**
  * Props for {@link CoreProvider}: the modules to host, extra providers and
- * registry entries, content slots and tooltip configuration.
+ * registry entries and content slots.
  */
 export interface CoreProviderProps {
   children: ReactNode;
@@ -64,11 +42,10 @@ export interface CoreProviderProps {
   providers?: readonly ProviderEntry[];
   registryEntries?: readonly AppRegistryEntry[];
   slots?: CoreProviderSlots;
-  tooltip?: boolean | CoreTooltipConfig;
 }
 
 /**
- * Root provider that mounts the global error boundary, tooltips, the module
+ * Root provider that mounts the global error boundary, the module
  * host and any extra providers around the application.
  */
 export function CoreProvider({
@@ -78,13 +55,9 @@ export function CoreProvider({
   providers,
   registryEntries,
   slots,
-  tooltip = true,
 }: CoreProviderProps): JSX.Element {
-  const tooltipConfig = resolveTooltipConfig(tooltip);
-
   const providerPipeline: readonly ProviderEntry[] = [
     GlobalError,
-    ...(tooltipConfig ? [[TooltipProvider, tooltipConfig] as const] : []),
     [ModuleHost, { boundary: ModuleBoundary, modules, registryEntries }],
     ...(providers ?? []),
   ];

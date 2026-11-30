@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Spinner } from "@/react/ui/components/loader";
+import { ThemeSpinner } from "@/react/theme";
 
 import type { YouTubeBackgroundPlayerProps } from "../types";
 import { useYouTubeBackgroundPlayerModel } from "./use-player";
@@ -87,7 +87,7 @@ export function YouTubeBackgroundPlayer({
         className={theme.slots.youtubeSpinner}
       >
         {showSpinner ? (
-          <Spinner size={30} className={theme.slots.youtubeSpinnerIcon} />
+          <ThemeSpinner size={30} className={theme.slots.youtubeSpinnerIcon} />
         ) : null}
       </div>
 

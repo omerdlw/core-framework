@@ -186,7 +186,7 @@ export function openDockGuardConfirmation({
     from,
     title: "Navigation Blocked",
     message: message || DEFAULT_UNSAVED_MESSAGE,
-    icon: "solar:danger-triangle-bold",
+    icon: "danger",
     cancelText: "Stay",
     confirmText: "Leave",
     onCancel: () => {

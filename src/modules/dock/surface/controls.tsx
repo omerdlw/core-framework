@@ -14,8 +14,7 @@ import {
 } from "react";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Button } from "@/react/ui/components/button";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeButton, ThemeIcon } from "@/react/theme";
 
 import { CONTROL_ICON_SIZE, DOCK_SURFACE_PHASE } from "../constants";
 import { getDockLayoutTransition, useDockMotion } from "../motion";
@@ -152,7 +151,7 @@ export function DockSurfaceControls({
                 exit="exit"
                 className={cn(theme.slots.controlBack, radiusFor("back"))}
               >
-                <Button
+                <ThemeButton
                   type="button"
                   onClick={(e: MouseEvent) => {
                     e.stopPropagation();
@@ -163,12 +162,12 @@ export function DockSurfaceControls({
                   title={resolvedBackLabel}
                   style={theme.styles.controlButton}
                 >
-                  <Icon
-                    icon="solar:alt-arrow-left-bold"
+                  <ThemeIcon
+                    icon="back"
                     size={CONTROL_ICON_SIZE}
                     className={theme.slots.controlBackIcon}
                   />
-                </Button>
+                </ThemeButton>
               </motion.div>
             )}
             {hasClose && (
@@ -182,7 +181,7 @@ export function DockSurfaceControls({
                 exit="exit"
                 className={cn(theme.slots.controlClose, radiusFor("close"))}
               >
-                <Button
+                <ThemeButton
                   type="button"
                   onClick={(e: MouseEvent) => {
                     e.stopPropagation();
@@ -193,8 +192,8 @@ export function DockSurfaceControls({
                   title={resolvedCloseLabel}
                   style={theme.styles.controlButton}
                 >
-                  <Icon icon="solar:close-bold" size={CONTROL_ICON_SIZE} />
-                </Button>
+                  <ThemeIcon icon="close" size={CONTROL_ICON_SIZE} />
+                </ThemeButton>
               </motion.div>
             )}
           </AnimatePresence>

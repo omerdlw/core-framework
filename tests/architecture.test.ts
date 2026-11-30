@@ -194,7 +194,6 @@ describe("package architecture boundaries", () => {
         "./recipes",
         "./hooks",
         "./theme",
-        "./ui",
         "./kernel",
         "./error",
         "./provider",

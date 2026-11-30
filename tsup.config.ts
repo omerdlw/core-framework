@@ -59,7 +59,6 @@ const shared: Options = {
     "next/image",
     "next/link",
     "next/navigation",
-    "@iconify-icon/react",
     "motion",
     "motion/react",
     "tailwind-merge",

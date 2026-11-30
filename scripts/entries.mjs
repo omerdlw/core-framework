@@ -28,7 +28,6 @@ export const ENTRIES = [
   foundation("recipes"),
   client("./hooks", "src/react/hooks/index.ts", "hooks/index"),
   client("./theme", "src/react/theme/index.tsx", "theme/index"),
-  client("./ui", "src/react/ui/index.ts", "ui/index"),
   client("./kernel", "src/core/kernel/index.ts", "kernel/index"),
   client("./error", "src/core/error/index.ts", "error/index"),
   client("./provider", "src/core/provider/index.tsx", "provider/index"),

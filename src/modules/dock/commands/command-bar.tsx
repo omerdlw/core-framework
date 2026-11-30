@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { isValidElement, useState } from "react";
 
 import { isObject, toArray } from "@/foundation/utils";
-import { Tooltip } from "@/react/ui/components/tooltip/tooltip";
+import { ThemeTooltip } from "@/react/theme";
 
 import { renderIconNode } from "../card/icon";
 import { isActiveSurfaceInProgress } from "../card/model";
@@ -28,7 +28,7 @@ function DockCommand({
   const dockMotion = useDockMotion();
   const theme = useDockTheme();
   return (
-    <Tooltip
+    <ThemeTooltip
       className={theme.slots.commandTooltip}
       sideOffset={6}
       text={action.tooltip ?? undefined}
@@ -63,7 +63,7 @@ function DockCommand({
           )}
         </AnimatePresence>
       </motion.button>
-    </Tooltip>
+    </ThemeTooltip>
   );
 }
 

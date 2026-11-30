@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "@/react/ui/components/loader";
+import { ThemeSpinner } from "@/react/theme";
 
 import { SPINNER_SIZE } from "./constants";
 import { useLoadingOverlayModel } from "./hooks";
@@ -19,7 +19,7 @@ export function LoadingOverlay() {
       role="status"
       style={theme.styles.overlay}
     >
-      {skeleton || <Spinner size={SPINNER_SIZE} />}
+      {skeleton || <ThemeSpinner size={SPINNER_SIZE} />}
     </div>
   );
 }

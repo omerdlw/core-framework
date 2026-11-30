@@ -3,8 +3,7 @@
 import { type MouseEvent, type ReactNode, use } from "react";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Button } from "@/react/ui/components/button";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeButton, ThemeIcon } from "@/react/theme";
 
 import { CONTROL_ICON_SIZE } from "../constants";
 import { useDockTheme } from "../theme";
@@ -65,7 +64,7 @@ export function DockSurfaceHeaderButton({
   const radiusClass = contextRadius ?? theme.slots.controlRadiusSingle;
   const isText = Boolean(children);
   return (
-    <Button
+    <ThemeButton
       type="button"
       onClick={(e: MouseEvent) => {
         e.stopPropagation();
@@ -81,12 +80,12 @@ export function DockSurfaceHeaderButton({
     >
       {icon &&
         (typeof icon === "string" ? (
-          <Icon icon={icon} size={CONTROL_ICON_SIZE} />
+          <ThemeIcon icon={icon} size={CONTROL_ICON_SIZE} />
         ) : (
           icon
         ))}
       {children}
-    </Button>
+    </ThemeButton>
   );
 }
 

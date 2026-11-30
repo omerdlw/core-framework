@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import { ModuleBoundary } from "@/core/kernel";
 import { cn } from "@/foundation/recipes/cn";
-import { Button } from "@/react/ui/components/button";
+import { ThemeButton } from "@/react/theme";
 
 import { MODAL_POSITIONS, type Theme } from "./constants";
 import { useModalLayerModel, useModalModel } from "./hooks";
@@ -247,7 +247,7 @@ function ModalLayerSwitcher({
 }) {
   return (
     <div className={theme.slots.switcher}>
-      <Button
+      <ThemeButton
         type="button"
         onClick={onSwitchToPrevious}
         className={theme.slots.switcherButton}
@@ -262,7 +262,7 @@ function ModalLayerSwitcher({
           />
         </svg>
         {getModalLabel(previousEntry.modalType)}
-      </Button>
+      </ThemeButton>
       <span className={theme.slots.switcherDivider}>/</span>
       <span className={theme.slots.switcherCurrent}>
         {getModalLabel(currentEntry.modalType)}

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import { isImageIconSource } from "@/foundation/utils";
 import { useIsClient } from "@/react/hooks/use-client-value";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeIcon } from "@/react/theme";
 
 import { HEADER_ICON_SIZE, ITEM_ICON_SIZE } from "./constants";
 import { joinClassNames } from "./dom";
@@ -58,7 +58,7 @@ export function ContextMenuHeaderIcon({
   return (
     <div className={iconClassName}>
       {typeof icon === "string" ? (
-        <Icon icon={icon} size={HEADER_ICON_SIZE} />
+        <ThemeIcon icon={icon} size={HEADER_ICON_SIZE} />
       ) : (
         icon
       )}
@@ -129,7 +129,7 @@ export function ContextMenuItem({
   );
   const itemIcon =
     typeof item.icon === "string" ? (
-      <Icon
+      <ThemeIcon
         icon={item.icon}
         className={itemIconClassName}
         size={ITEM_ICON_SIZE}

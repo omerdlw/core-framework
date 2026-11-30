@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 
-import { Spinner } from "@/react/ui/components/loader";
+import { ThemeSpinner } from "@/react/theme";
 
 import { stopPropagationOnly } from "../card/model";
 import { useDockTheme } from "../theme";
@@ -14,7 +14,7 @@ function DockSurfaceLoader() {
   const theme = useDockTheme();
   return (
     <div className={theme.slots.surfaceLoader}>
-      <Spinner />
+      <ThemeSpinner />
     </div>
   );
 }

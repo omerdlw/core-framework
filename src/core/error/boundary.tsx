@@ -5,9 +5,7 @@ import React, { type ErrorInfo, type ReactNode } from "react";
 
 import { EVENT_TYPES, globalEvents } from "@/foundation/events";
 import { report, toUserMessage } from "@/foundation/utils";
-import { useTheme } from "@/react/theme";
-import { Button } from "@/react/ui/components/button";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeButton, ThemeIcon, useTheme } from "@/react/theme";
 
 import { ERROR_MESSAGES, errorTheme } from "./constants";
 import { getErrorReporter } from "./reporter";
@@ -20,17 +18,9 @@ import type {
 } from "./types";
 import { createErrorContext } from "./utils";
 
-const ERROR_ICON = "solar:danger-circle-bold";
+const ERROR_ICON = "error";
 const ERROR_ICON_SIZE = 30;
 const RETRY_LABEL = "Try again";
-
-// Button's own prop types do not expose the plain button props used here.
-const ActionButton = Button as React.ComponentType<{
-  children?: ReactNode;
-  className?: string;
-  onClick?: () => void;
-  type?: "button" | "submit" | "reset";
-}>;
 
 interface DefaultErrorFallbackProps {
   error: Error | null;
@@ -48,19 +38,19 @@ function DefaultErrorFallback({
   return (
     <div className={theme.slots.screen}>
       <div className={theme.slots.icon}>
-        <Icon icon={ERROR_ICON} size={ERROR_ICON_SIZE} />
+        <ThemeIcon icon={ERROR_ICON} size={ERROR_ICON_SIZE} />
       </div>
       <h3 className={theme.slots.title}>
         {message ||
           toUserMessage(error, { fallback: ERROR_MESSAGES.FALLBACK_MSG })}
       </h3>
-      <ActionButton
+      <ThemeButton
         className={theme.slots.retryButton}
         onClick={resetError}
         type="button"
       >
         {RETRY_LABEL}
-      </ActionButton>
+      </ThemeButton>
     </div>
   );
 }

@@ -5,7 +5,11 @@ import { act, createElement as h, useState } from "react";
 import {
   defineTheme,
   defineThemeSpec,
+  ThemeButton,
+  ThemeIcon,
   ThemeProvider,
+  ThemeSpinner,
+  ThemeTooltip,
   useMotionTokens,
   useTheme,
 } from "../../src/react/theme/index.tsx";
@@ -112,5 +116,64 @@ describe("theme provider identity", () => {
     for (let i = 0; i < 3; i += 1) await act(async () => bump());
 
     assert.equal(renders, 1);
+  });
+});
+
+describe("theme components", () => {
+  const draw = () =>
+    h(
+      "div",
+      null,
+      h(ThemeButton, { className: "b" }, "Go"),
+      h(ThemeIcon, { icon: "close", size: 16 }),
+      h(ThemeIcon, { icon: "app:star" }),
+      h(ThemeSpinner),
+      h(ThemeTooltip, { text: "Tip" }, h("span", null, "t")),
+    );
+
+  test("without an app's components a module draws plain HTML only", async () => {
+    const view = await render(h(ThemeProvider, { themes: [] }, draw()));
+    assert.equal(
+      view.container.innerHTML,
+      '<div><button type="button" class="b">Go</button><span>t</span></div>',
+    );
+    await view.unmount();
+  });
+
+  test("modules draw with the app's components and its icon names", async () => {
+    const Icon = ({ icon, size }: { icon: string; size?: number }) =>
+      h("i", { "data-icon": icon, "data-size": size });
+    const Spinner = () => h("b", null, "…");
+    const Tooltip = ({
+      children,
+      text,
+    }: {
+      children: ReturnType<typeof h>;
+      text?: unknown;
+    }) => h("em", { title: String(text) }, children);
+    const view = await render(
+      h(
+        ThemeProvider,
+        {
+          components: { Icon, Spinner, Tooltip },
+          icons: { close: "app:close" },
+          themes: [],
+        },
+        // A nested provider keeps what it does not set.
+        h(
+          ThemeProvider,
+          { icons: { danger: "app:danger" }, themes: [] },
+          draw(),
+        ),
+      ),
+    );
+    assert.equal(
+      view.container.innerHTML,
+      '<div><button type="button" class="b">Go</button>' +
+        '<i data-icon="app:close" data-size="16"></i>' +
+        '<i data-icon="app:star"></i><b>…</b>' +
+        '<em title="Tip"><span>t</span></em></div>',
+    );
+    await view.unmount();
   });
 });

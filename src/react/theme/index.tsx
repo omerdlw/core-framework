@@ -13,6 +13,30 @@ import {
 } from "@/foundation/utils/tempo";
 import { getOrCreateGlobalContext } from "@/react/context";
 
+import {
+  ComponentsContext,
+  IconsContext,
+  mergeComponents,
+  type ThemeComponents,
+  type ThemeIcons,
+} from "./parts";
+
+export {
+  type FrameworkIcon,
+  type ThemeButtonProps,
+  type ThemeComponents,
+  ThemeButton,
+  ThemeIcon,
+  type ThemeIconProps,
+  type ThemeIcons,
+  ThemeSpinner,
+  type ThemeSpinnerProps,
+  ThemeTooltip,
+  type ThemeTooltipProps,
+  useIconName,
+  useThemeComponents,
+} from "./parts";
+
 // ---- Theme definitions ----
 
 /**
@@ -118,6 +142,10 @@ function MotionProvider({ children, tokens }: MotionProviderProps) {
 
 interface ThemeProviderProps {
   children?: ReactNode;
+  /** The button, icon, spinner and tooltip the modules draw with. */
+  components?: Partial<ThemeComponents>;
+  /** The app's icon name for each icon the framework's modules show. */
+  icons?: ThemeIcons;
   motion?: MotionTokens;
   themes: readonly ThemeEntry[];
 }
@@ -127,6 +155,8 @@ interface ThemeProviderProps {
  */
 export function ThemeProvider({
   children,
+  components,
+  icons,
   motion,
   themes,
 }: ThemeProviderProps) {
@@ -144,7 +174,24 @@ export function ThemeProvider({
   ) : (
     children
   );
-  return <ThemeContext value={configs}>{content}</ThemeContext>;
+  const parentComponents = use(ComponentsContext);
+  const parentIcons = use(IconsContext);
+  // stable identity: consumers subscribe by reference
+  const parts = useMemo(
+    () => mergeComponents(parentComponents, components),
+    [components, parentComponents],
+  );
+  const names = useMemo(
+    () => (icons ? Object.freeze({ ...parentIcons, ...icons }) : parentIcons),
+    [icons, parentIcons],
+  );
+  return (
+    <ThemeContext value={configs}>
+      <ComponentsContext value={parts}>
+        <IconsContext value={names}>{content}</IconsContext>
+      </ComponentsContext>
+    </ThemeContext>
+  );
 }
 
 // ---- Hooks ----

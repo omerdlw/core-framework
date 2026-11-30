@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Icon as Iconify } from "@/react/ui/components/icon";
+import { ThemeIcon } from "@/react/theme";
 
 import { stopPropagationOnly } from "../card/model";
 import {
@@ -102,8 +102,8 @@ export function DockBreadcrumbsCard({
               )}
 
               {!isLast && (
-                <Iconify
-                  icon="solar:alt-arrow-right-linear"
+                <ThemeIcon
+                  icon="next"
                   size={SEPARATOR_ICON_SIZE}
                   className={theme.slots.breadcrumbsSeparator}
                 />

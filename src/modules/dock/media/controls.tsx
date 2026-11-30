@@ -4,8 +4,7 @@ import { motion } from "motion/react";
 import React, { type ComponentType, type SyntheticEvent } from "react";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Button } from "@/react/ui/components/button";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeButton, ThemeIcon } from "@/react/theme";
 
 import { CONTROL_ICON_SIZE } from "../constants";
 import {
@@ -71,10 +70,7 @@ export function DockMediaControls({ className = "" }: { className?: string }) {
           aria-label="Rewind 10 seconds"
           title="Rewind 10 seconds"
         >
-          <Icon
-            icon="solar:rewind-10-seconds-back-bold"
-            size={CONTROL_ICON_SIZE}
-          />
+          <ThemeIcon icon="rewind" size={CONTROL_ICON_SIZE} />
         </motion.button>
 
         <motion.button
@@ -85,10 +81,7 @@ export function DockMediaControls({ className = "" }: { className?: string }) {
           aria-label="Forward 10 seconds"
           title="Forward 10 seconds"
         >
-          <Icon
-            icon="solar:rewind-10-seconds-forward-bold"
-            size={CONTROL_ICON_SIZE}
-          />
+          <ThemeIcon icon="forward" size={CONTROL_ICON_SIZE} />
         </motion.button>
       </div>
 
@@ -100,15 +93,15 @@ export function DockMediaControls({ className = "" }: { className?: string }) {
           data-active={isDraggingVolume}
           className={theme.slots.mediaVolume}
         >
-          <Button
+          <ThemeButton
             type="button"
             onClick={handleToggleMute}
             className={theme.slots.mediaMute}
             aria-label={isMuted ? "Unmute" : "Mute"}
             title={muteTitle}
           >
-            <Icon icon={volumeIcon} size={CONTROL_ICON_SIZE} />
-          </Button>
+            <ThemeIcon icon={volumeIcon} size={CONTROL_ICON_SIZE} />
+          </ThemeButton>
 
           <div
             ref={volumeTrackRef}
@@ -171,7 +164,7 @@ export function DockMediaControls({ className = "" }: { className?: string }) {
               isPipActive ? "Exit Picture-in-Picture" : "Picture-in-Picture"
             }
           >
-            <Icon icon="solar:pip-bold" size={CONTROL_ICON_SIZE} />
+            <ThemeIcon icon="pip" size={CONTROL_ICON_SIZE} />
           </motion.button>
         )}
 
@@ -184,7 +177,7 @@ export function DockMediaControls({ className = "" }: { className?: string }) {
           aria-label={isLoop ? "Disable loop" : "Enable loop"}
           title={isLoop ? "Loop: On" : "Loop: Off"}
         >
-          <Icon icon="solar:repeat-bold" size={CONTROL_ICON_SIZE} />
+          <ThemeIcon icon="repeat" size={CONTROL_ICON_SIZE} />
         </motion.button>
       </div>
     </div>

@@ -2,7 +2,7 @@
 
 import type { ComponentType, Dispatch, RefObject, SetStateAction } from "react";
 
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeIcon } from "@/react/theme";
 
 import {
   ERROR_STATUS_TYPES,
@@ -168,7 +168,7 @@ export function createGuardStatus({
   guardAction,
   title = "Navigation Blocked",
   description = "You have unsaved changes. Are you sure you want to leave?",
-  icon = "solar:danger-triangle-bold",
+  icon = "danger",
   style,
   onConfirm,
   onCancel,
@@ -219,7 +219,7 @@ export function createConnectionStatus(type: string) {
       type,
       title: "Connection Lost",
       description: "You are currently offline",
-      icon: <Icon icon="lucide:wifi-off" size={CONNECTION_ICON_SIZE} />,
+      icon: <ThemeIcon icon="wifiOff" size={CONNECTION_ICON_SIZE} />,
       style: getStatusTheme(type),
     });
   }
@@ -227,7 +227,7 @@ export function createConnectionStatus(type: string) {
     type: "ONLINE",
     title: "Connection Restored",
     description: "You are back online",
-    icon: <Icon icon="lucide:wifi" size={CONNECTION_ICON_SIZE} />,
+    icon: <ThemeIcon icon="wifi" size={CONNECTION_ICON_SIZE} />,
     style: getStatusTheme("ONLINE"),
     isOverlay: false,
   });

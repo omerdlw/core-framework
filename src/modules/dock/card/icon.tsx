@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/foundation/recipes/cn";
 import { isImageIconSource } from "@/foundation/utils";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeIcon } from "@/react/theme";
 
 import { getDockActionMotionProps, useDockMotion } from "../motion";
 import { getImageIconStyle, splitStyle, useDockTheme } from "../theme";
@@ -151,5 +151,9 @@ export function DockIcon({
 }
 
 export function renderIconNode(icon: DockIconSource, size: number): ReactNode {
-  return typeof icon === "string" ? <Icon icon={icon} size={size} /> : icon;
+  return typeof icon === "string" ? (
+    <ThemeIcon icon={icon} size={size} />
+  ) : (
+    icon
+  );
 }

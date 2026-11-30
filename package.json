@@ -1,6 +1,6 @@
 {
   "name": "@omerdlw/base-framework",
-  "version": "3.4.1",
+  "version": "4.0.0",
   "description": "Microkernel engine and first-party declarative UI modules for app-like Next.js products.",
   "type": "module",
   "sideEffects": [
@@ -43,11 +43,6 @@
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme/index.js",
       "default": "./dist/theme/index.js"
-    },
-    "./ui": {
-      "types": "./dist/ui/index.d.ts",
-      "import": "./dist/ui/index.js",
-      "default": "./dist/ui/index.js"
     },
     "./kernel": {
       "types": "./dist/kernel/index.d.ts",
@@ -171,7 +166,6 @@
     }
   },
   "dependencies": {
-    "@iconify-icon/react": "3.0.3",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {

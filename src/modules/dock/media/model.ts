@@ -44,9 +44,9 @@ export function getSkipForwardTime(current: number, duration: number): number {
 
 /** Icon name for the volume button at the given effective volume. */
 export function getVolumeIcon(effectiveVolume: number): string {
-  if (effectiveVolume === 0) return "solar:volume-cross-bold";
-  if (effectiveVolume < LOW_VOLUME_THRESHOLD) return "solar:volume-small-bold";
-  return "solar:volume-loud-bold";
+  if (effectiveVolume === 0) return "volumeMuted";
+  if (effectiveVolume < LOW_VOLUME_THRESHOLD) return "volumeSmall";
+  return "volumeLoud";
 }
 
 /** Playback progress as a 0..1 ratio, 0 while the duration is unknown. */

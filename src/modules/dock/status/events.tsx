@@ -33,7 +33,7 @@ import {
 } from "./model";
 
 const DEFAULT_STATUS_TYPE = "STATUS";
-const DANGER_ICON = "solar:danger-triangle-bold";
+const DANGER_ICON = "danger";
 
 function stripTitleEcho(text: string): string {
   return text.replace(/^Something went wrong\.?\s*/i, "") || text;
@@ -234,7 +234,7 @@ export function subscribeToNotFoundStatusEvents({
       title: eventData?.title || "404",
       description:
         eventData?.description || "This page does not exist or has moved",
-      icon: eventData?.icon || "solar:forbidden-circle-bold",
+      icon: eventData?.icon || "forbidden",
       style: getStatusTheme("NOT_FOUND"),
       action: currentNotFoundAction
         ? () => {

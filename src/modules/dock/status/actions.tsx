@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { type MouseEvent } from "react";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Button } from "@/react/ui/components/button";
+import { ThemeButton } from "@/react/theme";
 
 import { useDockActions } from "../context";
 import { useDockMotion } from "../motion";
@@ -22,7 +22,7 @@ function ActionButton({ children, onPress }: ActionButtonProps) {
   const theme = useDockTheme();
   const actionClass = useDockActionClass();
   return (
-    <Button
+    <ThemeButton
       type="button"
       onClick={(e: MouseEvent) => {
         e.stopPropagation();
@@ -34,7 +34,7 @@ function ActionButton({ children, onPress }: ActionButtonProps) {
       })}
     >
       <span className={theme.slots.actionLabel}>{children}</span>
-    </Button>
+    </ThemeButton>
   );
 }
 

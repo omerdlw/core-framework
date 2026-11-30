@@ -4,8 +4,7 @@ import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/foundation/recipes/cn";
-import { Button } from "@/react/ui/components/button";
-import { Icon } from "@/react/ui/components/icon";
+import { ThemeButton, ThemeIcon } from "@/react/theme";
 
 import type { Theme } from "./constants";
 import { useModalContainerModel } from "./hooks";
@@ -217,13 +216,13 @@ function CloseButton({
 }) {
   if (typeof close !== "function") return null;
   return (
-    <Button
+    <ThemeButton
       type="button"
       aria-label="Close modal"
       onClick={close}
       className={theme.slots.closeButton}
     >
-      <Icon icon="solar:close-bold" size={16} />
-    </Button>
+      <ThemeIcon icon="close" size={16} />
+    </ThemeButton>
   );
 }
