@@ -149,17 +149,20 @@ describe("helpers", () => {
 
   describe("dom helpers", () => {
     test("the scroll lock is reference counted and restores previous styles", () => {
-      document.body.style.overflow = "auto";
+      const root = document.documentElement.style;
+      root.overflow = "auto";
       const releaseA = acquireGlobalScrollLock();
       const releaseB = acquireGlobalScrollLock();
-      assert.equal(document.body.style.overflow, "hidden");
+      assert.equal(root.overflow, "hidden");
+      // <body> stays as it was, so sticky elements keep the viewport.
+      assert.equal(document.body.style.overflow, "");
 
       releaseA();
       releaseA();
-      assert.equal(document.body.style.overflow, "hidden");
+      assert.equal(root.overflow, "hidden");
       releaseB();
 
-      assert.equal(document.body.style.overflow, "auto");
+      assert.equal(root.overflow, "auto");
     });
   });
 });

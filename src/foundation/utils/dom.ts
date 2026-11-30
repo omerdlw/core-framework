@@ -11,38 +11,36 @@ const LOCKED_OVERFLOW = "hidden";
 const LOCKED_OVERSCROLL = "none";
 
 interface ScrollStyles {
-  bodyOverflow: string;
-  bodyOverscrollBehavior: string;
-  htmlOverflow: string;
-  htmlOverscrollBehavior: string;
+  overflow: string;
+  overscrollBehavior: string;
 }
 
 // Reference count of holders, and the inline styles to restore at zero.
 let globalScrollLockCount = 0;
 let globalScrollLockStyles: ScrollStyles | null = null;
 
+// Only <html> is locked: its overflow goes to the viewport. Hiding <body>'s
+// overflow as well would make <body> a scroll container of its own, and every
+// `position: sticky` element would stick to it (scrolled to 0) instead of the
+// viewport, jumping while the lock is held.
 function readScrollStyles(): ScrollStyles {
+  const { style } = document.documentElement;
   return {
-    bodyOverflow: document.body.style.overflow,
-    bodyOverscrollBehavior: document.body.style.overscrollBehavior,
-    htmlOverflow: document.documentElement.style.overflow,
-    htmlOverscrollBehavior: document.documentElement.style.overscrollBehavior,
+    overflow: style.overflow,
+    overscrollBehavior: style.overscrollBehavior,
   };
 }
 
 function lockScroll(): void {
-  document.body.style.overflow = LOCKED_OVERFLOW;
-  document.body.style.overscrollBehavior = LOCKED_OVERSCROLL;
-  document.documentElement.style.overflow = LOCKED_OVERFLOW;
-  document.documentElement.style.overscrollBehavior = LOCKED_OVERSCROLL;
+  const { style } = document.documentElement;
+  style.overflow = LOCKED_OVERFLOW;
+  style.overscrollBehavior = LOCKED_OVERSCROLL;
 }
 
 function restoreScrollStyles(styles: ScrollStyles): void {
-  document.body.style.overflow = styles.bodyOverflow;
-  document.body.style.overscrollBehavior = styles.bodyOverscrollBehavior;
-  document.documentElement.style.overflow = styles.htmlOverflow;
-  document.documentElement.style.overscrollBehavior =
-    styles.htmlOverscrollBehavior;
+  const { style } = document.documentElement;
+  style.overflow = styles.overflow;
+  style.overscrollBehavior = styles.overscrollBehavior;
 }
 
 /**
