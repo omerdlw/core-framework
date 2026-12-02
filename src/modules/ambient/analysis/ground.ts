@@ -1,12 +1,18 @@
 import type { AmbientGround, AmbientRole, OklchColor } from "../types";
-import { type Cluster, pickBest, skinLikeness, warmth } from "./measures";
+import {
+  type Cluster,
+  pickBest,
+  salience,
+  skinLikeness,
+  warmth,
+} from "./measures";
 import {
   clamp,
   contrastRatio,
   GAMUT_HEADROOM,
+  hueDistance,
   maxChroma,
   smoothstep,
-  toneOf,
 } from "./oklab";
 import { fitTone } from "./swatches";
 
@@ -62,11 +68,30 @@ export const GROUNDS: Record<AmbientGround, GroundSpec> = {
 
 const PAGE_MEAN_LIGHTNESS_PIVOT = 0.45;
 
-/** A dark page takes the hue of the image's shadows. */
+/**
+ * A dark page takes the hue of the image's shadows: the shadow that carries
+ * the most colour, not merely the most pixels. Population counts under a
+ * square root, so a wide brown shadow no longer outweighs a smaller one that
+ * is truly teal; skin is held back as everywhere else. The page keeps a share
+ * of that shadow's own chroma, so a muted film lights a muted room and a
+ * vivid one a coloured room, instead of every hue filling the same share of
+ * what sRGB allows.
+ */
 const SHADOW_MAX_SOURCE_LIGHTNESS = 0.5;
 const SHADOW_MIN_SOURCE_CHROMA = 0.02;
 const SHADOW_MIN_SOURCE_POPULATION = 0.02;
+const SHADOW_POPULATION_EXPONENT = 0.5;
+const DARK_PAGE_CHROMA_SHARE = 0.5;
 const DARK_PAGE_CHROMA_CAP = 0.1;
+const DARK_PAGE_GAMUT_SHARE = 0.85;
+/**
+ * When one colour fills most of the picture (a yellow-suited frame on a
+ * yellow wall), its shadows are the page: a darker shadow of another hue
+ * (the skin, a black stripe gone brown) no longer outvotes the picture's
+ * own colour.
+ */
+const MOOD_SHARE = 0.35;
+const MOOD_HUE_RANGE = 30;
 
 /**
  * A light page takes the image's mood (the dominant hue): a share of its
@@ -128,8 +153,10 @@ function pageLightness({ meanL, ground }: PageContext): number {
 export function buildDarkPage(
   dominant: Cluster | null,
   context: PageContext,
+  dominantShare = 0,
 ): OklchColor {
   const { clusters, neutral } = context;
+  const mood = dominant && dominantShare >= MOOD_SHARE ? dominant : null;
   const shadowPick = neutral
     ? null
     : pickBest(
@@ -137,20 +164,28 @@ export function buildDarkPage(
           (cluster) =>
             cluster.l <= SHADOW_MAX_SOURCE_LIGHTNESS &&
             cluster.c >= SHADOW_MIN_SOURCE_CHROMA &&
-            cluster.pop >= SHADOW_MIN_SOURCE_POPULATION,
+            cluster.pop >= SHADOW_MIN_SOURCE_POPULATION &&
+            (!mood || hueDistance(cluster.h, mood.h) <= MOOD_HUE_RANGE),
         ),
         (cluster) =>
-          cluster.pop * cluster.rel * smoothstep(0.05, 0.14, cluster.l),
+          Math.pow(cluster.pop, SHADOW_POPULATION_EXPONENT) *
+          cluster.c *
+          salience(cluster) *
+          smoothstep(0.05, 0.14, cluster.l),
       );
   const deepSource = shadowPick ?? dominant;
   const lightness = pageLightness(context);
   if (!deepSource) return { c: 0, h: 0, l: lightness };
-  return toneOf(
-    deepSource.h,
-    lightness,
-    clamp(0.3 + 0.7 * deepSource.rel, 0, 0.85),
-    DARK_PAGE_CHROMA_CAP,
-  );
+  const room = maxChroma(lightness, deepSource.h) * GAMUT_HEADROOM;
+  return {
+    c: Math.min(
+      deepSource.c * DARK_PAGE_CHROMA_SHARE * context.dilution,
+      room * DARK_PAGE_GAMUT_SHARE,
+      DARK_PAGE_CHROMA_CAP,
+    ),
+    h: deepSource.h,
+    l: lightness,
+  };
 }
 
 /** A light page: paper in the hue of the image's mood. */

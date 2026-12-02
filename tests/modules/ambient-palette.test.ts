@@ -193,6 +193,41 @@ describe("ambient: analyzeAmbientPixels", () => {
     assert.ok(hueDistance(shadow.h, 264) < 15, `h ${shadow.h}`);
   });
 
+  test("a dark page keeps a share of its shadow's own chroma", () => {
+    // The same hue, muted and vivid: the muted film lights a quieter room.
+    const muted = parse(analyzeAmbientPixels(solid([60, 70, 100])).page);
+    const vivid = parse(analyzeAmbientPixels(solid(NAVY)).page);
+    assert.ok(hueDistance(muted.h, vivid.h) < 20, `h ${muted.h} ${vivid.h}`);
+    assert.ok(muted.c < vivid.c * 0.6, `C ${muted.c} vs ${vivid.c}`);
+  });
+
+  test("a frame that is mostly one colour lights the page in that colour", () => {
+    // A yellow frame over dark orange shadows: the room follows the yellow.
+    const pixels = image(60, 40, (_x, y) =>
+      y > 30 ? [70, 30, 8] : [235, 200, 40],
+    );
+    const palette = analyzeAmbientPixels(pixels);
+    const page = parse(palette.page);
+    assert.ok(
+      hueDistance(page.h, palette.roles.dominant.h) <= 30,
+      `page ${page.h} dominant ${palette.roles.dominant.h}`,
+    );
+  });
+
+  test("on a dark page the accent is a second colour, apart from the page", () => {
+    // Navy shadows under a wide navy frame and a smaller orange light.
+    const pixels = image(60, 40, (x, y) =>
+      y > 28 ? [12, 20, 60] : x < 44 ? NAVY : ORANGE,
+    );
+    const palette = analyzeAmbientPixels(pixels);
+    const page = parse(palette.page);
+    assert.ok(palette.roles.accent.fromImage);
+    assert.ok(
+      hueDistance(palette.roles.accent.h, page.h) >= 40,
+      `accent ${palette.roles.accent.h} page ${page.h}`,
+    );
+  });
+
   describe("on a light ground", () => {
     const light = (pixels: AmbientPixels) =>
       analyzeAmbientPixels(pixels, { ground: "light" });

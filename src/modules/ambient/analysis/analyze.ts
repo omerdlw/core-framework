@@ -36,7 +36,7 @@ import { buildSwatch, fitTone, roleChroma, roleTone } from "./swatches";
  * Version of the palette analysis algorithm; bump it to invalidate palettes
  * cached from an older version.
  */
-export const AMBIENT_ANALYSIS_VERSION = 4;
+export const AMBIENT_ANALYSIS_VERSION = 6;
 
 export { findContentBounds } from "./bounds";
 export { skinLikeness } from "./measures";
@@ -102,6 +102,7 @@ function pickRoleClusters(
   share: ClusterShare,
   neutral: boolean,
   minHueDistance: number,
+  pageHue: number | null,
 ): RolePicks {
   const dominant = neutral
     ? null
@@ -131,7 +132,8 @@ function pickRoleClusters(
     return (
       share(cluster) >= MIN_POPULATION &&
       cluster.c >= ACCENT_MIN_CHROMA &&
-      (!dominant || hueDistance(cluster.h, dominant.h) >= minHueDistance)
+      (!dominant || hueDistance(cluster.h, dominant.h) >= minHueDistance) &&
+      (pageHue === null || hueDistance(cluster.h, pageHue) >= minHueDistance)
     );
   };
   const accent = pickBest(
@@ -340,16 +342,27 @@ export function analyzeAmbientPixels(
     share: createFamilyShare(chromatic),
   };
 
-  const picks = pickRoleClusters(
-    chromatic,
-    context.share,
-    context.neutral,
-    options.minHueDistance,
-  );
   const isLight = options.ground === "light";
+  const pick = (pageHue: number | null) =>
+    pickRoleClusters(
+      chromatic,
+      context.share,
+      context.neutral,
+      options.minHueDistance,
+      pageHue,
+    );
+  // A dark page is the hue of the shadows, which need not be the dominant
+  // one: the accent then stands apart from both, so it is a second colour
+  // of the picture and not the page's own hue again.
+  const first = pick(null);
   const page = isLight
-    ? buildLightPage(picks.dominant, context)
-    : buildDarkPage(picks.dominant, context);
+    ? buildLightPage(first.dominant, context)
+    : buildDarkPage(
+        first.dominant,
+        context,
+        first.dominant ? context.share(first.dominant) : 0,
+      );
+  const picks = isLight || page.c === 0 ? first : pick(page.h);
   return {
     ground: options.ground,
     neutral: context.neutral,
