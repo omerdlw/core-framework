@@ -146,16 +146,17 @@ Unsafe hrefs (not starting with a single `/`) and the current location start not
 
 ### 5.3 Settings
 
-| Setting          | Default             | Meaning                                                                                         |
-| :--------------- | :------------------ | :---------------------------------------------------------------------------------------------- |
-| `intent`         | on                  | `false` turns intent prefetch off; an object merges into the current one.                       |
-| `intent.delayMs` | `180`               | Mouse dwell before a hovered link is warmed. Touch hover is ignored.                            |
-| `intent.match`   | every internal link | `(href) => boolean`.                                                                            |
-| `prefetchKind`   | `"full"`            | Passed to `router.prefetch` as `kind`.                                                          |
-| `prefetchTtlMs`  | `240000`            | A warmed href (without hash) is not prefetched again for this long, unless Next invalidates it. |
-| `arrivalTtlMs`   | `20000`             | How long `useArrival` returns a trip after it started.                                          |
-| `maxHoldMs`      | `5000`              | Cap on holds.                                                                                   |
-| `timeoutMs`      | `15000`             | Patience from the start, and again from the commit; then `timed-out`.                           |
+| Setting          | Default             | Meaning                                                                                                                                                                                     |
+| :--------------- | :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `intent`         | on                  | `false` turns intent prefetch off; an object merges into the current one.                                                                                                                   |
+| `intent.delayMs` | `180`               | Mouse dwell before a hovered link is warmed. Touch hover is ignored.                                                                                                                        |
+| `intent.match`   | every internal link | `(href) => boolean`.                                                                                                                                                                        |
+| `prefetchKind`   | `"full"`            | Passed to `router.prefetch` as `kind`.                                                                                                                                                      |
+| `prefetchTtlMs`  | `240000`            | A warmed href (without hash) is not prefetched again for this long, unless Next invalidates it.                                                                                             |
+| `scroll`         | `undefined`         | Default `scroll` for `router.push`/`replace` when `navigate()` names none. `false` skips Next's scroll handling (and its layout read of the old page) for an app that resets scroll itself. |
+| `arrivalTtlMs`   | `20000`             | How long `useArrival` returns a trip after it started.                                                                                                                                      |
+| `maxHoldMs`      | `5000`              | Cap on holds.                                                                                                                                                                               |
+| `timeoutMs`      | `15000`             | Patience from the start, and again from the commit; then `timed-out`.                                                                                                                       |
 
 Settings live on `globalThis`, so every bundled entry shares them.
 

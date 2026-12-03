@@ -223,7 +223,8 @@ export function createNavigator(options: NavigatorOptions = {}): Navigator {
       await runHolds(trip, false);
       if (!isCurrent(trip.id)) return { ok: false, trip: latest(trip.id) };
 
-      const options = scroll === undefined ? undefined : { scroll };
+      const scrolls = scroll ?? settings().scroll;
+      const options = scrolls === undefined ? undefined : { scroll: scrolls };
       const ok = commit(trip.id, () => {
         if (!router) throw new Error("No router bound");
         onCommit?.(active()!);

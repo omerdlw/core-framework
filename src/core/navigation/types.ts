@@ -156,6 +156,13 @@ export interface NavigationSettings {
   maxHoldMs: number;
   prefetchKind: NavigationPrefetchKind;
   prefetchTtlMs: number;
+  /**
+   * Default `scroll` passed to `router.push`/`replace` when navigate() names
+   * none. `undefined` leaves Next's own scroll handling on; `false` turns it
+   * off for an app that resets the scroll itself (Next then skips measuring
+   * the old page before the swap).
+   */
+  scroll: boolean | undefined;
   timeoutMs: number;
 }
 

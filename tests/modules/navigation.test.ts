@@ -167,6 +167,20 @@ describe("createNavigator", () => {
   beforeEach(() => mock.timers.enable({ apis: ["setTimeout"] }));
   afterEach(() => mock.timers.reset());
 
+  test("the scroll setting is the default; an explicit option wins", async () => {
+    const off = setup({ scroll: false });
+    await off.navigator.navigate("/b");
+    assert.deepEqual(off.router.calls, [["push", "/b", { scroll: false }]]);
+
+    const wins = setup({ scroll: false });
+    await wins.navigator.navigate("/b", { scroll: true });
+    assert.deepEqual(wins.router.calls, [["push", "/b", { scroll: true }]]);
+
+    const none = setup();
+    await none.navigator.navigate("/b");
+    assert.deepEqual(none.router.calls, [["push", "/b", undefined]]);
+  });
+
   test("a trip leaves, routes and completes on arrival", async () => {
     const { events, navigator, router } = setup();
     const result = await navigator.navigate("/b", { scroll: false });

@@ -27,6 +27,7 @@ const createDefaults = (): NavigationSettings => ({
   maxHoldMs: NAVIGATION_MAX_HOLD_MS,
   prefetchKind: DEFAULT_PREFETCH_KIND,
   prefetchTtlMs: NAVIGATION_PREFETCH_TTL_MS,
+  scroll: undefined,
   timeoutMs: NAVIGATION_TIMEOUT_MS,
 });
 
