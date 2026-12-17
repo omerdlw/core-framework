@@ -16,6 +16,7 @@ import { DockBreadcrumbsCard } from "../routing/breadcrumbs-card";
 import { DockSurfaceControls } from "../surface/controls";
 import { useDockTheme } from "../theme";
 import { useDockModel } from "./use-dock-model";
+import { useDockSize } from "./use-size";
 
 /** Renders the dock: card stack, backdrop, breadcrumbs and surface controls, in a portal. */
 export function Dock(): ReactPortal | null {
@@ -51,6 +52,14 @@ export function Dock(): ReactPortal | null {
     isSurfaceActive: isStackSurfaceActive(activeItem),
     surfacePhase: stackSurfacePhase,
   });
+  // The deck's size follows its mark on one spring (use-size.ts).
+  const {
+    width: targetWidth,
+    height: targetHeight,
+    ...stackRest
+  } = stackAnimate;
+  const width = useDockSize(targetWidth, dockStackTransition);
+  const height = useDockSize(targetHeight, dockStackTransition);
   const stackTransition = {
     default: dockStackTransition,
     transform: getDockStackTransformTransition(
@@ -88,9 +97,11 @@ export function Dock(): ReactPortal | null {
         style={{
           ...theme.styles.stack,
           transformOrigin: dockMotion.deck.origin,
+          width,
+          height,
         }}
         initial={false}
-        animate={stackAnimate}
+        animate={stackRest}
         transition={stackTransition}
       >
         <DockSurfaceControls

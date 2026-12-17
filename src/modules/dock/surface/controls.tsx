@@ -103,6 +103,7 @@ export function DockSurfaceControls({
       {isControlsVisible && (
         <motion.div
           key="dock-surface-controls-container"
+          data-dock-controls=""
           custom={targetY}
           variants={dockMotion.variants.controlsContainer}
           initial="hidden"

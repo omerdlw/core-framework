@@ -51,7 +51,7 @@ export function DockCardItem({
   compact = null,
   contentWidth = null,
 }: DockCardItemProps & {
-  /** Inner width of the full card: the standard content keeps it, centred. */
+  /** Inner width of the full card: the content keeps it, centred. */
   contentWidth?: number | null;
 }) {
   const dockMotion = useDockMotion();
@@ -173,6 +173,28 @@ export function DockCardItem({
   }
   const isActionBeingDismissed =
     item.surfacePhase === DOCK_SURFACE_PHASE.DISMISSING_ACTION;
+  /*
+   * Laid out at the full card's width and centred, so a card growing out of
+   * (or into) another size reveals the content rather than reflowing it: the
+   * content is drawn once, where it ends, and only the card's edges move.
+   */
+  const heldWidth = contentWidth
+    ? {
+        width: contentWidth,
+        marginInline: `calc((100% - ${contentWidth}px) / 2)`,
+      }
+    : null;
+  /*
+   * The top card is as big as the deck, and the deck's size is laid out every
+   * frame it moves. Content placed at the card's top rode that layout, so it
+   * moved in whole pixels while the edges moved smoothly, and the motion read
+   * as steps. Here the content is laid out on the card's foot, where it does
+   * not move as the deck resizes, and carried up to the card's top by a
+   * translate: its own height less the card's, both read by CSS in the same
+   * frame (`100cqh` is the card's content height). It sits and moves exactly
+   * as it did at the top, but by a transform, smoothly.
+   */
+  const ridesTop = isTop;
   const renderContentLayer = () => {
     if (compact) {
       // A surface opening from the compact row: the row leaves where it is,
@@ -209,7 +231,7 @@ export function DockCardItem({
           animate="visible"
           exit={layerExit}
           transition={dockMotion.transitions.headerSwap}
-          style={DOCK_COMPOSITOR_STYLE}
+          style={{ ...DOCK_COMPOSITOR_STYLE, ...heldWidth }}
           className={theme.slots.cardSurface}
         >
           <SurfaceItemContent item={item} />
@@ -243,15 +265,7 @@ export function DockCardItem({
         style={{
           ...DOCK_COMPOSITOR_STYLE,
           willChange: "transform",
-          ...(contentWidth
-            ? {
-                // Laid out at the full card's width and centred, so a card
-                // growing out of (or into) the compact row reveals the
-                // content rather than reflowing it.
-                width: contentWidth,
-                marginInline: `calc((100% - ${contentWidth}px) / 2)`,
-              }
-            : null),
+          ...heldWidth,
         }}
         className={theme.slots.cardStandard}
       >
@@ -285,7 +299,17 @@ export function DockCardItem({
       className={cardClassName}
       data-controls-anchor={isTop ? "true" : undefined}
       data-compact={compact ? "true" : undefined}
-      style={cardStyle}
+      style={
+        ridesTop
+          ? {
+              ...cardStyle,
+              containerType: "size",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "flex-end",
+            }
+          : cardStyle
+      }
       initial={false}
       animate={cardAnimate}
       transition={cardTransition}
@@ -338,6 +362,9 @@ export function DockCardItem({
           ...DOCK_COMPOSITOR_STYLE,
           willChange: "transform",
           pointerEvents: isCollapsedBackgroundCard ? "none" : "auto",
+          ...(ridesTop
+            ? { flexShrink: 0, translate: "0 calc(100% - 100cqh)" }
+            : null),
         }}
       >
         <AnimatePresence mode="wait" initial={false}>

@@ -48,7 +48,12 @@ function getDockFocusableElements(
   return Array.from(
     container.querySelectorAll<HTMLElement>(DOCK_FOCUSABLE_SELECTOR),
   ).filter((element) => {
-    if (!element || element.getAttribute("aria-hidden") === "true")
+    // A roving group's unchosen items are not Tab stops.
+    if (
+      !element ||
+      element.tabIndex === -1 ||
+      element.getAttribute("aria-hidden") === "true"
+    )
       return false;
     const style =
       typeof window !== "undefined" ? window.getComputedStyle(element) : null;
@@ -58,6 +63,38 @@ function getDockFocusableElements(
       style?.pointerEvents !== "none"
     );
   });
+}
+
+/** The controls above the deck belong to the surface below them. */
+function getDockControls(): HTMLElement | null {
+  return document.querySelector<HTMLElement>("[data-dock-controls]");
+}
+
+/**
+ * Where Tab goes when it would leave a surface or its controls, which are one
+ * loop: controls first, as they are drawn first. Null when the browser's own
+ * next stop is already the right one.
+ */
+export function getDockTabStop<T>(
+  controls: readonly T[],
+  surface: readonly T[],
+  active: T | null,
+  backward: boolean,
+  onSurfaceItself = false,
+): T | null {
+  const head = controls[0] ?? surface[0] ?? null;
+  const tail = surface.at(-1) ?? controls.at(-1) ?? null;
+
+  if (backward) {
+    if (onSurfaceItself || (surface.length > 0 && active === surface[0])) {
+      return controls.at(-1) ?? tail;
+    }
+    return active === head ? tail : null;
+  }
+  if (controls.length > 0 && active === controls.at(-1)) {
+    return surface[0] ?? head;
+  }
+  return active === tail ? head : null;
 }
 
 export function focusDockElement(element: HTMLElement | null): boolean {
@@ -195,29 +232,37 @@ export function useDockFocusTrap({
 
       if (event.key !== "Tab") return;
 
-      const focusableElements = getDockFocusableElements(container);
-      if (focusableElements.length === 0) {
+      const surface = getDockFocusableElements(container);
+      const controls = getDockFocusableElements(getDockControls());
+      if (surface.length === 0 && controls.length === 0) {
         event.preventDefault();
         focusDockElement(container);
         return;
       }
 
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-      const activeElement = document.activeElement;
-
-      if (event.shiftKey && activeElement === firstElement) {
-        event.preventDefault();
-        focusDockElement(lastElement);
-      } else if (!event.shiftKey && activeElement === lastElement) {
-        event.preventDefault();
-        focusDockElement(firstElement);
-      }
+      const active = document.activeElement as HTMLElement | null;
+      const stop = getDockTabStop(
+        controls,
+        surface,
+        active,
+        event.shiftKey,
+        active === container ||
+          Boolean(active?.hasAttribute("data-dock-autofocus")),
+      );
+      if (!stop) return;
+      event.preventDefault();
+      focusDockElement(stop);
     };
 
     const handleFocusIn = (event: FocusEvent) => {
       const target = event.target;
-      if (!(target instanceof Node) || container.contains(target)) return;
+      if (
+        !(target instanceof Node) ||
+        container.contains(target) ||
+        getDockControls()?.contains(target)
+      ) {
+        return;
+      }
 
       if (
         target instanceof Element &&
