@@ -25,7 +25,7 @@ Kısa özet: Guffin bugün içe aktardığı 102 adın hepsi 4.1'de hâlâ var, 
 
 Ayrıntılar her modülün kendi belgesinde: [scene](../modules/scene.md), [action](../modules/action.md), [data](../modules/data.md), [server](../modules/server.md), [preferences](../modules/preferences.md), [result](../modules/result.md), [notification](../modules/notification.md), [dock](../modules/dock.md).
 
-Sürüm `4.1.0` henüz npm'de yok. Yayından önce Guffin'de denemek için framework klasöründe:
+Sürüm `4.1.0` npm'de. Framework'te yayınlanmamış bir değişikliği Guffin'de denemek için framework klasöründe:
 
 ```bash
 npm run sync -- ../Guffin --watch
@@ -58,7 +58,7 @@ Paketi yükseltince doğrudan etkileyen tek şey ilk maddedir. Diğerleri yalnı
 
 Her adım kendi başına derlenir ve ayrı commit olabilir.
 
-1. Framework'ü yayınla, Guffin'de `"@omerdlw/base-framework": "^4.1.0"` yap. Yayından önce denemek için `npm run sync`.
+1. Guffin'de `"@omerdlw/base-framework": "^4.1.0"` yap ve `npm install` çalıştır.
 2. Loading uyarısını çöz (2.1).
 3. Hasat edilen parçaları framework'ten al (4.1).
 4. Kalıcı değerleri tercihlere taşı (4.2).
