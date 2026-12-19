@@ -218,5 +218,13 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omerdlw/Base-Framework.git"
+  },
+  "homepage": "https://github.com/omerdlw/Base-Framework#readme",
+  "bugs": {
+    "url": "https://github.com/omerdlw/Base-Framework/issues"
+  }
 }
