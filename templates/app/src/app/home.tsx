@@ -1,0 +1,66 @@
+"use client";
+
+import { usePage } from "@omerdlw/base-framework/kernel";
+import {
+  defineModal,
+  ModalContainer,
+  type ModalContainerProps,
+  useModal,
+} from "@omerdlw/base-framework/modal";
+import { useToast } from "@omerdlw/base-framework/notification";
+
+const BUTTON =
+  "h-10 cursor-pointer rounded-full bg-white/5 px-5 text-sm font-medium ring-1 ring-inset ring-white/10 hover:bg-white/10";
+
+function Hello({
+  close,
+  header,
+}: Pick<ModalContainerProps, "close" | "header">) {
+  return (
+    <ModalContainer close={close} header={header}>
+      <p className="p-4 text-sm text-zinc-400">
+        Modals stack, trap focus and lock scrolling.
+      </p>
+    </ModalContainer>
+  );
+}
+
+const helloModal = defineModal({
+  component: Hello,
+  position: { desktop: "center", mobile: "bottom" },
+  title: "Hello",
+});
+
+export function HomeView() {
+  usePage({
+    title: "Home",
+    dock: {
+      description: "Built on Base Framework",
+      icon: "lucide:house",
+    },
+  });
+  const toast = useToast();
+  const [openHello] = useModal(helloModal);
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-6 pb-40">
+      <h1 className="text-3xl font-semibold">Base App</h1>
+      <p className="text-zinc-400">
+        The dock at the bottom comes from usePage. Edit src/app/home.tsx to
+        start.
+      </p>
+      <div className="flex gap-3">
+        <button className={BUTTON} onClick={() => toast("Saved")} type="button">
+          Show a toast
+        </button>
+        <button
+          className={BUTTON}
+          onClick={() => void openHello()}
+          type="button"
+        >
+          Open a modal
+        </button>
+      </div>
+    </main>
+  );
+}

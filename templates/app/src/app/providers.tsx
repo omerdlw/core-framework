@@ -1,0 +1,50 @@
+"use client";
+
+import { contextMenuModule } from "@omerdlw/base-framework/context-menu";
+import { dockModule } from "@omerdlw/base-framework/dock";
+import { type AppRegistryEntry, Compose } from "@omerdlw/base-framework/kernel";
+import { loadingModule } from "@omerdlw/base-framework/loading";
+import { modalModule } from "@omerdlw/base-framework/modal";
+import { navigationModule } from "@omerdlw/base-framework/navigation";
+import { notificationModule } from "@omerdlw/base-framework/notification";
+import { CoreProvider } from "@omerdlw/base-framework/provider";
+import type { ReactNode } from "react";
+
+import { DesignProvider } from "@/design/provider";
+
+const MODULES = Object.freeze([
+  navigationModule,
+  dockModule,
+  contextMenuModule,
+  loadingModule,
+  modalModule,
+  notificationModule,
+]);
+
+const REGISTRY: readonly AppRegistryEntry[] = Object.freeze([
+  {
+    type: "dock",
+    items: {
+      "/": {
+        description: "Built on Base Framework",
+        icon: "lucide:house",
+        name: "home",
+        path: "/",
+        title: "Home",
+      },
+    },
+  },
+]);
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <Compose
+      providers={[
+        DesignProvider,
+        [CoreProvider, { modules: MODULES, registryEntries: REGISTRY }],
+      ]}
+    >
+      {children}
+    </Compose>
+  );
+}

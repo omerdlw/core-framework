@@ -1,0 +1,18 @@
+@layer components {
+  .dock-card[data-ghost="true"]:not([data-peek="true"]) {
+    visibility: hidden;
+  }
+
+  #dock-card-stack:has(> .dock-card[data-anchored="true"])
+    > .dock-card[data-ghost="true"] {
+    min-height: 6rem;
+  }
+
+  .dock-controls > * > * {
+    opacity: calc(var(--dock-controls, 1) * var(--dock-control, 1));
+  }
+
+  .dock-root[data-hand] .dock-picture {
+    opacity: 0;
+  }
+}

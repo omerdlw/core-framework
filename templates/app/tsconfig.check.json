@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": [],
+    "types": ["node"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@omerdlw/base-framework/*": ["../../dist/*/index.d.ts"],
+      "@iconify-icon/react": ["../../tests/types/iconify.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

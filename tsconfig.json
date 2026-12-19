@@ -26,7 +26,6 @@
       "@omerdlw/base-framework/recipes": ["./src/foundation/recipes/index.ts"],
       "@omerdlw/base-framework/hooks": ["./src/react/hooks/index.ts"],
       "@omerdlw/base-framework/theme": ["./src/react/theme/index.tsx"],
-      "@omerdlw/base-framework/ui": ["./src/react/ui/index.ts"],
       "@omerdlw/base-framework/kernel": ["./src/core/kernel/index.ts"],
       "@omerdlw/base-framework/error": ["./src/core/error/index.ts"],
       "@omerdlw/base-framework/provider": ["./src/core/provider/index.tsx"],

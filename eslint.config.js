@@ -16,7 +16,13 @@ const reactModules = [
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", ".remember/**", ".superpowers/**"],
+    ignores: [
+      "dist/**",
+      "node_modules/**",
+      "templates/**",
+      ".remember/**",
+      ".superpowers/**",
+    ],
   },
   js.configs.recommended,
   {

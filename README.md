@@ -48,6 +48,17 @@ npm install @omerdlw/base-framework motion
 
 Peer dependencies: `next >= 15`, `react >= 19.2`, `react-dom >= 19.2`, `motion >= 12`. Node 22 or later.
 
+## Start a new app
+
+```bash
+npx giget@latest gh:omerdlw/Base-Framework/templates/app my-app
+cd my-app
+npm install
+npm run dev
+```
+
+The starter is a Next.js app with every module it installs already themed: the dock, modals, toasts, the context menu and loading. It has its own Button, Icon, Spinner and Tooltip, motion tokens and a neutral dark look in `src/design`, ready to change. [templates/app/README.md](./templates/app/README.md) explains its layout.
+
 ## Quick start
 
 ### 1. Install the modules
@@ -178,7 +189,7 @@ Only these subpaths are public. File paths inside `dist/` are not part of the AP
 - [Module reference](./docs/modules/README.md): one page per module
 - [Testing](./docs/testing.md): the test harness and testing downstream apps
 
-Working with an AI coding assistant? Copy [`templates/AGENTS.md`](./templates/AGENTS.md) into your app as `AGENTS.md`.
+Working with an AI coding assistant? Copy [`templates/app/AGENTS.md`](./templates/app/AGENTS.md) into your app as `AGENTS.md`. The starter app already has it.
 
 ## Development
 

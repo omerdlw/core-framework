@@ -58,7 +58,7 @@ Whether you are a software architect or an AI Pair Programmer (Antigravity, Curs
 | **[`custom-modules.md`](./custom-modules.md)**                 | Advanced Developers    | Authoring custom modules via `defineModule()`, topological dependencies, and `usePage()` augmentation.                       |
 | **[`core-engine.md`](./core-engine.md)**                       | Developers & Agents    | `CoreProvider`, Theme engine, Event bus, Motion retiming, Pure utils, scheduler, and reactive stores.                        |
 | **[`testing.md`](./testing.md)**                               | Developers & QA        | Running the test suite, `happy-dom` harness (`renderHook`, `Themed`), and downstream component testing.                      |
-| **[`templates/AGENTS.md`](../templates/AGENTS.md)**            | AI Agents & Tech Leads | **Drop-in instructions** for AI coding assistants in projects using `@omerdlw/base-framework`.                               |
+| **[`templates/app/AGENTS.md`](../templates/app/AGENTS.md)**    | AI Agents & Tech Leads | **Drop-in instructions** for AI coding assistants in projects using `@omerdlw/base-framework`.                               |
 
 ### 2.2 Module Reference — [`modules/`](./modules/README.md)
 
