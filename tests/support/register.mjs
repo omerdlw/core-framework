@@ -47,11 +47,6 @@ export default font;
 
 const SERVER_ONLY_STUB_URL = "base-framework-test:server-only";
 
-const SUPABASE_SERVER_STUB_URL = new URL(
-  "./supabase-server.mjs",
-  import.meta.url,
-).href;
-
 const NEXT_CACHE_STUB_URL = new URL("./next-cache.mjs", import.meta.url).href;
 
 const NEXT_NAVIGATION_STUB_URL = new URL(
@@ -63,9 +58,6 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier.startsWith("next/font/")) {
       return { url: NEXT_FONT_STUB_URL, shortCircuit: true };
-    }
-    if (specifier === "@/infrastructure/supabase/server") {
-      return { url: SUPABASE_SERVER_STUB_URL, shortCircuit: true };
     }
     if (specifier === "server-only") {
       return { url: SERVER_ONLY_STUB_URL, shortCircuit: true };

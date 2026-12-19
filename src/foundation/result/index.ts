@@ -31,9 +31,11 @@ const INVALID_INPUT_MESSAGE = "Invalid input";
 const VALIDATION_FAILED_MESSAGE = "Validation failed";
 
 /**
- * Creates a success result.
+ * Creates a success result. Called without data, it carries `undefined`.
  */
-export function ok<T>(data: T, code?: string): SuccessResult<T> {
+export function ok(): SuccessResult<void>;
+export function ok<T>(data: T, code?: string): SuccessResult<T>;
+export function ok<T>(data?: T, code?: string): SuccessResult<T | undefined> {
   return { data, success: true, ...(code ? { code } : {}) };
 }
 
@@ -54,6 +56,20 @@ export function isResult(value: unknown): value is Result<unknown, unknown> {
   return value.success === true
     ? "data" in value
     : value.success === false && "error" in value;
+}
+
+/**
+ * True for any value whose `success` is false, a `Result` failure or an
+ * action's `{ success: false, error }`.
+ */
+export function isFailure(
+  value: unknown,
+): value is { readonly error: unknown; readonly success: false } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    (value as { success?: unknown }).success === false
+  );
 }
 
 /**

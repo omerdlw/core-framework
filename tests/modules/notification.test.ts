@@ -27,6 +27,10 @@ import {
   normalizeToastOptions,
   withDefaultDuration,
 } from "../../src/modules/notification/state.ts";
+import {
+  usePages,
+  useTask,
+} from "../../src/modules/notification/tasks.ts";
 import { renderHook } from "../support/render.ts";
 
 afterEach(() => mock.timers.reset());
@@ -362,6 +366,163 @@ describe("notification utils", () => {
       assert.equal(isNotificationDataObject({ message: "x" }), true);
       assert.equal(isNotificationDataObject({ id: "x" }), false);
       assert.equal(isNotificationDataObject("x"), false);
+    });
+  });
+});
+
+describe("tasks", () => {
+  const wrapper = ({ children }) => h(NotificationProvider, null, children);
+
+  const shown = (state) =>
+    Object.values(state.notifications).map((n) => (n as any).message);
+
+  describe("useTask", () => {
+    async function setup(options = { fallback: "Couldn't save" }) {
+      return renderHook(
+        () => ({
+          state: useNotificationState(),
+          task: useTask({ name: "Save", ...options }),
+        }),
+        { wrapper: wrapper as any },
+      );
+    }
+
+    test("returns the answer and toasts the success message", async () => {
+      const hook = await setup();
+      let answer: unknown;
+      await act(async () => {
+        answer = await hook.result.current.task.run(
+          () => Promise.resolve({ success: true, id: 1 }),
+          { success: "Saved" },
+        );
+      });
+      assert.deepEqual(answer, { success: true, id: 1 });
+      assert.deepEqual(shown(hook.result.current.state), ["Saved"]);
+    });
+
+    test("a failed answer toasts its error and returns null", async () => {
+      const hook = await setup();
+      let answer: unknown = "unset";
+      await act(async () => {
+        answer = await hook.result.current.task.run(() =>
+          Promise.resolve({ error: "Name taken", success: false }),
+        );
+      });
+      assert.equal(answer, null);
+      assert.deepEqual(shown(hook.result.current.state), ["Name taken"]);
+    });
+
+    test("a thrown error is reported and toasts the fallback", async () => {
+      const seen: unknown[] = [];
+      const release = setReportSink((scope) => seen.push(scope));
+      try {
+        const hook = await setup();
+        await act(async () => {
+          await hook.result.current.task.run(() =>
+            Promise.reject(new Error("boom")),
+          );
+        });
+        assert.deepEqual(seen, ["Save"]);
+        assert.deepEqual(shown(hook.result.current.state), ["Couldn't save"]);
+      } finally {
+        release();
+      }
+    });
+
+    test("runs one job per key at a time", async () => {
+      const hook = await setup();
+      let finish: (value: unknown) => void = () => {};
+      let first: Promise<unknown> = Promise.resolve();
+      await act(async () => {
+        first = hook.result.current.task.run(
+          () => new Promise((resolve) => (finish = resolve)),
+          { key: "row" },
+        );
+      });
+      assert.equal(hook.result.current.task.busy("row"), true);
+      assert.equal(hook.result.current.task.pending, true);
+      let second: unknown = "unset";
+      await act(async () => {
+        second = await hook.result.current.task.run(
+          () => Promise.resolve(2),
+          { key: "row" },
+        );
+      });
+      assert.equal(second, null);
+      await act(async () => {
+        finish(1);
+        await first;
+      });
+      assert.equal(hook.result.current.task.busy("row"), false);
+    });
+  });
+
+  describe("usePages", () => {
+    const load = (cursor: number | null) =>
+      Promise.resolve({
+        items: cursor === null ? [1, 2] : [2, 3],
+        next: cursor === null ? 2 : null,
+        total: 3,
+      });
+
+    test("loads the first page, then appends the next without repeats", async () => {
+      const hook = await renderHook(
+        () => usePages({ id: (item: number) => item, load, name: "List" }),
+        { wrapper: wrapper as any },
+      );
+      await act(async () => {});
+      assert.deepEqual(hook.result.current.items, [1, 2]);
+      assert.equal(hook.result.current.hasMore, true);
+
+      await act(async () => hook.result.current.more());
+      await act(async () => {});
+      assert.deepEqual(hook.result.current.items, [1, 2, 3]);
+      assert.equal(hook.result.current.hasMore, false);
+    });
+
+    test("with an initial page it waits for reload", async () => {
+      let calls = 0;
+      const initial = { items: [9], next: null };
+      const hook = await renderHook(
+        () =>
+          usePages({
+            initial,
+            load: (cursor: number | null) => {
+              calls += 1;
+              return load(cursor);
+            },
+            name: "List",
+          }),
+        { wrapper: wrapper as any },
+      );
+      await act(async () => {});
+      assert.equal(calls, 0);
+      assert.deepEqual(hook.result.current.items, [9]);
+
+      await act(async () => hook.result.current.reload());
+      await act(async () => {});
+      assert.equal(calls, 1);
+      assert.deepEqual(hook.result.current.items, [1, 2]);
+    });
+
+    test("drop removes items and returns an undo", async () => {
+      const hook = await renderHook(
+        () =>
+          usePages({
+            initial: { items: [1, 2, 3], next: null, total: 3 },
+            load,
+            name: "List",
+          }),
+        { wrapper: wrapper as any },
+      );
+      let undo: () => void = () => {};
+      await act(async () => {
+        undo = hook.result.current.drop((item) => item === 2);
+      });
+      assert.deepEqual(hook.result.current.items, [1, 3]);
+      assert.equal(hook.result.current.total, 2);
+      await act(async () => undo());
+      assert.deepEqual(hook.result.current.items, [1, 2, 3]);
     });
   });
 });

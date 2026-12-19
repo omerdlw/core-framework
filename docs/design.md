@@ -17,7 +17,7 @@ A module does still need a few pieces to draw: a button, an icon, a spinner and 
 | `Spinner` | `ThemeSpinnerProps`: `className`, `size`                                                   | nothing                          |
 | `Tooltip` | `ThemeTooltipProps`: the trigger as `children`, `text`, `className`, `sideOffset`          | the trigger alone                |
 
-The component library belongs to the app. A new app copies it from the template's `src/design/components` as source and changes it freely.
+The component library belongs to the app: it lives in the app's own `src/design/components` and changes freely.
 
 ---
 

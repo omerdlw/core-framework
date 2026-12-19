@@ -16,6 +16,12 @@ export { defineBreadcrumb } from "./routing/breadcrumbs";
 export { defineDockAction } from "./commands/registry";
 export { useSurfaceFlow } from "./surface/use-flow";
 export {
+  lazySurface,
+  preloadOnIntent,
+  useSurfacePreload,
+} from "./surface/lazy";
+export type { LazySurface } from "./surface/lazy";
+export {
   useSurfaceAction,
   useSurfaceDimensions,
   useSurfaceHeader,

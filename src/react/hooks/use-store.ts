@@ -64,9 +64,28 @@ export function useStore<TState, TSlice = TState>(
     return selected;
   };
 
+  const serverRef = useRef<{
+    selected: TSlice;
+    selector: (state: TState) => TSlice;
+    snapshot: TState;
+  } | null>(null);
+  const getServerSnapshot = store.getServerSnapshot;
+  const getSelectedServerSnapshot = getServerSnapshot
+    ? () => {
+        const snapshot = getServerSnapshot();
+        const cached = serverRef.current;
+        if (cached?.snapshot === snapshot && cached.selector === selector) {
+          return cached.selected;
+        }
+        const selected = selector(snapshot);
+        serverRef.current = { selected, selector, snapshot };
+        return selected;
+      }
+    : getSelectedSnapshot;
+
   return useSyncExternalStore(
     store.subscribe,
     getSelectedSnapshot,
-    getSelectedSnapshot,
+    getSelectedServerSnapshot,
   );
 }

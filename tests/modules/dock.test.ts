@@ -24,6 +24,10 @@ import {
 } from "../../src/modules/dock/constants.ts";
 import { useDockConfig } from "../../src/modules/dock/hooks.ts";
 import {
+  lazySurface,
+  preloadOnIntent,
+} from "../../src/modules/dock/surface/lazy.ts";
+import {
   useDockActions,
   useDockContextActions,
   useDockGuard,
@@ -2606,6 +2610,8 @@ test("dock public surface is unchanged", async () => {
     "dockModule",
     "dockTheme",
     "isValidBannerUrl",
+    "lazySurface",
+    "preloadOnIntent",
     "useDock",
     "useDockActionClass",
     "useDockActions",
@@ -2630,9 +2636,62 @@ test("dock public surface is unchanged", async () => {
     "useSurfaceFlow",
     "useSurfaceHeader",
     "useSurfaceId",
+    "useSurfacePreload",
     "useSurfaceReturn",
     "useSurfaceStep",
   ]);
+});
+
+describe("lazySurface", () => {
+  const Body = () => null;
+  const fakeSurface = () => ({
+    component: Body,
+    open: (openSurface: any, props?: object) => openSurface({ props }),
+  });
+
+  test("loads once, opens with the given props and knows its component", async () => {
+    let loads = 0;
+    const opened: unknown[] = [];
+    const surface = lazySurface(async () => {
+      loads += 1;
+      return fakeSurface();
+    });
+    assert.equal(surface.shows(Body), false);
+    const openSurface = async (entry: unknown) => {
+      opened.push(entry);
+      return { closed: true } as any;
+    };
+    await surface.open(openSurface as any, { id: 1 });
+    await surface.open(openSurface as any, { id: 2 });
+    assert.equal(loads, 1);
+    assert.deepEqual(opened, [{ props: { id: 1 } }, { props: { id: 2 } }]);
+    assert.equal(surface.shows(Body), true);
+  });
+
+  test("a failed load is tried again", async () => {
+    let loads = 0;
+    const surface = lazySurface(async () => {
+      loads += 1;
+      if (loads === 1) throw new Error("offline");
+      return fakeSurface();
+    });
+    await assert.rejects(surface.preload());
+    await surface.preload();
+    assert.equal(loads, 2);
+  });
+
+  test("preloadOnIntent preloads on the first intent and stops listening", async () => {
+    const target = new EventTarget();
+    let preloads = 0;
+    const stop = preloadOnIntent(
+      [{ preload: async () => void (preloads += 1) }],
+      target,
+    );
+    target.dispatchEvent(new Event("pointermove"));
+    target.dispatchEvent(new Event("keydown"));
+    assert.equal(preloads, 1);
+    stop();
+  });
 });
 
 describe("publishDockHeightCssVar", () => {

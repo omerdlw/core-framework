@@ -312,6 +312,56 @@ describe("store", () => {
       assert.equal(Object.isFrozen(store.getSnapshot()), false);
       assert.equal(Object.isFrozen(callerOwned), false);
     });
+
+    test("a function initial state is read on first use", () => {
+      let reads = 0;
+      const store = createStore(() => {
+        reads += 1;
+        return { count: 1 };
+      });
+      assert.equal(reads, 0);
+      assert.deepEqual(store.getSnapshot(), { count: 1 });
+      store.getSnapshot();
+      assert.equal(reads, 1);
+    });
+
+    test("equal skips updates it considers the same", () => {
+      const store = createStore(
+        { id: 1, label: "a" },
+        { equal: (a, b) => a.id === b.id },
+      );
+      let notifications = 0;
+      store.subscribe(() => (notifications += 1));
+      assert.equal(store.publish({ id: 1, label: "b" }), false);
+      assert.equal(store.publish({ id: 2, label: "b" }), true);
+      assert.equal(notifications, 1);
+    });
+
+    test("server adds a server snapshot", () => {
+      assert.equal(createStore(1).getServerSnapshot, undefined);
+      const store = createStore(() => 5, { server: 0 });
+      assert.equal(store.getServerSnapshot?.(), 0);
+      assert.equal(store.getSnapshot(), 5);
+    });
+
+    test("watch runs while the store has subscribers", () => {
+      const events: string[] = [];
+      const store = createStore(0, {
+        watch: () => {
+          events.push("start");
+          return () => events.push("stop");
+        },
+      });
+      const first = store.subscribe(() => {});
+      const second = store.subscribe(() => {});
+      first();
+      first();
+      assert.deepEqual(events, ["start"]);
+      second();
+      assert.deepEqual(events, ["start", "stop"]);
+      store.subscribe(() => {});
+      assert.deepEqual(events, ["start", "stop", "start"]);
+    });
   });
 });
 

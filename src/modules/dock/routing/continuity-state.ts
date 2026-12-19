@@ -1,3 +1,4 @@
+import { isSafeInternalHref } from "@/core/navigation/utils";
 import { normalizePath } from "@/foundation/utils";
 
 import {
@@ -11,7 +12,6 @@ import type {
   DockContinuityState,
   DockReturnHandoff,
 } from "../types";
-import { isSafeInternalHref } from "./paths";
 
 function normalizeContinuitySnapshot(
   snapshot: unknown,

@@ -46,12 +46,6 @@ export function isInlineActionPathMatch(
   );
 }
 
-/** True for same-origin hrefs that start with a single slash. */
-export function isSafeInternalHref(value: unknown): boolean {
-  const href = typeof value === "string" ? value.trim() : "";
-  return href.startsWith("/") && !href.startsWith("//");
-}
-
 function withPrefix(value: string, prefix: string): string {
   if (!value) return "";
   return value.startsWith(prefix) ? value : `${prefix}${value}`;

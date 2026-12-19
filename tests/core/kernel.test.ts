@@ -440,6 +440,21 @@ describe("module host", () => {
       await rendered.unmount();
     });
 
+    test("registering for a module that is not installed warns once", async (t) => {
+      const warn = t.mock.method(console, "warn", () => {});
+      const notes = createEntriesModule("notes");
+      const { view } = renderPageWith([notes], () => {
+        useModuleRegistration("absent" as any, { a: 1 });
+        useModuleRegistration("absent" as any, { a: 2 });
+        useModuleRegistration("absent" as any, { a: 3 }, { enabled: false });
+        useModuleRegistration("notes" as any, { a: { text: "A" } });
+      });
+      const rendered = await view;
+      assert.equal(warn.mock.callCount(), 1);
+      assert.match(String(warn.mock.calls[0].arguments[1]), /"absent" is not installed/);
+      await rendered.unmount();
+    });
+
     test("a module whose entries throw does not block the others", async (t) => {
       t.mock.method(console, "error", () => {});
       const broken = defineModule({

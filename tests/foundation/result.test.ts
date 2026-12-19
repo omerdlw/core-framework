@@ -5,6 +5,7 @@ import {
   createSafeAction,
   err,
   isErr,
+  isFailure,
   isOk,
   isResult,
   map,
@@ -29,6 +30,22 @@ test("ok() creates a valid SuccessResult", () => {
   assert.ok(isResult(result));
   assert.ok(isOk(result));
   assert.ok(!isErr(result));
+});
+
+test("ok() without data is still a result", () => {
+  const result = ok();
+  assert.equal(result.success, true);
+  assert.equal(result.data, undefined);
+  assert.ok(isResult(result));
+});
+
+test("isFailure() accepts any value whose success is false", () => {
+  assert.ok(isFailure(err("x")));
+  assert.ok(isFailure({ error: "Couldn't save", success: false }));
+  assert.ok(!isFailure(ok(1)));
+  assert.ok(!isFailure({ success: true, title: "x" }));
+  assert.ok(!isFailure(null));
+  assert.ok(!isFailure("failed"));
 });
 
 test("err() creates a valid ErrorResult", () => {

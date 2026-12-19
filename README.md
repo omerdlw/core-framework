@@ -46,7 +46,7 @@ src/
 npm install @omerdlw/base-framework motion
 ```
 
-Peer dependencies: `next >= 15`, `react >= 19.2`, `react-dom >= 19.2`, `motion >= 12`. Node 22 or later. Upgrading from 3.x? See [MIGRATION.md](./MIGRATION.md).
+Peer dependencies: `next >= 15`, `react >= 19.2`, `react-dom >= 19.2`, `motion >= 12`. Node 22 or later.
 
 ## Quick start
 
@@ -150,8 +150,21 @@ export default function DashboardPage() {
 
 ## Public entry points
 
-| Subpath | Purpose & Key Exports |
-| :
+| Subpath           | Key exports                                                                           |
+| :---------------- | :------------------------------------------------------------------------------------ |
+| `/provider`       | `CoreProvider`                                                                        |
+| `/kernel`         | `usePage`, `defineModule`, `definePeer`, `useModuleRegistration`, `Compose`           |
+| `/result`         | `ok`, `err`, `isFailure`, `tryCatch`, `createSafeAction`, `Result`                    |
+| `/events`         | `globalEvents`, `EVENT_TYPES`                                                         |
+| `/utils`          | `createStore`, `report`, `setReportSink`, `UserError`, `defineMotion`, `createScheduler` |
+| `/recipes`        | `createCn`, `compileRecipe`, `splitVariants`                                          |
+| `/hooks`          | `useStore`, `createHold`, `useLoad`, `useGlobalEvent`, `useScrollLock`, `useHotkey`   |
+| `/theme`          | `ThemeProvider`, `defineTheme`, `useTheme`                                            |
+| `/error`          | `GlobalError`, `ModuleError`, the error reporter                                      |
+| `/modules`        | `defaultModules` and every module                                                     |
+| `/<module>`       | One per module: `/dock`, `/modal`, `/notification`, `/navigation`, …                  |
+| `/ambient/server` | `extractAmbientPalette`, `sharpDecoder`                                               |
+| `/ambient/worker` | The palette worker                                                                    |
 
 Only these subpaths are public. File paths inside `dist/` are not part of the API.
 

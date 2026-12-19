@@ -1,9 +1,9 @@
+import { isSafeInternalHref } from "@/core/navigation/utils";
 import type {
   DockItem,
   DockRoutePolicy,
   DockRoutePolicyOverrides,
 } from "../types";
-import { isSafeInternalHref } from "./paths";
 
 function getRoutePolicyOverrides(
   item: DockItem | null | undefined,

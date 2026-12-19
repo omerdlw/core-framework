@@ -1,9 +1,9 @@
+import { isSafeInternalHref } from "@/core/navigation/utils";
 import { isValidElement } from "react";
 
 import { isPlainObject } from "@/foundation/utils";
 
 import { DOCK_FOCUS_RESTORE_BLOCKED_REASONS } from "../constants";
-import { isSafeInternalHref } from "../routing/paths";
 import type {
   NormalizedSurfaceExtension,
   SurfaceDescriptor,

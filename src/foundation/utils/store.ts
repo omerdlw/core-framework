@@ -12,6 +12,7 @@ export interface ExternalStore<TState = unknown> {
     updater: Partial<TState> | ((currentState: TState) => TState),
   ) => boolean;
   readonly subscribe: (listener: () => void) => () => void;
+  readonly getServerSnapshot?: () => TState;
 }
 
 function freezeStoreSnapshot<TState>(state: TState): TState {
@@ -52,8 +53,11 @@ function freezeStoreSnapshot<TState>(state: TState): TState {
 /**
  * Options for `createStore`.
  */
-export interface CreateStoreOptions {
+export interface CreateStoreOptions<TState = unknown> {
+  equal?: (a: TState, b: TState) => boolean;
   freezeSnapshots?: boolean;
+  server?: TState;
+  watch?: (store: ExternalStore<TState>) => () => void;
 }
 
 function notifyListeners(listeners: ReadonlySet<() => void>): void {
@@ -67,27 +71,48 @@ function notifyListeners(listeners: ReadonlySet<() => void>): void {
 }
 
 /**
- * Creates an external store. Snapshots are deep-frozen outside production
- * unless `freezeSnapshots` is false.
+ * Creates an external store. The initial state may be a function, called on
+ * the first read. Snapshots are deep-frozen outside production unless
+ * `freezeSnapshots` is false. `server` is the snapshot used while rendering on
+ * the server; `watch` runs while the store has subscribers and returns its
+ * cleanup.
  */
 export function createStore<TState = Record<string, unknown>>(
-  initialState: TState,
-  { freezeSnapshots = true }: CreateStoreOptions = {},
+  initialState: TState | (() => TState),
+  options: CreateStoreOptions<TState> = {},
 ): ExternalStore<TState> {
+  const { equal = Object.is, freezeSnapshots = true, watch } = options;
   const listeners = new Set<() => void>();
   const prepare = freezeSnapshots
     ? freezeStoreSnapshot
     : <T>(state: T): T => state;
-  let snapshot = prepare(initialState);
+  let ready = false;
+  let snapshot = undefined as TState;
+  let unwatch: (() => void) | null = null;
+
+  const read = (): TState => {
+    if (!ready) {
+      ready = true;
+      snapshot = prepare(
+        typeof initialState === "function"
+          ? (initialState as () => TState)()
+          : initialState,
+      );
+    }
+    return snapshot;
+  };
 
   const publish = (
     nextStateOrUpdater: TState | ((currentState: TState) => TState),
   ): boolean => {
+    const current = read();
     const nextState =
       typeof nextStateOrUpdater === "function"
-        ? (nextStateOrUpdater as (currentState: TState) => TState)(snapshot)
+        ? (nextStateOrUpdater as (currentState: TState) => TState)(current)
         : nextStateOrUpdater;
-    if (Object.is(snapshot, nextState)) return false;
+    if (Object.is(current, nextState) || equal(current, nextState)) {
+      return false;
+    }
     snapshot = prepare(nextState);
     notifyListeners(listeners);
     return true;
@@ -99,27 +124,35 @@ export function createStore<TState = Record<string, unknown>>(
     if (typeof updater === "function") {
       return publish(updater);
     }
+    const current = read();
     if (
-      snapshot &&
-      typeof snapshot === "object" &&
+      current &&
+      typeof current === "object" &&
       updater &&
       typeof updater === "object"
     ) {
-      return publish({ ...snapshot, ...updater });
+      return publish({ ...current, ...updater });
     }
     return publish(updater as TState);
   };
 
-  return Object.freeze({
-    getSnapshot() {
-      return snapshot;
-    },
+  const store: ExternalStore<TState> = Object.freeze({
+    getSnapshot: read,
+    ...("server" in options
+      ? { getServerSnapshot: () => options.server as TState }
+      : {}),
     publish,
     setState,
     subscribe(listener: () => void) {
       if (typeof listener !== "function") return () => {};
       listeners.add(listener);
-      return () => listeners.delete(listener);
+      if (listeners.size === 1 && watch) unwatch = watch(store);
+      return () => {
+        if (!listeners.delete(listener) || listeners.size > 0) return;
+        unwatch?.();
+        unwatch = null;
+      };
     },
   });
+  return store;
 }

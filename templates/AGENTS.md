@@ -116,15 +116,16 @@ Always import from the exact subpaths exposed by `@omerdlw/base-framework`:
 | :------------------------------------- | :------------------------------------- |
 | `usePage`, `defineModule`              | `@omerdlw/base-framework/kernel`       |
 | `CoreProvider`                         | `@omerdlw/base-framework/provider`     |
-| `ok`, `err`, `isResult`, `type Result` | `@omerdlw/base-framework/result`       |
+| `ok`, `err`, `isFailure`, `Result`     | `@omerdlw/base-framework/result`       |
 | `globalEvents`, `EVENT_TYPES`          | `@omerdlw/base-framework/events`       |
-| `useToast`                             | `@omerdlw/base-framework/notification` |
-| `useDockActions`, `useDockStatus`      | `@omerdlw/base-framework/dock`         |
+| `useToast`, `useTask`, `usePages`      | `@omerdlw/base-framework/notification` |
+| `useDockActions`, `lazySurface`        | `@omerdlw/base-framework/dock`         |
 | `useModal`, `useModalContext`          | `@omerdlw/base-framework/modal`        |
 | `useAmbientTheme`                      | `@omerdlw/base-framework/ambient`      |
 | `report`, `createStore`                | `@omerdlw/base-framework/utils`        |
 | `cn`, `defineRecipe`, `splitVariants`  | `@omerdlw/base-framework/recipes`      |
 | `ThemeProvider`, `defineTheme`         | `@omerdlw/base-framework/theme`        |
+| `useStore`, `createHold`, `useLoad`    | `@omerdlw/base-framework/hooks`        |
 | `useClickOutside`, `useGlobalEvent`    | `@omerdlw/base-framework/hooks`        |
 | `Button`, `Icon`, `Spinner`, `Tooltip` | the app's own `src/design/components`  |
 

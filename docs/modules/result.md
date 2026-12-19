@@ -70,8 +70,9 @@ toast.fromResult(result, { success: "Project renamed successfully!" }); // see n
 | Export                                                        | Signature                                    | Description                                                                                                                                            |
 | :------------------------------------------------------------ | :------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Result<T, E = string>`, `SuccessResult<T>`, `ErrorResult<E>` | types                                        | `readonly` fields; both carry an optional `code`.                                                                                                      |
-| `ok(data, code?)`                                             | `→ SuccessResult<T>`                         | `code` is included only when given.                                                                                                                    |
+| `ok(data, code?)`, `ok()`                                     | `→ SuccessResult<T>`                         | `code` is included only when given. `ok()` carries `undefined`.                                                                                        |
 | `err(error, code?)`                                           | `→ ErrorResult<E>`                           |                                                                                                                                                        |
+| `isFailure(value)`                                            | `(unknown) → value is { error, success: false }` | True for any value whose `success` is false: a `Result` failure or an action's `{ success: false, error }`. `useLoad`, `useTask` and `usePages` use it. |
 | `isResult(value)`                                             | `(unknown) → value is Result`                | True for objects with a boolean `success` **and** a matching `data` (success) / `error` (failure) key. Used by `toast.promise` and `toast.fromResult`. |
 | `isOk(r)`, `isErr(r)`                                         | type guards                                  |                                                                                                                                                        |
 | `unwrap(r)`                                                   | `→ T`                                        | Returns `data`, or **throws** (the error itself if it is an `Error`, otherwise `new Error(String(error))`). Trusted internal code only.                |
@@ -123,7 +124,7 @@ So a failed `useServerAction` produces a dock error card, plus a toast if you pa
 - A Server Action must return plain serializable data: do not put `Error` instances, class instances or functions in a `Result` that crosses the network.
 - `unwrap` throws: never use it in a `"use server"` function's return path.
 - `createSafeAction`'s `schema` validates only the **first** argument.
-- `isResult` requires the matching data/error key: `{ success: true }` without `data` is **not** a Result (use `ok(undefined)`).
+- `isResult` requires the matching data/error key: `{ success: true }` without `data` is **not** a Result (use `ok()`).
 
 ## 7. File map
 
@@ -132,4 +133,4 @@ A single file, `src/foundation/result/index.ts`. It depends only on `@/foundatio
 ## 8. Dependencies
 
 - **Uses:** `@omerdlw/base-framework/utils` (`UserError`, `toUserMessage`, `report`) only.
-- **Used by:** every `server/actions.ts` in `src/features/**`, `@omerdlw/base-framework/hooks` (`useServerAction`, `useAsyncAction`), `@omerdlw/base-framework/notification` (`isResult` for `toast.fromResult` / `promise`), and route-level helpers that return `Result`.
+- **Used by:** every `server/actions.ts` in `src/features/**`, `@omerdlw/base-framework/hooks` (`useLoad`), `@omerdlw/base-framework/notification` (`isResult` for `toast.fromResult` / `promise`, `isFailure` for `useTask` and `usePages`), and route-level helpers that return `Result`.

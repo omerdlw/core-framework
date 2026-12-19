@@ -186,7 +186,7 @@ declare module "@omerdlw/base-framework/kernel" {
 }
 ```
 
-`defineModule` freezes and returns the definition. `ModuleHost` throws on **invalid ids**, **duplicate ids**, and **dependency cycles**; in development it warns when a `uses` peer is not installed. Every field except `id` is optional: a module can be only an overlay, only a registry type, only a provider.
+`defineModule` freezes and returns the definition. `ModuleHost` throws on **invalid ids**, **duplicate ids**, and **dependency cycles**; in development it warns when a `uses` peer is not installed, and `useModuleRegistration` warns once when the module it registers for is not installed. Every field except `id` is optional: a module can be only an overlay, only a registry type, only a provider.
 
 ### 6.2 Talking to other modules
 

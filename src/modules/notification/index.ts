@@ -23,6 +23,15 @@ export {
   useToast,
 } from "./hooks";
 export { notificationModule } from "./module";
+export { usePages, useTask } from "./tasks";
+export type {
+  Page,
+  Pages,
+  PagesOptions,
+  Task,
+  TaskOptions,
+  TaskRunOptions,
+} from "./tasks";
 export {
   createNotificationEntry,
   getActiveNotification,

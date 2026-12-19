@@ -9,13 +9,15 @@ import { renderToString } from "react-dom/server";
 import { globalEvents } from "../../src/foundation/events/index.ts";
 import { createStore } from "../../src/foundation/utils/index.ts";
 import {
+  createHold,
   useClickOutside,
   useGlobalEvent,
   useIsFullscreenStateActive,
+  useLoad,
   useRequiredContext,
   useStore,
 } from "../../src/react/hooks/index.ts";
-import { renderHook } from "../support/render.ts";
+import { flush, renderHook } from "../support/render.ts";
 
 afterEach(() => mock.timers.reset());
 
@@ -196,6 +198,110 @@ describe("package hooks", () => {
       await act(async () => store.publish({ a: 2 }));
 
       assert.deepEqual(hook.result.current, { a: 2 });
+    });
+  });
+
+  describe("useStore on the server", () => {
+    test("uses the store's server snapshot", () => {
+      const store = createStore(() => ({ theme: "light" }), {
+        server: { theme: "dark" },
+      });
+      function C() {
+        return h("p", null, useStore(store, (s) => s.theme));
+      }
+      assert.equal(renderToString(h(C)), "<p>dark</p>");
+    });
+  });
+
+  describe("createHold", () => {
+    test("is held while any component holds it", async () => {
+      const hold = createHold();
+      const reader = await renderHook(() => hold.useHeld());
+      assert.equal(reader.result.current, false);
+
+      const first = await renderHook(() => hold.useHold());
+      const second = await renderHook(() => hold.useHold());
+      assert.equal(reader.result.current, true);
+      assert.equal(hold.held(), true);
+
+      await first.unmount();
+      assert.equal(reader.result.current, true);
+      await second.unmount();
+      assert.equal(reader.result.current, false);
+    });
+
+    test("an inactive hold does not count", async () => {
+      const hold = createHold();
+      await renderHook(() => hold.useHold(false));
+      assert.equal(hold.held(), false);
+    });
+  });
+
+  describe("useLoad", () => {
+    test("loads the answer for its key", async () => {
+      const hook = await renderHook(() =>
+        useLoad("a", () => Promise.resolve({ success: true, title: "A" }), {
+          fallback: "Couldn't load",
+          name: "Test load",
+        }),
+      );
+      assert.deepEqual(hook.result.current, { status: "loading" });
+      await flush();
+      assert.deepEqual(hook.result.current, {
+        data: { success: true, title: "A" },
+        status: "ready",
+      });
+    });
+
+    test("a failed answer becomes an error with its message", async () => {
+      const hook = await renderHook(() =>
+        useLoad("b", () => Promise.resolve({ error: "Not found", success: false }), {
+          fallback: "Couldn't load",
+          name: "Test load",
+        }),
+      );
+      await flush();
+      assert.deepEqual(hook.result.current, {
+        error: "Not found",
+        status: "error",
+      });
+    });
+
+    test("a thrown error is reported and shown as the fallback", async () => {
+      const errors = mock.method(console, "error", () => {});
+      try {
+        const hook = await renderHook(() =>
+          useLoad("x", () => Promise.reject(new Error("boom")), {
+            fallback: "Couldn't load",
+            name: "Test load",
+          }),
+        );
+        await flush();
+        assert.deepEqual(hook.result.current, {
+          error: "Couldn't load",
+          status: "error",
+        });
+        assert.equal(errors.mock.callCount(), 1);
+      } finally {
+        errors.mock.restore();
+      }
+    });
+
+    test("a null key loads nothing", async () => {
+      let calls = 0;
+      const hook = await renderHook(() =>
+        useLoad(
+          null,
+          () => {
+            calls += 1;
+            return Promise.resolve(1);
+          },
+          { fallback: "x", name: "x" },
+        ),
+      );
+      await flush();
+      assert.equal(calls, 0);
+      assert.deepEqual(hook.result.current, { status: "loading" });
     });
   });
 
