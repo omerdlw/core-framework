@@ -21,7 +21,7 @@ const ESCAPE_ALIASES = ["esc", "escape"];
 const SPACE_KEY_NAMES = [" ", "spacebar"];
 const SPACE_ALIAS = "space";
 
-function isEditableElement(target: EventTarget | null): boolean {
+export function isEditableTarget(target: EventTarget | null): boolean {
   if (!target || typeof (target as HTMLElement).tagName !== "string") {
     return false;
   }
@@ -76,7 +76,7 @@ function keyMatches(pressedKey: string, wantedKey: string): boolean {
   return pressedKey === wantedKey;
 }
 
-function matchesKeyCombo(event: KeyboardEvent, combo: string): boolean {
+export function matchesHotkey(event: KeyboardEvent, combo: string): boolean {
   const wanted = parseCombo(combo);
   if (!wanted || !modifiersMatch(event, wanted)) return false;
   return keyMatches(event.key.toLowerCase(), wanted.key);
@@ -100,8 +100,8 @@ export function useHotkey(
     if (combos.length === 0) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!enableOnFormTags && isEditableElement(event.target)) return;
-      const matched = combos.some((c) => matchesKeyCombo(event, c));
+      if (!enableOnFormTags && isEditableTarget(event.target)) return;
+      const matched = combos.some((c) => matchesHotkey(event, c));
       if (!matched) return;
       if (preventDefault) event.preventDefault();
       if (stopPropagation) event.stopPropagation();

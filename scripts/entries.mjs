@@ -27,6 +27,7 @@ export const ENTRIES = [
   client("./error", "src/core/error/index.ts", "error/index"),
   client("./provider", "src/core/provider/index.tsx", "provider/index"),
   client("./modules", "src/modules/index.ts", "modules/index"),
+  moduleEntry("action"),
   moduleEntry("ambient"),
   {
     subpath: "./ambient/server",

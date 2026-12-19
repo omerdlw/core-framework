@@ -34,6 +34,7 @@ src/
 | [`notification`](./docs/modules/notification.md) | Toasts, `toast.fromResult`, session-expiry handling.                     |
 | [`navigation`](./docs/modules/navigation.md)     | Exit holds, payloads for the next page, back-button holds, prefetch.     |
 | [`scene`](./docs/modules/scene.md)               | Page enter/exit steps for GSAP, Motion or WAAPI, shared element handoff. |
+| [`action`](./docs/modules/action.md)             | Define an action once: dock command, menu row, shortcut, Cmd+K palette.  |
 | [`background`](./docs/modules/background.md)     | Layered video and image backgrounds, YouTube loops, cross-fades.         |
 | [`ambient`](./docs/modules/ambient.md)           | Palette extraction from media, applied as CSS variables.                 |
 | [`context-menu`](./docs/modules/context-menu.md) | Declarative, route-aware context menus.                                  |

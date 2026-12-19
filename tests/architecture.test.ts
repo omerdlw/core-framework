@@ -198,6 +198,7 @@ describe("package architecture boundaries", () => {
         "./error",
         "./provider",
         "./modules",
+        "./action",
         "./ambient",
         "./ambient/server",
         "./ambient/worker",

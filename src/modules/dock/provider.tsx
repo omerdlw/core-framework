@@ -12,6 +12,7 @@ import {
 
 import { createStore } from "@/foundation/utils";
 
+import { useActionCommands } from "./commands/actions";
 import { useDockCommandRegistry } from "./commands/registry";
 import { DockContext } from "./context";
 import { useDockHudRegistry } from "./hud/hud";
@@ -79,7 +80,9 @@ export function DockProvider({
   const [runtimeScheduler] = useState(() => scheduler || createDockScheduler());
   const [guards] = useState(createDockGuardRegistry);
 
-  const { actions: commandActions, contextActions } = useDockCommandRegistry();
+  const { actions: commandActions, contextActions: registeredActions } =
+    useDockCommandRegistry();
+  const contextActions = useActionCommands(registeredActions);
   const dockContinuity = useDockContinuity();
   const continuity = dockContinuity.actions;
 

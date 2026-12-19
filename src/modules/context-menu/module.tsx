@@ -48,7 +48,7 @@ export const contextMenuModule = defineModule({
   id: "contextMenu",
   context: ContextMenuContext,
   Provider: ContextMenuProvider,
-  uses: ["dock"],
+  uses: ["action", "dock"],
   Overlay: ContextMenuGlobal,
   registry: {
     cleanupDelayMs: REGISTRY_CLEANUP_DELAY_MS,

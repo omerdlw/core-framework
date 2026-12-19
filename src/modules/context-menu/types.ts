@@ -149,6 +149,7 @@ export interface ContextMenuResolvedHeader {
 
 export interface ContextMenuConfig {
   id?: string;
+  actions?: boolean;
   path?: string | null;
   paths?: string[] | null;
   pathMatcher?: (path: string) => boolean;

@@ -266,7 +266,7 @@ export const dockModule = defineModule({
   context: DockContext,
   Provider: DockModuleProvider,
   Overlay: Dock,
-  uses: ["loading", "media", "navigation", "notification"],
+  uses: ["action", "loading", "media", "navigation", "notification"],
   registry: {
     cleanupDelayMs: REGISTRY_CLEANUP_DELAY_MS,
     keyPolicy: "path",

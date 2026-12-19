@@ -64,6 +64,11 @@
       "import": "./dist/modules/index.js",
       "default": "./dist/modules/index.js"
     },
+    "./action": {
+      "types": "./dist/action/index.d.ts",
+      "import": "./dist/action/index.js",
+      "default": "./dist/action/index.js"
+    },
     "./ambient": {
       "types": "./dist/ambient/index.d.ts",
       "import": "./dist/ambient/index.js",

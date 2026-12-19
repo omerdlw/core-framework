@@ -283,3 +283,10 @@ export function prepareMenu(
   const items = resolveMenuItems(config, nextContext);
   return items.length ? { context: nextContext, items } : null;
 }
+
+export function createMenuContext(
+  event: MouseEvent,
+  pathname: string | undefined,
+): ContextMenuContextValue {
+  return buildMenuContext({}, event, pathname, resolveEventTarget(event));
+}

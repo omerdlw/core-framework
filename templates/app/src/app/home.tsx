@@ -1,5 +1,6 @@
 "use client";
 
+import { useActions } from "@omerdlw/base-framework/action";
 import { usePage } from "@omerdlw/base-framework/kernel";
 import {
   defineModal,
@@ -44,6 +45,24 @@ export function HomeView() {
   });
   const toast = useToast();
   const [openHello] = useModal(helloModal);
+  useActions([
+    {
+      icon: "lucide:check",
+      id: "home.save",
+      in: ["dock", "menu", "palette"],
+      label: "Show a toast",
+      run: () => toast("Saved"),
+      shortcut: "s",
+    },
+    {
+      icon: "lucide:panel-top",
+      id: "home.hello",
+      in: ["menu", "palette"],
+      label: "Open a modal",
+      run: () => openHello(),
+      shortcut: "m",
+    },
+  ]);
   const scene = useScene({
     enter: sceneEnter,
     exit: sceneExit,
@@ -59,8 +78,8 @@ export function HomeView() {
         Base App
       </h1>
       <p className="text-zinc-400" {...scene.part("copy")}>
-        The dock at the bottom comes from usePage. Edit src/app/home.tsx to
-        start.
+        The dock at the bottom comes from usePage. Press Cmd+K or Ctrl+K for the
+        command palette. Edit src/app/home.tsx to start.
       </p>
       <div className="flex gap-3" {...scene.part("actions")}>
         <button className={BUTTON} onClick={() => toast("Saved")} type="button">

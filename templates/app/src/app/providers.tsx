@@ -1,5 +1,6 @@
 "use client";
 
+import { actionModule } from "@omerdlw/base-framework/action";
 import { contextMenuModule } from "@omerdlw/base-framework/context-menu";
 import { dockModule } from "@omerdlw/base-framework/dock";
 import { type AppRegistryEntry, Compose } from "@omerdlw/base-framework/kernel";
@@ -14,6 +15,7 @@ import type { ReactNode } from "react";
 import { DesignProvider } from "@/design/provider";
 
 const MODULES = Object.freeze([
+  actionModule,
   navigationModule,
   dockModule,
   contextMenuModule,

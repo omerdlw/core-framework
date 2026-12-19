@@ -11,7 +11,7 @@
 | **Renders**        | `Dock` overlay, portalled to `document.body`, DOM id `dock-card-stack`                                                                                     |
 | **Registry type**  | `dock` (key policy `path`, lifecycle `route`, cleanup delay 600 ms, entries merged by priority)                                                            |
 | **Page slice**     | `usePage({ dock: {…} })` → controller `page.modules.dock`                                                                                                  |
-| **Peers (`uses`)** | `loading`, `media`, `navigation`, `notification` (optional; inert stand-ins when absent, a private navigator for `navigation`)                             |
+| **Peers (`uses`)** | `action`, `loading`, `media`, `navigation`, `notification` (optional; inert stand-ins when absent, a private navigator for `navigation`)                   |
 | **Theme**          | `dockTheme` slots in `src/config/dock.module.theme.ts`                                                                                                     |
 | **Events it owns** | `DOCK_STATUS_SET`, `DOCK_STATUS_CLEAR`, `DOCK_GUARD`, `DOCK_NOT_FOUND`, `DOCK_NAVIGATE_START` / `DOCK_NAVIGATE` / `DOCK_NAVIGATE_END`, `DOCK_UPDATE_BADGE` |
 | **CSS output**     | `--dock-h` on `<html>` (dock height + 16 px buffer)                                                                                                        |
@@ -727,28 +727,28 @@ Gotchas:
 
 `src/modules/dock/` uses the feature layout ([architecture §2.2](../architecture-and-rules.md#22-feature-layout)): one folder per feature, holding that feature's components, view-model hooks and logic.
 
-| Path               | Responsibility                                                                                                                                                |
-| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.ts`         | Public barrel (named exports only).                                                                                                                           |
-| `module.tsx`       | `dockModule`, page slice (`selectPageDock`, `toDockEntries`, `validateDockEntry`, `mergeDockEntries`, `openPageSurface`), kernel type augmentation.           |
-| `constants.ts`     | Event names, attention kinds/priorities, surface phases, operation enums, card dimensions, status priorities, timeouts, `dockTheme`.                          |
-| `context.ts`       | `DockContext`, `EMPTY_DOCK_STATE`, `useDockState`, `useDockSelector`, `useDockActions`, `useDockHeight`, and the media / loading / notification peers.        |
-| `provider.tsx`     | `DockProvider`: composes route bridge, expansion, operations, HUD registry, command registry, surface stack, continuity; local actions; publishes dock state. |
-| `hooks.ts`         | Page-facing hooks: `useDockRegistration`, `useDockConfig`, `useDockBanner`, `useDockDimensions`, `useSurfaceReturn`.                                          |
-| `theme.ts`         | `useDockTheme`, `useDockActionClass` and visual style resolution (`resolveDockVisualStyle`, `isValidBannerUrl`).                                              |
-| `motion.ts`        | `useDockMotion`, `useDockSurfaceTimings`, and helpers that pick from the app's dock motion by state.                                                          |
-| `utils.ts`         | Element and component helpers, `createDockScheduler`, small normalizers.                                                                                      |
-| `types/`           | Contracts split by area: `card`, `hud`, `media`, `routing`, `surface`, `surface-flow`, `theme`, and `index.ts`.                                               |
-| `stack/`           | The dock root: `Dock`, `useDockModel`, `useDock`, card props, layout, height and viewport measurement, keyboard and focus handling.                           |
-| `card/`            | `DockCardItem` (`card.tsx`, `use-card.ts`), header with title, description and badge, banner, icon, content, compact row, and card rules (`model.ts`).        |
-| `commands/`        | Context-action registry (`defineDockAction`, `useDockContextActions`) and the command bar.                                                                    |
-| `media/`           | Media controls and their view model, the scrubber, media math.                                                                                                |
-| `hud/`             | `defineHud`, `useHud`, `useDockHud`, the HUD registry, HUD definitions and the HUD view.                                                                      |
-| `items/`           | What the dock shows: the display pipeline, item identity and ordering, item building, attention and scene, operations.                                        |
-| `routing/`         | `useDockNavigation`, guards, continuity (hook and reducer), breadcrumbs and their card, prefetch, route policy, topology, paths, the route bridge.            |
-| `status/`          | Status factories and `applyStatusOverlay`, app events → statuses, `useDockStatus`, update and expiry rules, status actions.                                   |
-| `surface/`         | Public surface API (`defineSurface`, `defineStepSurface`, `useSurface`, `useSurfaceFlow`), context, normalization, builder, view model and the surface UI.    |
-| `surface/runtime/` | `useSurfaceStack` and its parts: the pure transition machine, choreography, open, steps, flows, records, URL sync.                                            |
+| Path               | Responsibility                                                                                                                                                 |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.ts`         | Public barrel (named exports only).                                                                                                                            |
+| `module.tsx`       | `dockModule`, page slice (`selectPageDock`, `toDockEntries`, `validateDockEntry`, `mergeDockEntries`, `openPageSurface`), kernel type augmentation.            |
+| `constants.ts`     | Event names, attention kinds/priorities, surface phases, operation enums, card dimensions, status priorities, timeouts, `dockTheme`.                           |
+| `context.ts`       | `DockContext`, `EMPTY_DOCK_STATE`, `useDockState`, `useDockSelector`, `useDockActions`, `useDockHeight`, and the media / loading / notification peers.         |
+| `provider.tsx`     | `DockProvider`: composes route bridge, expansion, operations, HUD registry, command registry, surface stack, continuity; local actions; publishes dock state.  |
+| `hooks.ts`         | Page-facing hooks: `useDockRegistration`, `useDockConfig`, `useDockBanner`, `useDockDimensions`, `useSurfaceReturn`.                                           |
+| `theme.ts`         | `useDockTheme`, `useDockActionClass` and visual style resolution (`resolveDockVisualStyle`, `isValidBannerUrl`).                                               |
+| `motion.ts`        | `useDockMotion`, `useDockSurfaceTimings`, and helpers that pick from the app's dock motion by state.                                                           |
+| `utils.ts`         | Element and component helpers, `createDockScheduler`, small normalizers.                                                                                       |
+| `types/`           | Contracts split by area: `card`, `hud`, `media`, `routing`, `surface`, `surface-flow`, `theme`, and `index.ts`.                                                |
+| `stack/`           | The dock root: `Dock`, `useDockModel`, `useDock`, card props, layout, height and viewport measurement, keyboard and focus handling.                            |
+| `card/`            | `DockCardItem` (`card.tsx`, `use-card.ts`), header with title, description and badge, banner, icon, content, compact row, and card rules (`model.ts`).         |
+| `commands/`        | Context-action registry (`defineDockAction`, `useDockContextActions`), actions with `in: ["dock"]` from the action module (`actions.ts`), and the command bar. |
+| `media/`           | Media controls and their view model, the scrubber, media math.                                                                                                 |
+| `hud/`             | `defineHud`, `useHud`, `useDockHud`, the HUD registry, HUD definitions and the HUD view.                                                                       |
+| `items/`           | What the dock shows: the display pipeline, item identity and ordering, item building, attention and scene, operations.                                         |
+| `routing/`         | `useDockNavigation`, guards, continuity (hook and reducer), breadcrumbs and their card, prefetch, route policy, topology, paths, the route bridge.             |
+| `status/`          | Status factories and `applyStatusOverlay`, app events → statuses, `useDockStatus`, update and expiry rules, status actions.                                    |
+| `surface/`         | Public surface API (`defineSurface`, `defineStepSurface`, `useSurface`, `useSurfaceFlow`), context, normalization, builder, view model and the surface UI.     |
+| `surface/runtime/` | `useSurfaceStack` and its parts: the pure transition machine, choreography, open, steps, flows, records, URL sync.                                             |
 
 ## 20. Dependencies
 

@@ -1,3 +1,4 @@
+import { actionModule } from "./action/module";
 import { ambientModule } from "./ambient/module";
 import { backgroundModule } from "./background/module";
 import { contextMenuModule } from "./context-menu/module";
@@ -11,6 +12,7 @@ import { notificationModule } from "./notification/module";
 import { sceneModule } from "./scene/module";
 
 export {
+  actionModule,
   ambientModule,
   backgroundModule,
   contextMenuModule,

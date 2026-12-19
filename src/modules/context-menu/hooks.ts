@@ -26,6 +26,7 @@ import {
 import { useRequiredContext, useStore } from "@/react/hooks";
 import { useTheme } from "@/react/theme";
 
+import { useActionMenuItems, withActionItems } from "./actions";
 import { contextMenuTheme } from "./constants";
 import { ContextMenuContext } from "./context";
 import {
@@ -39,7 +40,7 @@ import {
   resolveMenuHeader,
   safeInvoke,
 } from "./items";
-import { prepareMenu, resolveContextMenu } from "./resolver";
+import { createMenuContext, prepareMenu, resolveContextMenu } from "./resolver";
 import type {
   ContextMenuActions,
   ContextMenuClassNames,
@@ -125,6 +126,8 @@ function selectDockPageCard(dock: DockState): DockItem | null {
   return card && !card.isSurface ? card : null;
 }
 
+const ACTION_ONLY_MENU: ContextMenuConfig = Object.freeze({});
+
 export function useContextMenuListener(): void {
   const menus = useRegistryEntries<"contextMenu", ContextMenuConfig>(
     "contextMenu",
@@ -132,27 +135,32 @@ export function useContextMenuListener(): void {
   const dockCard = useOptionalDockState(selectDockPageCard);
   const { openMenu } = useContextMenuActions();
   const pathname = usePathname();
+  const actionItems = useActionMenuItems();
 
   useEffect(() => {
     const handleContextMenu = (event: MouseEvent) => {
       const match = resolveContextMenu(menus, pathname || undefined, event);
-      if (!match) return;
+      const extra = match?.config.actions === false ? [] : actionItems();
+      if (!match && extra.length === 0) return;
+
+      const page = resolveContextMenuPageMeta(dockCard, pathname || "");
+      const base = match
+        ? match.context
+        : createMenuContext(event, pathname || undefined);
+      const context = page ? { ...base, page } : base;
+      const config = match ? match.config : ACTION_ONLY_MENU;
+      const prepared = match
+        ? prepareMenu(config, context, event)
+        : { context, items: [] };
+      if (!prepared) return;
 
       event.preventDefault();
       event.stopPropagation();
 
-      const page = resolveContextMenuPageMeta(dockCard, pathname || "");
-      const prepared = prepareMenu(
-        match.config,
-        page ? { ...match.context, page } : match.context,
-        event,
-      );
-      if (!prepared) return;
-
       openMenu({
-        config: match.config,
+        config,
         context: prepared.context,
-        items: prepared.items,
+        items: withActionItems(prepared.items, extra),
         position: { x: event.clientX, y: event.clientY },
       });
     };
@@ -160,7 +168,7 @@ export function useContextMenuListener(): void {
     document.addEventListener("contextmenu", handleContextMenu, true);
     return () =>
       document.removeEventListener("contextmenu", handleContextMenu, true);
-  }, [dockCard, menus, openMenu, pathname]);
+  }, [actionItems, dockCard, menus, openMenu, pathname]);
 }
 
 export function useMenuDismissal(

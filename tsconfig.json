@@ -54,7 +54,8 @@
       "@omerdlw/base-framework/notification": [
         "./src/modules/notification/index.ts"
       ],
-      "@omerdlw/base-framework/scene": ["./src/modules/scene/index.ts"]
+      "@omerdlw/base-framework/scene": ["./src/modules/scene/index.ts"],
+      "@omerdlw/base-framework/action": ["./src/modules/action/index.ts"]
     }
   },
   "include": ["src/**/*"]
