@@ -27,7 +27,7 @@ describe("normalizeLoadingOptions", () => {
         minDuration: 250,
         showOverlay: false,
         skeleton: "card",
-      } as any),
+      }),
       {
         message: "Saving",
         minDuration: 250,
@@ -70,7 +70,7 @@ describe("selectPageLoading", () => {
       message: "Fetching",
     });
     const config = { isLoading: true, minDuration: 100 };
-    assert.equal(selectPageLoading(config as any), config);
+    assert.equal(selectPageLoading(config), config);
   });
 });
 

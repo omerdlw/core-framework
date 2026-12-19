@@ -432,28 +432,31 @@ describe("background utils", () => {
 
     test("a new video starts playing unless autoplay is off", () => {
       assert.equal(
-        mergeBackgroundState(base, { video: "/a.mp4" } as any).isPlaying,
+        mergeBackgroundState(base, { video: "/a.mp4" }).isPlaying,
         true,
       );
       assert.equal(
         mergeBackgroundState(base, {
           video: "/a.mp4",
           videoOptions: { autoplay: false },
-        } as any).isPlaying,
+        }).isPlaying,
         false,
       );
     });
 
     test("an explicit isPlaying wins, and removing the video keeps the old flag", () => {
       assert.equal(
-        mergeBackgroundState(base, { isPlaying: true, video: "/a.mp4" } as any)
+        mergeBackgroundState(base, { isPlaying: true, video: "/a.mp4" })
           .isPlaying,
         true,
       );
       assert.equal(
-        mergeBackgroundState({ ...base, isPlaying: true, video: "/a.mp4" }, {
-          video: null,
-        } as any).isPlaying,
+        mergeBackgroundState(
+          { ...base, isPlaying: true, video: "/a.mp4" },
+          {
+            video: null,
+          },
+        ).isPlaying,
         true,
       );
     });
@@ -465,7 +468,7 @@ describe("background utils", () => {
         { delay: 2, duration: 1 },
       );
       assert.equal(
-        mergeBackgroundState(base, { animation: null } as any).animation,
+        mergeBackgroundState(base, { animation: null }).animation,
         null,
       );
     });
@@ -540,7 +543,7 @@ describe("background utils", () => {
 
   test("selectPageBackground normalises or returns null", () => {
     assert.equal(selectPageBackground(null), null);
-    assert.deepEqual(selectPageBackground("/a.jpg" as any), {
+    assert.deepEqual(selectPageBackground("/a.jpg"), {
       image: "/a.jpg",
     });
   });

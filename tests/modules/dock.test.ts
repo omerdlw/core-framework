@@ -1404,28 +1404,28 @@ describe("dock utils: focus and targets", () => {
 
 describe("dock utils: item identity and keys", () => {
   test("getItemKey prefers id, then path, name and type", () => {
-    assert.equal(getItemKey({ id: "a", path: "/p" } as any), "dock-card:a");
-    assert.equal(getItemKey({ path: "/p" } as any), "dock-card:/p");
-    assert.equal(getItemKey({ name: "n" } as any), "dock-card:n");
+    assert.equal(getItemKey({ id: "a", path: "/p" }), "dock-card:a");
+    assert.equal(getItemKey({ path: "/p" }), "dock-card:/p");
+    assert.equal(getItemKey({ name: "n" }), "dock-card:n");
     assert.equal(getItemKey(null, 4), "dock-card:slot-4");
   });
 
   test("measurement keys describe the visual state", () => {
     assert.equal(
-      getItemMeasurementKey({ expanded: true, link: { path: "/a" } as any }),
+      getItemMeasurementKey({ expanded: true, link: { path: "/a" } }),
       "/a:standard:expanded",
     );
     assert.equal(
       getItemMeasurementKey({
         expanded: false,
-        link: { isLoading: true, path: "/a" } as any,
+        link: { isLoading: true, path: "/a" },
       }),
       "/a:loading:collapsed",
     );
     assert.equal(
       getItemMeasurementKey({
         expanded: false,
-        link: { isSurface: true, path: "/a", surfacePhase: "closing" } as any,
+        link: { isSurface: true, path: "/a", surfacePhase: "closing" },
       }),
       "/a:surface-closing:collapsed",
     );
@@ -1433,7 +1433,7 @@ describe("dock utils: item identity and keys", () => {
       getItemMeasurementKey({
         expanded: true,
         isHud: true,
-        link: { name: "hud" } as any,
+        link: { name: "hud" },
       }),
       "hud:hud:expanded",
     );
@@ -1537,7 +1537,7 @@ describe("dock utils: item lists", () => {
       "/account",
       "/other",
     ]);
-    assert.equal(removeAncestorDuplicates([{ path: "/a" } as any]).length, 1);
+    assert.equal(removeAncestorDuplicates([{ path: "/a" }]).length, 1);
   });
 
   test("a throwing keepWhenDescendant policy removes the ancestor", () => {
@@ -1559,7 +1559,7 @@ describe("dock utils: item lists", () => {
 
     assert.equal(next[1].name, "new");
     assert.equal(items[1].name, "account");
-    assert.equal(replaceActiveItem(items, -1, { name: "x" } as any), items);
+    assert.equal(replaceActiveItem(items, -1, { name: "x" }), items);
     assert.equal(replaceActiveItem(items, 1, null), items);
   });
 
@@ -1887,7 +1887,7 @@ describe("surface flows", () => {
   test("a flow needs an id and a surface factory", () => {
     assert.equal(createSurfaceFlowDefinition(null), null);
     assert.equal(
-      createSurfaceFlowDefinition({ id: "  ", createSurface } as any),
+      createSurfaceFlowDefinition({ id: "  ", createSurface }),
       null,
     );
     assert.equal(createSurfaceFlowDefinition({ id: "x" } as any), null);
@@ -1925,7 +1925,7 @@ describe("surface flows", () => {
         createSurface,
         id: "x",
         returnTo: "https://evil.com",
-      } as any)!.returnHandshake,
+      })!.returnHandshake,
       null,
     );
   });
@@ -2204,10 +2204,10 @@ describe("dock display", () => {
   });
 
   test("isNotFoundItem recognises the flag, the path and the type", () => {
-    assert.equal(isNotFoundItem({ isNotFound: true } as any), true);
-    assert.equal(isNotFoundItem({ path: "not-found" } as any), true);
-    assert.equal(isNotFoundItem({ type: "NOT_FOUND" } as any), true);
-    assert.equal(isNotFoundItem({ path: "/a" } as any), false);
+    assert.equal(isNotFoundItem({ isNotFound: true }), true);
+    assert.equal(isNotFoundItem({ path: "not-found" }), true);
+    assert.equal(isNotFoundItem({ type: "NOT_FOUND" }), true);
+    assert.equal(isNotFoundItem({ path: "/a" }), false);
     assert.equal(isNotFoundItem(null), false);
   });
 
@@ -2449,14 +2449,14 @@ describe("dock pending route hold", () => {
       selectPendingRouteItem({
         ...args,
         isHolding: true,
-        match: { isFallback: false, item: movie } as any,
+        match: { isFallback: false, item: movie },
       }),
       movie,
     );
     assert.equal(
       selectPendingRouteItem({
         ...args,
-        heldItem: home as any,
+        heldItem: home,
         isHolding: true,
         match: fallback,
         pathname: "/",
@@ -2674,7 +2674,7 @@ describe("dock cards: front card", () => {
         clearHoverState: noop,
         clearHud: null,
         contextActions: [],
-        dockItems: [{ path: front }, { path: "/" }] as any,
+        dockItems: [{ path: front }, { path: "/" }],
         expanded: false,
         handleContentHeightChange: noop,
         hud: null,

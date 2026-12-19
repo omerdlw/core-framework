@@ -66,7 +66,12 @@ export interface NavigationRouter {
   back?(): void;
   prefetch(
     href: string,
-    options?: { kind?: NavigationPrefetchKind; onInvalidate?: () => void },
+    options?: {
+      // Next.js renames its prefetch kinds between releases, so the router
+      // surface accepts any string and the navigator only sends its own kinds.
+      kind?: NavigationPrefetchKind | (string & {});
+      onInvalidate?: () => void;
+    },
   ): void;
   push(href: string, options?: { scroll?: boolean }): void;
   replace(href: string, options?: { scroll?: boolean }): void;

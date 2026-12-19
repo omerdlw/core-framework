@@ -137,7 +137,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "rm -rf dist && ./node_modules/.bin/tsup && ./node_modules/.bin/tsc --emitDeclarationOnly --outDir dist && node scripts/rewrite-dts-aliases.mjs",
+    "build": "rm -rf dist && ./node_modules/.bin/tsup && ./node_modules/.bin/tsc --emitDeclarationOnly --rootDir src --outDir dist && node scripts/rewrite-dts-aliases.mjs",
     "prepublishOnly": "npm run build && npm run test:dist",
     "dev": "./node_modules/.bin/tsup --watch",
     "type-check": "./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/tsc -p templates && ./node_modules/.bin/tsc -p tests/types",
@@ -154,7 +154,7 @@
     "clean": "rm -rf dist *.tgz"
   },
   "peerDependencies": {
-    "motion": "^12.0.0 || ^13.0.0",
+    "motion": "^12.0.0 || ^13.0.0 || ^15.0.0",
     "next": ">=15.0.0",
     "react": ">=19.2.0",
     "react-dom": ">=19.2.0",
@@ -166,26 +166,26 @@
     }
   },
   "dependencies": {
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@babel/core": "7.29.7",
     "@babel/preset-typescript": "7.28.5",
-    "@eslint/js": "^9.39.5",
-    "@types/node": "^22.13.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.14.0",
-    "happy-dom": "^20.14.5",
-    "motion": "^13.5.0",
-    "prettier": "^3.10.1",
-    "tsup": "^8.5.1",
-    "typescript": "^5.8.2",
-    "typescript-eslint": "^8.72.2"
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "motion": "^15.0.3",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   },
   "license": "MIT"
 }
