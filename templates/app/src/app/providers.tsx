@@ -8,6 +8,7 @@ import { modalModule } from "@omerdlw/base-framework/modal";
 import { navigationModule } from "@omerdlw/base-framework/navigation";
 import { notificationModule } from "@omerdlw/base-framework/notification";
 import { CoreProvider } from "@omerdlw/base-framework/provider";
+import { sceneModule } from "@omerdlw/base-framework/scene";
 import type { ReactNode } from "react";
 
 import { DesignProvider } from "@/design/provider";
@@ -19,6 +20,7 @@ const MODULES = Object.freeze([
   loadingModule,
   modalModule,
   notificationModule,
+  sceneModule,
 ]);
 
 const REGISTRY: readonly AppRegistryEntry[] = Object.freeze([

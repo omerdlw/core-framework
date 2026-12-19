@@ -10,7 +10,7 @@
 - **Engine:** Next.js 16 (App Router), React 19
 - **Core Framework:** `@omerdlw/base-framework` (Microkernel & Declarative UI Modules)
 - **Styling:** Tailwind CSS v4 (the app owns every token and utility; the framework ships no CSS)
-- **Motion:** Motion (v13) with hardware GPU acceleration (`translate3d`, `scale`). Framework modules ship no animation of their own: the dock, modal, toast, context-menu and background motion lives in this app's theme files (`motion` next to `slots`), with tempo and vocabulary from `defineMotion`. Change module animation there, never in the framework.
+- **Motion:** Motion (v13) with hardware GPU acceleration (`translate3d`, `scale`). Framework modules ship no animation of their own: the dock, modal, toast, context-menu and background motion lives in this app's theme files (`motion` next to `slots`), with tempo and vocabulary from `defineMotion`. Change module animation there, never in the framework. Page transitions use `useScene` from `@omerdlw/base-framework/scene`: the steps (`src/design/motion/scene.ts`, or GSAP/Motion code in the page) are the app's, the framework only runs and cancels them.
 - **Icons:** the app's own `<Icon icon="solar:..." />`; the framework's modules draw with it through `ThemeProvider` `components` and name their icons by key (`icons`)
 
 ---

@@ -53,7 +53,8 @@
       ],
       "@omerdlw/base-framework/notification": [
         "./src/modules/notification/index.ts"
-      ]
+      ],
+      "@omerdlw/base-framework/scene": ["./src/modules/scene/index.ts"]
     }
   },
   "include": ["src/**/*"]

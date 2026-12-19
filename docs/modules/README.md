@@ -13,6 +13,7 @@ One page per module/core entry. Each page answers, from the big picture down to 
 | Modal          | `@omerdlw/base-framework/modal`                           | [modal.md](./modal.md)                   | Promise-based stacked dialogs                                                                      | `modal`              | `modal`       |
 | Notification   | `@omerdlw/base-framework/notification`                    | [notification.md](./notification.md)     | Single-slot toasts docked to the dock; event-driven feedback                                       | `notification`       | —             |
 | Navigation     | `@omerdlw/base-framework/navigation`                      | [navigation.md](./navigation.md)         | Trips: exit holds, payload to the next page, back-button hold, intent prefetch                     | —                    | —             |
+| Scene          | `@omerdlw/base-framework/scene`                           | [scene.md](./scene.md)                   | Page enter/exit steps with any engine, shared element handoff on trips                             | —                    | —             |
 | Loading        | `@omerdlw/base-framework/loading`                         | [loading.md](./loading.md)               | Loading overlay + busy flag                                                                        | `loading`            | `loading`     |
 | Background     | `@omerdlw/base-framework/background`                      | [background.md](./background.md)         | Image / video / YouTube layer behind the page                                                      | `background`         | `background`  |
 | Media          | `@omerdlw/base-framework/media`                           | [media.md](./media.md)                   | The active media session the dock controls operate on                                              | `media`              | `media`       |
@@ -45,6 +46,7 @@ Modules never import each other. They connect through three channels only:
 | dock → `loading`              | `definePeer`             | Page-loading flag; `stopLoading()` after navigation.                                                       |
 | dock → `media`                | `definePeer`             | Play/pause icon, media controls.                                                                           |
 | dock → `notification`         | `definePeer`             | Is a toast visible (breadcrumbs yield).                                                                    |
+| scene → `navigation`          | barrel (`uses`)          | Exit holds, the `scene` payload and the arriving trip. Without it only `enter` runs.                       |
 | dock → `navigation`           | `useModule`              | Transactions are its trips; card prefetch uses its warm cache. Without it the dock runs its own navigator. |
 | background → `media`          | `definePeer`             | Registers the background video as source `background`.                                                     |
 | ambient → `background`        | `useModuleState`         | Poster URL as the default tint image.                                                                      |
@@ -89,19 +91,21 @@ Rules of thumb:
 | media        |  flat   |      ✅      |   ✅    |    —    |    ✅     |    —     | `playback.ts`, `session.ts`                                                     |
 | modal        |  flat   |      ✅      |   ✅    |   ✅    |    ✅     |    ✅    | `container.tsx`, `layout.ts`, `dom.ts`                                          |
 | navigation   |  flat   |      ✅      |   ✅    |    —    |     —     |    —     | `listeners.ts`; the navigator machine lives in `src/core/navigation/`           |
+| scene        |  flat   |      —       |   ✅    |    —    |     —     |    —     | `playback.ts`, `presets.ts`, `settings.ts`, `shared.ts`                         |
 | notification |  flat   |      ✅      |   ✅    |   ✅    |    ✅     |    ✅    |                                                                                 |
 
 ### 4.2 Why some optional slots are absent
 
-| Module         | Absent                  | Reason                                                                                                                                 |
-| :------------- | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| `ambient`      | `overlay`, `motion`     | Renders nothing: it writes CSS custom properties; transitions are CSS classes from the theme.                                          |
-| `controls`     | `context`, `motion`     | Stateless: entries live in the registry and layout is measured from the DOM. No animation.                                             |
-| `loading`      | `motion`                | The overlay renders `Spinner` (or a skeleton) and mounts/unmounts instantly.                                                           |
-| `navigation`   | `overlay`, `motion`     | Renders nothing: it binds the router and listens to the document; animation is the app's, in its holds.                                |
-| `media`        | `motion`                | Renders nothing; `overlay.tsx` holds only the components that return `null` (`MediaSource`, `MediaOverlay`).                           |
-| `notification` | builder                 | Toasts are imperative: `useToast` (in `hooks.ts`) plays the builder role.                                                              |
-| core `error`   | provider, builder, view | Boundaries are class components configured through props; `boundary.tsx` is the view, `listener.ts` and `reporter.ts` are topic files. |
+| Module         | Absent                         | Reason                                                                                                                                 |
+| :------------- | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| `ambient`      | `overlay`, `motion`            | Renders nothing: it writes CSS custom properties; transitions are CSS classes from the theme.                                          |
+| `controls`     | `context`, `motion`            | Stateless: entries live in the registry and layout is measured from the DOM. No animation.                                             |
+| `loading`      | `motion`                       | The overlay renders `Spinner` (or a skeleton) and mounts/unmounts instantly.                                                           |
+| `navigation`   | `overlay`, `motion`            | Renders nothing: it binds the router and listens to the document; animation is the app's, in its holds.                                |
+| `scene`        | `context`, `overlay`, `motion` | Renders nothing and keeps no state; steps and their values come from the app.                                                          |
+| `media`        | `motion`                       | Renders nothing; `overlay.tsx` holds only the components that return `null` (`MediaSource`, `MediaOverlay`).                           |
+| `notification` | builder                        | Toasts are imperative: `useToast` (in `hooks.ts`) plays the builder role.                                                              |
+| core `error`   | provider, builder, view        | Boundaries are class components configured through props; `boundary.tsx` is the view, `listener.ts` and `reporter.ts` are topic files. |
 
 ## 5. Adding a module
 

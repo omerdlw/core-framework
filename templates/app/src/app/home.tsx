@@ -8,6 +8,9 @@ import {
   useModal,
 } from "@omerdlw/base-framework/modal";
 import { useToast } from "@omerdlw/base-framework/notification";
+import { useScene } from "@omerdlw/base-framework/scene";
+
+import { sceneEnter, sceneExit } from "@/design/motion/scene";
 
 const BUTTON =
   "h-10 cursor-pointer rounded-full bg-white/5 px-5 text-sm font-medium ring-1 ring-inset ring-white/10 hover:bg-white/10";
@@ -41,15 +44,25 @@ export function HomeView() {
   });
   const toast = useToast();
   const [openHello] = useModal(helloModal);
+  const scene = useScene({
+    enter: sceneEnter,
+    exit: sceneExit,
+    parts: ["title", "copy", "actions"],
+  });
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-6 pb-40">
-      <h1 className="text-3xl font-semibold">Base App</h1>
-      <p className="text-zinc-400">
+    <main
+      className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-6 pb-40"
+      ref={scene.ref}
+    >
+      <h1 className="text-3xl font-semibold" {...scene.part("title")}>
+        Base App
+      </h1>
+      <p className="text-zinc-400" {...scene.part("copy")}>
         The dock at the bottom comes from usePage. Edit src/app/home.tsx to
         start.
       </p>
-      <div className="flex gap-3">
+      <div className="flex gap-3" {...scene.part("actions")}>
         <button className={BUTTON} onClick={() => toast("Saved")} type="button">
           Show a toast
         </button>

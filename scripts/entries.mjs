@@ -49,6 +49,7 @@ export const ENTRIES = [
   moduleEntry("modal"),
   moduleEntry("navigation"),
   moduleEntry("notification"),
+  moduleEntry("scene"),
 ];
 
 export function buildExports() {

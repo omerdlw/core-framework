@@ -210,6 +210,7 @@ describe("package architecture boundaries", () => {
         "./modal",
         "./navigation",
         "./notification",
+        "./scene",
       ].sort(),
     );
   });

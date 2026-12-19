@@ -8,6 +8,7 @@ import { mediaModule } from "./media/module";
 import { modalModule } from "./modal/module";
 import { navigationModule } from "./navigation/module";
 import { notificationModule } from "./notification/module";
+import { sceneModule } from "./scene/module";
 
 export {
   ambientModule,
@@ -20,6 +21,7 @@ export {
   modalModule,
   navigationModule,
   notificationModule,
+  sceneModule,
 };
 
 export const defaultModules = Object.freeze([
