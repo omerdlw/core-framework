@@ -72,15 +72,15 @@ Use `cookie` for anything that changes layout or motion on the first paint, `loc
 
 ### `definePreferences<T>(config)`
 
-| Field                      | Meaning                                                                                                                       |
-| :------------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| `key`                      | Storage key and cookie name.                                                                                                  |
-| `defaults`                 | The value when nothing is stored; objects are merged under stored values.                                                     |
-| `version`                  | Default `1`. Raise it when the shape changes.                                                                                 |
-| `migrate(stored, version)` | Turns an older stored value into the current one; `null`/`undefined` drops it. Without `migrate`, older versions are dropped. |
-| `validate(value)`          | Returns the value to use, or `null` to fall back to the defaults.                                                             |
-| `storage`                  | A kind or a `StorageAdapter`.                                                                                                 |
-| `cookie`                   | Cookie options for `"cookie"`.                                                                                                |
+| Field                      | Meaning                                                                                                                                                                                                                                                                                          |
+| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `key`                      | Storage key and cookie name.                                                                                                                                                                                                                                                                     |
+| `defaults`                 | The value when nothing is stored; objects are merged under stored values.                                                                                                                                                                                                                        |
+| `version`                  | Default `1`. Raise it when the shape changes.                                                                                                                                                                                                                                                    |
+| `migrate(stored, version)` | Turns an older stored value into the current one; `null`/`undefined` drops it. A value saved before preferences existed (a raw string or JSON without the envelope) arrives with version `0`, so old `localStorage` or cookie values can be kept. Without `migrate`, older versions are dropped. |
+| `validate(value)`          | Returns the value to use, or `null` to fall back to the defaults.                                                                                                                                                                                                                                |
+| `storage`                  | A kind or a `StorageAdapter`.                                                                                                                                                                                                                                                                    |
+| `cookie`                   | Cookie options for `"cookie"`.                                                                                                                                                                                                                                                                   |
 
 The definition exposes `key`, `defaults`, `version`, `parse(raw)`, `serialize(value)` and `storage()`.
 

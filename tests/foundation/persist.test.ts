@@ -42,6 +42,32 @@ describe("definePreferences", () => {
         settings.parse(JSON.stringify({ animations: false })),
         settings.defaults,
       );
+      assert.equal(reports.length, 0);
+    } finally {
+      restore();
+    }
+  });
+
+  test("values saved before preferences existed reach migrate as version 0", () => {
+    const legacy = definePreferences<{ region: string }>({
+      defaults: { region: "US" },
+      key: "guffin:watch-region",
+      migrate: (value, version) =>
+        version === 0 && typeof value === "string" ? { region: value } : null,
+    });
+    assert.deepEqual(legacy.parse("TR"), { region: "TR" });
+    assert.deepEqual(legacy.parse(stored({ region: "DE" })), { region: "DE" });
+    const throwing = definePreferences<{ region: string }>({
+      defaults: { region: "US" },
+      key: "broken",
+      migrate: () => {
+        throw new Error("bad");
+      },
+    });
+    const reports: unknown[] = [];
+    const restore = setReportSink((...args: unknown[]) => reports.push(args));
+    try {
+      assert.equal(throwing.parse("x"), throwing.defaults);
       assert.equal(reports.length, 1);
     } finally {
       restore();

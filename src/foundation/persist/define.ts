@@ -52,17 +52,23 @@ export function definePreferences<T>(
   const version = config.version ?? 1;
   const defaults = Object.freeze(config.defaults);
 
+  const read = (raw: string): unknown => {
+    try {
+      return JSON.parse(raw) as unknown;
+    } catch {
+      return raw;
+    }
+  };
+
   const parse = (raw: string | null | undefined): T => {
     if (!raw) return defaults;
     try {
-      const stored: unknown = JSON.parse(raw);
-      if (!isEnvelope(stored)) return defaults;
-      const current =
-        stored.v === version
+      const stored = read(raw);
+      const current = isEnvelope(stored)
+        ? stored.v === version
           ? stored.d
-          : config.migrate
-            ? config.migrate(stored.d, stored.v)
-            : undefined;
+          : config.migrate?.(stored.d, stored.v)
+        : config.migrate?.(stored, 0);
       if (current === undefined || current === null) return defaults;
       const merged = withDefaults(defaults, current);
       if (!config.validate) return merged as T;
