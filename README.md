@@ -189,6 +189,24 @@ npm run verify   # format, lint, type-check, architecture, tests, build, dist sm
 
 Tests run with Node's built-in test runner on the uncompiled source; the build compiles client entries with the React Compiler and smoke-tests the bundle.
 
+### Trying a change in an app
+
+```bash
+npm run sync -- ../Guffin           # build once and copy the package into the app's node_modules
+npm run sync -- ../Guffin --watch   # rebuild and copy again on every change under src/
+```
+
+The copy is what `npm publish` would ship, so the app sees the real package, with its own React. Run `npm install` in the app to go back to the published version.
+
+### Releasing
+
+```bash
+npm version 4.2.0
+git push --follow-tags
+```
+
+The `v4.2.0` tag starts the Release workflow: it checks the tag against `package.json`, runs `npm run verify` and publishes to npm with provenance. It needs an npm automation token in the repository secret `NPM_TOKEN`.
+
 ## License
 
 MIT © [Ömer Deliavcı](https://github.com/omerdlw)

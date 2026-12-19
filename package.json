@@ -139,6 +139,7 @@
     "build": "rm -rf dist && ./node_modules/.bin/tsup && ./node_modules/.bin/tsc --emitDeclarationOnly --rootDir src --outDir dist && node scripts/rewrite-dts-aliases.mjs",
     "prepublishOnly": "npm run build && npm run test:dist",
     "dev": "./node_modules/.bin/tsup --watch",
+    "sync": "node scripts/sync-app.mjs",
     "type-check": "./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/tsc -p templates && ./node_modules/.bin/tsc -p tests/types",
     "lint": "./node_modules/.bin/eslint .",
     "lint:fix": "./node_modules/.bin/eslint . --fix",
