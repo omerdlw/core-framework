@@ -19,7 +19,7 @@ import {
   useDockMediaActions,
   useDockSelector,
 } from "../context";
-import { applyMediaAction } from "../media/controls";
+import { applyMediaAction } from "../media/action";
 import { isInlineActionPathMatch } from "../routing/paths";
 import { createDockTopology } from "../routing/topology";
 import { useDockStatus } from "../status/hooks";

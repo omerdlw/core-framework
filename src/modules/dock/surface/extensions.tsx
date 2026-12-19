@@ -3,7 +3,9 @@
 import {
   type ComponentType,
   isValidElement,
+  lazy,
   type ReactNode,
+  Suspense,
   use,
   useId,
   useLayoutEffect,
@@ -12,7 +14,6 @@ import {
 
 import type { DockActionSlot } from "../card/model";
 import { DOCK_SURFACE_PHASE } from "../constants";
-import { DockMediaControls } from "../media/controls";
 import type { DockComponentProps, DockItem } from "../types";
 import {
   ACTIVE_SURFACE_KEY,
@@ -20,6 +21,10 @@ import {
   useSurfaceAction,
   useSurfaceId,
 } from "./context";
+
+const DockMediaControls = lazy(() =>
+  import("../media/controls").then((m) => ({ default: m.DockMediaControls })),
+);
 
 // Stable subscribe for when no store is mounted.
 const NOOP_SUBSCRIBE = () => () => {};
@@ -124,7 +129,13 @@ export function DockSurfaceExtension(props: {
 
 export function renderActionSlot(slot: DockActionSlot): ReactNode {
   if (!slot) return null;
-  if (slot.kind === "media") return <DockMediaControls />;
+  if (slot.kind === "media") {
+    return (
+      <Suspense fallback={null}>
+        <DockMediaControls />
+      </Suspense>
+    );
+  }
   const { action } = slot;
   if (isValidElement(action)) return action;
   const ActionComponent = action as ComponentType;

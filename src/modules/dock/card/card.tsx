@@ -1,10 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Suspense, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { DOCK_SURFACE_PHASE } from "../constants";
-import { DockMediaScrubber } from "../media/scrubber";
 import {
   DOCK_COMPOSITOR_STYLE,
   DOCK_UNSEEN_EXIT,
@@ -25,6 +24,10 @@ import { DockCompact } from "./compact";
 import { LoadingItemContent, StandardItemContent } from "./content";
 import { isDockCardPeeking } from "./model";
 import { useDockCardItemModel } from "./use-card";
+
+const DockMediaScrubber = lazy(() =>
+  import("../media/scrubber").then((m) => ({ default: m.DockMediaScrubber })),
+);
 
 export function DockCardItem({
   ref,
@@ -346,7 +349,11 @@ export function DockCardItem({
         isStatusActive={isCurrentStatus}
       />
 
-      {showVideoScrubber && <DockMediaScrubber />}
+      {showVideoScrubber && (
+        <Suspense fallback={null}>
+          <DockMediaScrubber />
+        </Suspense>
+      )}
 
       <motion.div
         ref={cardContentRef}

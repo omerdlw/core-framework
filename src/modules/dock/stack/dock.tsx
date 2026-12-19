@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import type { ReactPortal } from "react";
+import { lazy, type ReactPortal, Suspense } from "react";
 import { createPortal } from "react-dom";
 
 import { DockCardItem } from "../card/card";
@@ -12,11 +12,16 @@ import {
   getDockStackTransformTransition,
   useDockMotion,
 } from "../motion";
-import { DockBreadcrumbsCard } from "../routing/breadcrumbs-card";
 import { DockSurfaceControls } from "../surface/controls";
 import { useDockTheme } from "../theme";
 import { useDockModel } from "./use-dock-model";
 import { useDockSize } from "./use-size";
+
+const DockBreadcrumbsCard = lazy(() =>
+  import("../routing/breadcrumbs-card").then((m) => ({
+    default: m.DockBreadcrumbsCard,
+  })),
+);
 
 /** Renders the dock: card stack, backdrop, breadcrumbs and surface controls, in a portal. */
 export function Dock(): ReactPortal | null {
@@ -110,7 +115,9 @@ export function Dock(): ReactPortal | null {
         />
         <AnimatePresence>
           {isBreadcrumbsCardVisible && (
-            <DockBreadcrumbsCard onNavigate={navigate} />
+            <Suspense key="breadcrumbs" fallback={null}>
+              <DockBreadcrumbsCard onNavigate={navigate} />
+            </Suspense>
           )}
         </AnimatePresence>
         <AnimatePresence initial={false}>
