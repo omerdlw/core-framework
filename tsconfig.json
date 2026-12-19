@@ -21,6 +21,7 @@
       "@/*": ["./src/*"],
       "@omerdlw/base-framework": ["./src/index.ts"],
       "@omerdlw/base-framework/result": ["./src/foundation/result/index.ts"],
+      "@omerdlw/base-framework/server": ["./src/foundation/server/index.ts"],
       "@omerdlw/base-framework/events": ["./src/foundation/events/index.ts"],
       "@omerdlw/base-framework/utils": ["./src/foundation/utils/index.ts"],
       "@omerdlw/base-framework/recipes": ["./src/foundation/recipes/index.ts"],

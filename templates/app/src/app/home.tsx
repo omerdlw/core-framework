@@ -1,7 +1,7 @@
 "use client";
 
 import { useActions } from "@omerdlw/base-framework/action";
-import { useQuery } from "@omerdlw/base-framework/data";
+import { useMutation, useQuery } from "@omerdlw/base-framework/data";
 import { usePage } from "@omerdlw/base-framework/kernel";
 import {
   defineModal,
@@ -14,6 +14,7 @@ import { useScene } from "@omerdlw/base-framework/scene";
 
 import { sceneEnter, sceneExit } from "@/design/motion/scene";
 
+import { sayHello } from "./actions";
 import { serverTimeQuery } from "./queries";
 
 const BUTTON =
@@ -49,6 +50,11 @@ export function HomeView() {
   const toast = useToast();
   const [openHello] = useModal(helloModal);
   const serverTime = useQuery(serverTimeQuery, undefined);
+  const hello = useMutation(sayHello, {
+    onError: (error) =>
+      toast(typeof error === "string" ? error : "Something went wrong"),
+    onSuccess: (message) => toast(message),
+  });
   useActions([
     {
       icon: "lucide:check",
@@ -65,6 +71,12 @@ export function HomeView() {
       label: "Open a modal",
       run: () => openHello(),
       shortcut: "m",
+    },
+    {
+      icon: "lucide:hand",
+      id: "home.hello-server",
+      label: "Say hello from the server",
+      run: () => hello.run({ name: "Base" }),
     },
     {
       icon: "lucide:refresh-cw",

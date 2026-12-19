@@ -21,6 +21,7 @@ export const ENTRIES = [
   foundation("events"),
   foundation("utils"),
   foundation("recipes"),
+  foundation("server"),
   client("./hooks", "src/react/hooks/index.ts", "hooks/index"),
   client("./theme", "src/react/theme/index.tsx", "theme/index"),
   client("./kernel", "src/core/kernel/index.ts", "kernel/index"),

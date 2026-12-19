@@ -192,6 +192,7 @@ describe("package architecture boundaries", () => {
         "./events",
         "./utils",
         "./recipes",
+        "./server",
         "./hooks",
         "./theme",
         "./kernel",

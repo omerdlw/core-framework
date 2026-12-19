@@ -13,7 +13,7 @@ The framework holds no design. Every class, timing and icon comes from the app's
 
 ```
 src/
-├── foundation/   Layer 0  Pure and server-safe: Result, event bus, utils, recipes
+├── foundation/   Layer 0  Pure and server-safe: Result, server kit, event bus, utils, recipes
 ├── react/        Layer 1  React primitives: hooks, theme, headless UI components
 ├── core/         Layer 2  Kernel (registry, module host, usePage), errors, navigation
 └── modules/      Layer 3  dock, modal, notification, background, ambient, …
@@ -169,6 +169,7 @@ export default function DashboardPage() {
 | `/provider`       | `CoreProvider`                                                                           |
 | `/kernel`         | `usePage`, `defineModule`, `definePeer`, `useModuleRegistration`, `Compose`              |
 | `/result`         | `ok`, `err`, `isFailure`, `tryCatch`, `createSafeAction`, `Result`                       |
+| `/server`         | `createServer`, steps (`requireAuth`, `rateLimit`, …), `fail`, `fetchResult`             |
 | `/events`         | `globalEvents`, `EVENT_TYPES`                                                            |
 | `/utils`          | `createStore`, `report`, `setReportSink`, `UserError`, `defineMotion`, `createScheduler` |
 | `/recipes`        | `createCn`, `compileRecipe`, `splitVariants`                                             |
