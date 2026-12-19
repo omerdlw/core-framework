@@ -170,6 +170,8 @@ export default function DashboardPage() {
 | `/kernel`         | `usePage`, `defineModule`, `definePeer`, `useModuleRegistration`, `Compose`              |
 | `/result`         | `ok`, `err`, `isFailure`, `tryCatch`, `createSafeAction`, `Result`                       |
 | `/server`         | `createServer`, steps (`requireAuth`, `rateLimit`, …), `fail`, `fetchResult`             |
+| `/persist`        | `definePreferences`, storage adapters, `readPreferences`, cookie helpers                 |
+| `/preferences`    | `PreferencesProvider`, `usePreferences`, `usePreference`                                 |
 | `/events`         | `globalEvents`, `EVENT_TYPES`                                                            |
 | `/utils`          | `createStore`, `report`, `setReportSink`, `UserError`, `defineMotion`, `createScheduler` |
 | `/recipes`        | `createCn`, `compileRecipe`, `splitVariants`                                             |

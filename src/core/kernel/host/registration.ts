@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import { report } from "@/foundation/utils";
 
+import { REGISTRY_SOURCES } from "../constants";
 import { useRegistry } from "../registry/hooks";
 import { pickRegistryMetadata } from "../registry/schema";
 import type { ModuleId, PageConfig, RegistryMetadata } from "../types/registry";
@@ -36,4 +37,14 @@ export function useModuleRegistration(
   useEffect(() => {
     if (missing) warnMissingModule(String(id));
   }, [id, missing]);
+}
+
+export function useUserConfig(
+  config: PageConfig | null | undefined,
+  options?: Omit<RegistryMetadata, "source">,
+): void {
+  useRegistry(
+    config ?? null,
+    pickRegistryMetadata({ ...options, source: REGISTRY_SOURCES.USER }),
+  );
 }

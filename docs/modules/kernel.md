@@ -129,11 +129,11 @@ For one `(type, key)` every registration is a **record** with `source`, `priorit
 
 The highest record is the value, **or** `definition.merge` receives all values from lowest to highest (only when all are plain objects).
 
-| Source    | Typical use                                          |
-| :-------- | :--------------------------------------------------- |
-| `static`  | `src/app/registry.tsx` initial entries.              |
-| `dynamic` | **Default** for `usePage` / `useModuleRegistration`. |
-| `user`    | User-driven overrides. Pass `{ source: "user" }`.    |
+| Source    | Typical use                                                                      |
+| :-------- | :------------------------------------------------------------------------------- |
+| `static`  | `src/app/registry.tsx` initial entries.                                          |
+| `dynamic` | **Default** for `usePage` / `useModuleRegistration`.                             |
+| `user`    | User-driven overrides. Pass `{ source: "user" }` or use `useUserConfig(config)`. |
 
 `REGISTRY_SOURCES` exposes the vocabulary.
 

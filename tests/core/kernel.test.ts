@@ -22,6 +22,7 @@ import {
   usePage,
   usePageController,
   useRegistryValue,
+  useUserConfig,
 } from "../../src/core/kernel/index.ts";
 import { applyRegistryConfig as applyPayload } from "../../src/core/kernel/registry/apply.ts";
 import { createRegistryApplyContext as createRegistryApplyContext__4 } from "../../src/core/kernel/registry/hooks.ts";
@@ -437,6 +438,18 @@ describe("module host", () => {
       );
       const rendered = await view;
       assert.deepEqual(probe.a, { text: "shorthand" });
+      await rendered.unmount();
+    });
+
+    test("useUserConfig registers at user priority over the page", async () => {
+      const notes = createEntriesModule("notes");
+      const { probe, view } = renderPageWith([notes], () => {
+        usePage({ notes: { a: { text: "page" }, b: { text: "B" } } } as any);
+        useUserConfig({ notes: { a: { text: "user" } } } as any);
+      });
+      const rendered = await view;
+      assert.deepEqual(probe.a, { text: "user" });
+      assert.deepEqual(probe.b, { text: "B" });
       await rendered.unmount();
     });
 
@@ -2095,6 +2108,7 @@ test("kernel public surface is unchanged", async () => {
     "usePageController",
     "useRegistryEntries",
     "useRegistryValue",
+    "useUserConfig",
   ]);
 });
 

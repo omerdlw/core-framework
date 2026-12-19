@@ -25,6 +25,7 @@ One page per module/core entry. Each page answers, from the big picture down to 
 | Error boundary | `@omerdlw/base-framework/error`                           | [error-boundary.md](./error-boundary.md) | Boundaries, reporter, window error listener                                                        | —                    | —             |
 | Result         | `@omerdlw/base-framework/result`                          | [result.md](./result.md)                 | `Result<T, E>`, `createSafeAction`                                                                 | —                    | —             |
 | Server         | `@omerdlw/base-framework/server`                          | [server.md](./server.md)                 | Server actions and route handlers from steps (auth, limits, validation), answering with `Result`   | —                    | —             |
+| Preferences    | `@omerdlw/base-framework/persist`, `/preferences`         | [preferences.md](./preferences.md)       | Saved user choices: storage adapters, versions, cookies read on the server, `useUserConfig`        | —                    | —             |
 
 General guides: [../getting-started.md](../getting-started.md) (installation & setup), [../architecture-and-rules.md](../architecture-and-rules.md) (rules and boundaries), [../theming.md](../theming.md) (custom themes), [../custom-modules.md](../custom-modules.md) (custom module authoring), [../core-engine.md](../core-engine.md) (provider, theme, events, hooks, utils, tokens), [../testing.md](../testing.md) (testing guide).
 

@@ -27,6 +27,6 @@ export {
   useModule,
   useModuleState,
 } from "./host/module";
-export { useModuleRegistration } from "./host/registration";
+export { useModuleRegistration, useUserConfig } from "./host/registration";
 
 export { PageControllerProvider, usePage, usePageController } from "./page";

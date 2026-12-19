@@ -3,6 +3,7 @@
 import { useActions } from "@omerdlw/base-framework/action";
 import { useMutation, useQuery } from "@omerdlw/base-framework/data";
 import { usePage } from "@omerdlw/base-framework/kernel";
+import { usePreferences } from "@omerdlw/base-framework/preferences";
 import {
   defineModal,
   ModalContainer,
@@ -15,6 +16,7 @@ import { useScene } from "@omerdlw/base-framework/scene";
 import { sceneEnter, sceneExit } from "@/design/motion/scene";
 
 import { sayHello } from "./actions";
+import { appPreferences } from "./preferences";
 import { serverTimeQuery } from "./queries";
 
 const BUTTON =
@@ -49,6 +51,7 @@ export function HomeView() {
   });
   const toast = useToast();
   const [openHello] = useModal(helloModal);
+  const [preferences, setPreferences] = usePreferences(appPreferences);
   const serverTime = useQuery(serverTimeQuery, undefined);
   const hello = useMutation(sayHello, {
     onError: (error) =>
@@ -73,6 +76,14 @@ export function HomeView() {
       shortcut: "m",
     },
     {
+      icon: "lucide:sparkles",
+      id: "home.animations",
+      label: preferences.animations
+        ? "Turn page animations off"
+        : "Turn page animations on",
+      run: () => setPreferences({ animations: !preferences.animations }),
+    },
+    {
       icon: "lucide:hand",
       id: "home.hello-server",
       label: "Say hello from the server",
@@ -87,6 +98,7 @@ export function HomeView() {
     },
   ]);
   const scene = useScene({
+    disabled: !preferences.animations,
     enter: sceneEnter,
     exit: sceneExit,
     parts: ["title", "copy", "actions"],
