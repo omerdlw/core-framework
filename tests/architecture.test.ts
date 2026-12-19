@@ -205,6 +205,7 @@ describe("package architecture boundaries", () => {
         "./background",
         "./context-menu",
         "./controls",
+        "./data",
         "./dock",
         "./loading",
         "./media",

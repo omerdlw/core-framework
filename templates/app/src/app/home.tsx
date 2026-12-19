@@ -1,6 +1,7 @@
 "use client";
 
 import { useActions } from "@omerdlw/base-framework/action";
+import { useQuery } from "@omerdlw/base-framework/data";
 import { usePage } from "@omerdlw/base-framework/kernel";
 import {
   defineModal,
@@ -12,6 +13,8 @@ import { useToast } from "@omerdlw/base-framework/notification";
 import { useScene } from "@omerdlw/base-framework/scene";
 
 import { sceneEnter, sceneExit } from "@/design/motion/scene";
+
+import { serverTimeQuery } from "./queries";
 
 const BUTTON =
   "h-10 cursor-pointer rounded-full bg-white/5 px-5 text-sm font-medium ring-1 ring-inset ring-white/10 hover:bg-white/10";
@@ -45,6 +48,7 @@ export function HomeView() {
   });
   const toast = useToast();
   const [openHello] = useModal(helloModal);
+  const serverTime = useQuery(serverTimeQuery, undefined);
   useActions([
     {
       icon: "lucide:check",
@@ -61,6 +65,13 @@ export function HomeView() {
       label: "Open a modal",
       run: () => openHello(),
       shortcut: "m",
+    },
+    {
+      icon: "lucide:refresh-cw",
+      id: "home.time",
+      label: "Refresh server time",
+      run: () => serverTime.refresh(),
+      shortcut: "r",
     },
   ]);
   const scene = useScene({
@@ -80,6 +91,12 @@ export function HomeView() {
       <p className="text-zinc-400" {...scene.part("copy")}>
         The dock at the bottom comes from usePage. Press Cmd+K or Ctrl+K for the
         command palette. Edit src/app/home.tsx to start.
+      </p>
+      <p className="text-sm text-zinc-500" {...scene.part("copy")}>
+        Server time:{" "}
+        {serverTime.data
+          ? new Date(serverTime.data.time).toLocaleTimeString()
+          : "loading"}
       </p>
       <div className="flex gap-3" {...scene.part("actions")}>
         <button className={BUTTON} onClick={() => toast("Saved")} type="button">

@@ -27,20 +27,21 @@ src/
 
 ## Modules
 
-| Module                                           | What it does                                                             |
-| :----------------------------------------------- | :----------------------------------------------------------------------- |
-| [`dock`](./docs/modules/dock.md)                 | Floating app chrome: route cards, surfaces and flows, HUD, guards.       |
-| [`modal`](./docs/modules/modal.md)               | Stackable dialogs with focus trap and scroll lock.                       |
-| [`notification`](./docs/modules/notification.md) | Toasts, `toast.fromResult`, session-expiry handling.                     |
-| [`navigation`](./docs/modules/navigation.md)     | Exit holds, payloads for the next page, back-button holds, prefetch.     |
-| [`scene`](./docs/modules/scene.md)               | Page enter/exit steps for GSAP, Motion or WAAPI, shared element handoff. |
-| [`action`](./docs/modules/action.md)             | Define an action once: dock command, menu row, shortcut, Cmd+K palette.  |
-| [`background`](./docs/modules/background.md)     | Layered video and image backgrounds, YouTube loops, cross-fades.         |
-| [`ambient`](./docs/modules/ambient.md)           | Palette extraction from media, applied as CSS variables.                 |
-| [`context-menu`](./docs/modules/context-menu.md) | Declarative, route-aware context menus.                                  |
-| [`controls`](./docs/modules/controls.md)         | Paired action rails beside the dock.                                     |
-| [`loading`](./docs/modules/loading.md)           | Coordinated loading states with an anti-flicker delay.                   |
-| [`media`](./docs/modules/media.md)               | One media session across players, with audible and leader displacement.  |
+| Module                                           | What it does                                                                    |
+| :----------------------------------------------- | :------------------------------------------------------------------------------ |
+| [`dock`](./docs/modules/dock.md)                 | Floating app chrome: route cards, surfaces and flows, HUD, guards.              |
+| [`modal`](./docs/modules/modal.md)               | Stackable dialogs with focus trap and scroll lock.                              |
+| [`notification`](./docs/modules/notification.md) | Toasts, `toast.fromResult`, session-expiry handling.                            |
+| [`navigation`](./docs/modules/navigation.md)     | Exit holds, payloads for the next page, back-button holds, prefetch.            |
+| [`scene`](./docs/modules/scene.md)               | Page enter/exit steps for GSAP, Motion or WAAPI, shared element handoff.        |
+| [`action`](./docs/modules/action.md)             | Define an action once: dock command, menu row, shortcut, Cmd+K palette.         |
+| [`data`](./docs/modules/data.md)                 | Cached queries, background refresh, event invalidation, prefetch on link hover. |
+| [`background`](./docs/modules/background.md)     | Layered video and image backgrounds, YouTube loops, cross-fades.                |
+| [`ambient`](./docs/modules/ambient.md)           | Palette extraction from media, applied as CSS variables.                        |
+| [`context-menu`](./docs/modules/context-menu.md) | Declarative, route-aware context menus.                                         |
+| [`controls`](./docs/modules/controls.md)         | Paired action rails beside the dock.                                            |
+| [`loading`](./docs/modules/loading.md)           | Coordinated loading states with an anti-flicker delay.                          |
+| [`media`](./docs/modules/media.md)               | One media session across players, with audible and leader displacement.         |
 
 ## Installation
 

@@ -15,6 +15,7 @@ One page per module/core entry. Each page answers, from the big picture down to 
 | Navigation     | `@omerdlw/base-framework/navigation`                      | [navigation.md](./navigation.md)         | Trips: exit holds, payload to the next page, back-button hold, intent prefetch                     | —                    | —             |
 | Scene          | `@omerdlw/base-framework/scene`                           | [scene.md](./scene.md)                   | Page enter/exit steps with any engine, shared element handoff on trips                             | —                    | —             |
 | Action         | `@omerdlw/base-framework/action`                          | [action.md](./action.md)                 | One definition per user action: dock command, menu row, shortcut, Cmd+K palette                    | —                    | —             |
+| Data           | `@omerdlw/base-framework/data`                            | [data.md](./data.md)                     | Query cache: shared requests, background refresh, event invalidation, link-intent prefetch         | —                    | —             |
 | Loading        | `@omerdlw/base-framework/loading`                         | [loading.md](./loading.md)               | Loading overlay + busy flag                                                                        | `loading`            | `loading`     |
 | Background     | `@omerdlw/base-framework/background`                      | [background.md](./background.md)         | Image / video / YouTube layer behind the page                                                      | `background`         | `background`  |
 | Media          | `@omerdlw/base-framework/media`                           | [media.md](./media.md)                   | The active media session the dock controls operate on                                              | `media`              | `media`       |
@@ -49,6 +50,7 @@ Modules never import each other. They connect through three channels only:
 | dock → `notification`         | `definePeer`             | Is a toast visible (breadcrumbs yield).                                                                    |
 | scene → `navigation`          | barrel (`uses`)          | Exit holds, the `scene` payload and the arriving trip. Without it only `enter` runs.                       |
 | dock, context-menu → `action` | barrel (`uses`)          | Actions with `in: ["dock"]` / `["menu"]` join the commands and menu rows.                                  |
+| data → `navigation`           | barrel (`uses`)          | Link intent prefetches queries listed in `configureData({ prefetch })`.                                    |
 | dock → `navigation`           | `useModule`              | Transactions are its trips; card prefetch uses its warm cache. Without it the dock runs its own navigator. |
 | background → `media`          | `definePeer`             | Registers the background video as source `background`.                                                     |
 | ambient → `background`        | `useModuleState`         | Poster URL as the default tint image.                                                                      |
@@ -89,6 +91,7 @@ Rules of thumb:
 | background   |  flat   |      ✅      |   ✅    |   ✅    |    ✅     |    ✅    | `visual.ts`, `playback.ts`, `native-video.tsx`, `youtube/`                      |
 | context-menu |  flat   |      ✅      |   ✅    |   ✅    |    ✅     |    ✅    | `resolver.ts`, `items.ts`, `dom.ts`                                             |
 | controls     |  flat   |      —       |   ✅    |    —    |    ✅     |    —     | `entries.ts`, `layout.ts`                                                       |
+| data         |  flat   |      ✅      |   ✅    |    —    |    ✅     |    —     | `client.ts`, `define.ts`, `keys.ts`, `settings.ts`                              |
 | dock         | feature | `context.ts` |   ✅    |    —    |     —     |    ✅    | `provider.tsx`, `theme.ts`, feature folders                                     |
 | loading      |  flat   |      ✅      |   ✅    |   ✅    |    ✅     |    —     |                                                                                 |
 | media        |  flat   |      ✅      |   ✅    |    —    |    ✅     |    —     | `playback.ts`, `session.ts`                                                     |
@@ -107,6 +110,7 @@ Rules of thumb:
 | `navigation`   | `overlay`, `motion`            | Renders nothing: it binds the router and listens to the document; animation is the app's, in its holds.                                |
 | `scene`        | `context`, `overlay`, `motion` | Renders nothing and keeps no state; steps and their values come from the app.                                                          |
 | `action`       | `motion`                       | The palette reads its optional variants with `useOptionalModuleMotion` in `palette.tsx`.                                               |
+| `data`         | `state`, `motion`              | The cache lives in `client.ts` outside React; the module renders nothing.                                                              |
 | `media`        | `motion`                       | Renders nothing; `overlay.tsx` holds only the components that return `null` (`MediaSource`, `MediaOverlay`).                           |
 | `notification` | builder                        | Toasts are imperative: `useToast` (in `hooks.ts`) plays the builder role.                                                              |
 | core `error`   | provider, builder, view        | Boundaries are class components configured through props; `boundary.tsx` is the view, `listener.ts` and `reporter.ts` are topic files. |

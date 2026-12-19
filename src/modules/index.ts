@@ -3,6 +3,7 @@ import { ambientModule } from "./ambient/module";
 import { backgroundModule } from "./background/module";
 import { contextMenuModule } from "./context-menu/module";
 import { controlsModule } from "./controls/module";
+import { dataModule } from "./data/module";
 import { dockModule } from "./dock/module";
 import { loadingModule } from "./loading/module";
 import { mediaModule } from "./media/module";
@@ -17,6 +18,7 @@ export {
   backgroundModule,
   contextMenuModule,
   controlsModule,
+  dataModule,
   dockModule,
   loadingModule,
   mediaModule,

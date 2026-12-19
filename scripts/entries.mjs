@@ -44,6 +44,7 @@ export const ENTRIES = [
   moduleEntry("background"),
   moduleEntry("context-menu"),
   moduleEntry("controls"),
+  moduleEntry("data"),
   moduleEntry("dock"),
   moduleEntry("loading"),
   moduleEntry("media"),

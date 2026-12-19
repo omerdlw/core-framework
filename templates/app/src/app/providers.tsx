@@ -2,6 +2,7 @@
 
 import { actionModule } from "@omerdlw/base-framework/action";
 import { contextMenuModule } from "@omerdlw/base-framework/context-menu";
+import { dataModule } from "@omerdlw/base-framework/data";
 import { dockModule } from "@omerdlw/base-framework/dock";
 import { type AppRegistryEntry, Compose } from "@omerdlw/base-framework/kernel";
 import { loadingModule } from "@omerdlw/base-framework/loading";
@@ -16,6 +17,7 @@ import { DesignProvider } from "@/design/provider";
 
 const MODULES = Object.freeze([
   actionModule,
+  dataModule,
   navigationModule,
   dockModule,
   contextMenuModule,
