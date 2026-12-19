@@ -26,7 +26,6 @@ import {
 } from "./context";
 import { applyControlRadius, getControlRadiusClass } from "./header-button";
 
-// Stable subscribe for when no store is mounted.
 const NOOP_SUBSCRIBE = () => () => {};
 
 export function DockSurfaceControls({
@@ -224,7 +223,6 @@ export function useDockSurfaceControlsModel({
     : true;
   const actionStore = use(SurfaceExtensionsContext)?.headerActions ?? null;
   const surfaceId = activeItem?.surfaceId || "active";
-  // store.subscribe is a stable class-field arrow.
   const subscribeAction = actionStore?.subscribe ?? NOOP_SUBSCRIBE;
   const getActionSnapshot = () =>
     actionStore ? actionStore.getAction(surfaceId) : null;

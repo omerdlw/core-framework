@@ -14,18 +14,8 @@ import { createSurfaceError, createSurfaceFlowDefinition } from "./definition";
 const FLOW_UNAVAILABLE_CODE = "DOCK_SURFACE_FLOW_UNAVAILABLE";
 const FLOW_UNAVAILABLE_MESSAGE = "Dock surface flow is unavailable";
 
-/**
- * Binds a component to a named surface flow: tracks its state and exposes
- * open, update, complete and cancel controls. Restores the flow from the URL
- * the first time each flow id is seen.
- *
- * Pass a stable `input` (module constant or memoized): a new object each
- * render rebuilds the flow definition.
- */
 export function useSurfaceFlow(input: SurfaceFlowDefinitionInput) {
   const context = use(SurfaceFlowContext);
-  // stable identity: effect dep (flow restore) and input of the contract
-  // memos below
   const definition = useMemo(() => createSurfaceFlowDefinition(input), [input]);
   const restoredFlowIdsRef = useRef(new Set<string>());
   const flowId = definition?.id ?? null;
@@ -47,7 +37,6 @@ export function useSurfaceFlow(input: SurfaceFlowDefinitionInput) {
     void context.restoreSurfaceFlow(definition);
   }, [context, definition]);
 
-  // stable identity: part of the public hook contract
   const open = useCallback(
     (flowInput: unknown = null): Promise<SurfaceResult> => {
       if (!definition || !context?.openSurfaceFlow) {
@@ -64,7 +53,6 @@ export function useSurfaceFlow(input: SurfaceFlowDefinitionInput) {
     [context, definition],
   );
 
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       activeFlow,

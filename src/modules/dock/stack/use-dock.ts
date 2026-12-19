@@ -14,10 +14,6 @@ import { useDockRouteReset } from "../routing/route-bridge";
 import type { DockNavigateOptions } from "../types";
 import { useDockLayout } from "./layout";
 
-/**
- * Main dock hook: the resolved dock items, active item, expansion and search
- * state, and a guarded `navigate`. Used by the dock UI and custom docks.
- */
 export function useDock() {
   const {
     closeSurface,
@@ -60,7 +56,6 @@ export function useDock() {
   const isSurfaceActive = Boolean(activeItem?.isSurface);
   const activeItemHasAction = Boolean(activeItem?.action);
 
-  // stable identity: part of the public hook contract
   const setExpanded = useCallback(
     (nextValue: boolean | ((prev: boolean) => boolean)) => {
       const resolvedValue =
@@ -87,7 +82,6 @@ export function useDock() {
     if (isSurfaceActive && isExpanded) setExpandedState(false);
   }, [isExpanded, isSurfaceActive, setExpandedState]);
 
-  // stable identity: part of the public hook contract
   const navigate = useCallback(
     async (href: string, options?: DockNavigateOptions) => {
       if (!href) return false;

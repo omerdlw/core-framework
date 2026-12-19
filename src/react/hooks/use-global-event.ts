@@ -4,9 +4,6 @@ import { useEffect, useEffectEvent, useRef } from "react";
 
 import { type FrameworkEventMap, globalEvents } from "@/foundation/events";
 
-/**
- * Options for `useGlobalEvent`: debounce or throttle the handler.
- */
 export interface UseGlobalEventOptions {
   debounceMs?: number;
   throttleMs?: number;
@@ -22,10 +19,6 @@ function clearTimerRef(ref: TimerRef): void {
   ref.current = null;
 }
 
-/**
- * Subscribes to one or more framework events for the life of the component,
- * optionally debounced or throttled.
- */
 export function useGlobalEvent<K extends keyof FrameworkEventMap>(
   event: K | K[] | null | undefined,
   callback: (payload: FrameworkEventMap[K]) => void,

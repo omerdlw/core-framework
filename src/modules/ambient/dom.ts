@@ -12,9 +12,6 @@ export type ResolvedCssVars = AmbientCssVarNames & {
   tones: readonly AmbientTone[] | false;
 };
 
-/**
- * Merges CSS variable name overrides over the configured defaults.
- */
 export function resolveCssVarNames(
   overrides?: AmbientCssVarConfig | null,
 ): ResolvedCssVars {
@@ -27,10 +24,6 @@ const fill = (template: string, values: Record<string, string | number>) =>
     key in values ? String(values[key]) : match,
   );
 
-/**
- * Finds the element that should receive CSS variables; returns null on the
- * server or when nothing matches.
- */
 export function resolveTargetElement(
   target: AmbientTarget,
 ): HTMLElement | null {
@@ -42,10 +35,6 @@ export function resolveTargetElement(
   return "current" in target ? target.current : target;
 }
 
-/**
- * Turns a map of colour names into CSS variable names, prefixing bare names
- * with `--color-`.
- */
 export function normalizeColorMap(
   colors: Record<string, string>,
 ): Record<string, string> {
@@ -107,7 +96,6 @@ function removeLayer(
   if (state.layers.length === 0) layersOf.delete(element);
 }
 
-/** Returns the element's layer state, dropping layers that are only lingering. */
 function acquireLayers(element: HTMLElement): ElementLayers {
   let state = layersOf.get(element);
   if (!state) {
@@ -121,7 +109,6 @@ function acquireLayers(element: HTMLElement): ElementLayers {
   return state;
 }
 
-/** Remembers each variable's own inline value the first time it is touched. */
 function captureBaseValues(
   element: HTMLElement,
   state: ElementLayers,
@@ -140,10 +127,6 @@ export interface ScopedCssVariableOptions {
   linger?: number;
 }
 
-/**
- * Sets CSS variables on an element and returns a function that restores the
- * previous values. Overlapping calls stack, and `linger` delays the restore.
- */
 export function applyScopedCssVariables(
   element: HTMLElement,
   varMap: Record<string, string>,
@@ -174,9 +157,6 @@ export function applyScopedCssVariables(
   };
 }
 
-/**
- * Maps a palette to CSS variable names and values.
- */
 export function paletteVarMap(
   palette: AmbientPalette | null | undefined,
   names: ResolvedCssVars = resolveCssVarNames(),
@@ -210,9 +190,6 @@ interface AmbientVarMapInput {
   palette?: AmbientPalette | null;
 }
 
-/**
- * Combines palette variables and explicit colours into one CSS variable map.
- */
 export function resolveAmbientVarMap({
   colors = null,
   cssVars = null,

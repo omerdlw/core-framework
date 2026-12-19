@@ -56,7 +56,6 @@ function staggerDelay(
   return Math.min(cap, base * Math.pow(Math.max(0, index), exponent));
 }
 
-/** Returns the dock motion tokens (transitions, variants and deck settings) from the active theme. */
 export function useDockMotion(): DockMotion {
   return useModuleMotion(dockTheme);
 }
@@ -153,7 +152,6 @@ export function getDockPhaseMotion(
   return motion.phases[key];
 }
 
-/** Variants for the header restoring after a surface closes, using the phase's own timing. */
 export function getDockHeaderRestoreVariants(
   motion: DockMotion,
   surfacePhase?: string | null,

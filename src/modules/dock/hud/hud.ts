@@ -31,7 +31,6 @@ import {
   upsertHudEntry,
 } from "./model";
 
-/** Shows a HUD while the calling component is mounted and the descriptor is active. */
 export function useDockHud(descriptor: DockHudDescriptor) {
   const { setHud, clearHud } = useDockActions();
   return useDockHudLifecycle({ clearHud, descriptor, setHud });
@@ -67,10 +66,6 @@ function showHud(
   };
 }
 
-/**
- * Defines a reusable HUD with default props, priority and dismissal rules.
- * The returned handle can show, hide and update it from anywhere.
- */
 export function defineHud(
   definition: DefineHudOptions = {},
 ): DockHudDefinition {
@@ -139,11 +134,9 @@ export function defineHud(
   });
 }
 
-/** Returns functions to show and hide a defined HUD, or the raw HUD actions without one. */
 export function useHud(hudDefinition: DockHudDefinition | null = null) {
   const { clearHud, setHud } = useDockActions();
 
-  // stable identity: part of the public hook contract
   return useMemo((): UseHudReturn => {
     if (!hudDefinition) {
       return { clearHud, setHud };
@@ -175,7 +168,6 @@ export function useHud(hudDefinition: DockHudDefinition | null = null) {
   }, [clearHud, hudDefinition, setHud]);
 }
 
-/** Keeps a HUD descriptor registered with the dock for the lifetime of the caller. */
 function useDockHudLifecycle({
   clearHud,
   descriptor,
@@ -251,8 +243,6 @@ export function useDockHudRegistry() {
     createHudActions(setHudEntries, setSelectionModeState),
   );
 
-  // getActiveDockHud returns an existing entry (or null), so this keeps the
-  // hud's identity without a memo.
   const registeredHud = getActiveDockHud(hudEntries, selectionModeState);
 
   return {

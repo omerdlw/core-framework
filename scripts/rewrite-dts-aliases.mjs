@@ -35,8 +35,6 @@ for (const file of files) {
 
 console.log(`Rewrote @/ aliases in ${rewritten} declaration files.`);
 
-// tsc emits declarations along the source tree, while package.json#exports
-// points at the tsup `out` layout. Bridge the two with re-export shims.
 let shims = 0;
 for (const entry of ENTRIES) {
   const emitted = path.join(

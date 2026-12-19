@@ -37,9 +37,6 @@ type GlobalWithSettings = typeof globalThis & {
 };
 const globalScope = globalThis as GlobalWithSettings;
 
-/**
- * Returns the current navigation settings.
- */
 export function getNavigationSettings(): NavigationSettings {
   return (globalScope[SETTINGS_KEY] ??= createDefaults());
 }
@@ -61,14 +58,10 @@ export function mergeNavigationSettings(
   const { intent, ...rest } = input;
   const defined = Object.fromEntries(
     Object.entries(rest).filter(([, value]) => value !== undefined),
-  ) as Partial<NavigationSettings>; // Object.fromEntries widens values to any
+  ) as Partial<NavigationSettings>;
   return { ...base, ...defined, intent: mergeIntent(base.intent, intent) };
 }
 
-/**
- * Overrides navigation settings and returns a function that restores the
- * previous ones.
- */
 export function configureNavigation(
   input: NavigationSettingsInput,
 ): () => void {

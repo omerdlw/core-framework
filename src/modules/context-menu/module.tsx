@@ -34,7 +34,6 @@ function useContextMenuPage(
   page: PageModuleApi,
 ): ContextMenuPageApi {
   const actions = useContextMenuActions();
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       ...actions,
@@ -45,9 +44,6 @@ function useContextMenuPage(
   );
 }
 
-/**
- * Module definition that provides the right-click context menu.
- */
 export const contextMenuModule = defineModule({
   id: "contextMenu",
   context: ContextMenuContext,
@@ -78,9 +74,6 @@ declare module "@omerdlw/base-framework/kernel" {
   }
 }
 
-/**
- * Creates a reusable context menu definition whose `use` hook registers it.
- */
 export function defineContextMenu(
   definition: Partial<ContextMenuConfig> = {},
 ): ContextMenuDefinition {

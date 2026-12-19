@@ -22,10 +22,6 @@ interface LoadedSurface<P> {
   ): Promise<SurfaceResult> | undefined;
 }
 
-/**
- * A surface whose module loads on first use. `shows` tells whether a stack
- * entry's component belongs to it, once loaded.
- */
 export interface LazySurface<P extends object = Record<string, unknown>> {
   open(
     openSurface: SurfaceOpener,
@@ -36,11 +32,6 @@ export interface LazySurface<P extends object = Record<string, unknown>> {
   shows(component: unknown): boolean;
 }
 
-/**
- * Wraps a dynamic import of a module that defines a surface, so the surface's
- * code loads the first time it is opened or preloaded. A failed load is
- * retried on the next call.
- */
 export function lazySurface<P extends object = Record<string, unknown>>(
   load: () => Promise<LoadedSurface<P>>,
 ): LazySurface<P> {
@@ -79,10 +70,6 @@ const INTENT_EVENTS = [
   "focusin",
 ] as const;
 
-/**
- * Preloads the surfaces on the user's first sign of intent on `target`
- * (pointer, key, touch or focus). Returns a function that stops listening.
- */
 export function preloadOnIntent(
   surfaces: readonly { preload(): Promise<unknown> }[],
   target: EventTarget,
@@ -107,10 +94,6 @@ export function preloadOnIntent(
   return stop;
 }
 
-/**
- * Preloads the given surfaces on the user's first sign of intent in the
- * window, for as long as the component is mounted.
- */
 export function useSurfacePreload(
   ...surfaces: readonly { preload(): Promise<unknown> }[]
 ): void {

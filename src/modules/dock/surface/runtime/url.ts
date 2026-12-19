@@ -16,7 +16,6 @@ const DEFAULT_SURFACE_URL_VALUE = "open";
 
 export const IS_BROWSER = typeof window !== "undefined";
 
-/** URL value a surface writes to the `surface` query parameter. */
 export function getSurfaceUrlValue(
   surfaceEntry: SurfaceUrlSource | null | undefined,
 ): string {
@@ -40,7 +39,6 @@ function isUrlSynced(surfaceEntry: SurfaceUrlSource | null | undefined) {
   return Boolean(surfaceEntry?.syncWithUrl || surfaceEntry?.urlKey);
 }
 
-/** True when the URL's surface parameter no longer matches the entry. */
 export function isSurfaceUrlOutOfSync(surfaceEntry: SurfaceUrlSource) {
   return (
     new URL(window.location.href).searchParams.get(SURFACE_URL_PARAM) !==
@@ -65,7 +63,6 @@ function rewindSurfaceUrl(url: URL, urlState: SurfaceUrlState | null) {
   window.history.replaceState(state, "", url.toString());
 }
 
-/** Pushes (opening) or rewinds (closing) the URL entry of a synced surface. */
 export function syncSurfaceUrl(
   surfaceEntry: SurfaceUrlSource,
   isOpening: boolean,
@@ -95,7 +92,6 @@ export function syncSurfaceUrl(
   }
 }
 
-/** Refreshes the history entry of an open synced surface after its flow changes. */
 export function syncSurfaceFlowUrlState(
   surfaceEntry: SurfaceUrlSource,
   urlState: SurfaceUrlState | null = null,

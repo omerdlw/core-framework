@@ -2,19 +2,12 @@
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
-/**
- * Options for `useControllableState`: a default, an optional controlled value and a change callback.
- */
 export interface UseControllableStateOptions<T> {
   defaultValue: T;
   onChange?: (nextValue: T) => void;
   value?: T;
 }
 
-/**
- * State that is controlled when `value` is given and uncontrolled otherwise.
- * Returns the current value and a setter that also calls `onChange`.
- */
 export function useControllableState<T>({
   defaultValue,
   onChange,
@@ -31,7 +24,6 @@ export function useControllableState<T>({
     onChangeRef.current = onChange;
   });
 
-  // stable identity: part of the public hook contract
   const setValue = useCallback(
     (next: T | ((prev: T) => T)) => {
       const resolvedNext =

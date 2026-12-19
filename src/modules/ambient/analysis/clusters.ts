@@ -12,22 +12,17 @@ export interface AmbientClustering {
   regionWeights: Float64Array[];
 }
 
-/** Size of the 5-bit-per-channel colour key space. */
 const COLOR_KEY_SPACE = 32768;
-/** Values stored per colour bin in `binSums`: weighted L, a, b and weight. */
 const BIN_STRIDE = 4;
-const ALPHA_THRESHOLD = 128; // matches analyze-bounds
+const ALPHA_THRESHOLD = 128;
 const CENTER_SIGMA = 0.35;
-/** Lightness below which a coloured bin is treated as grey. */
 const MIN_COLOURED_LIGHTNESS = 0.06;
 const MIN_CLUSTERS = 2;
 const MAX_CLUSTERS = 16;
-/** From this many requested clusters, the grey group gets one more cluster. */
 const MANY_CLUSTERS = 8;
 const GREY_CLUSTERS_FEW = 2;
 const GREY_CLUSTERS_MANY = 3;
 const CHROMA_WEIGHT_GAIN = 5;
-/** Side of the centred square, as a distance from the middle, in units of size. */
 const CENTER_REGION_HALF = 0.25;
 const LOW_EDGE = 1 / 3;
 const HIGH_EDGE = 2 / 3;
@@ -55,10 +50,6 @@ function regionBitsAt(u: number, v: number): number {
   );
 }
 
-/**
- * Quantises the visible pixels into 5-bit colour bins, weighting pixels near
- * the centre more, and records which bin and region each pixel fell into.
- */
 function accumulateBins(
   { data, width }: AmbientPixels,
   bounds: Bounds,
@@ -113,7 +104,6 @@ function accumulateBins(
   return { binSums, boxHeight, boxWidth, pixelBins, pixelRegions, sumL, total };
 }
 
-/** Splits bins into coloured (group 0) and grey (group 1). */
 function splitByColour(binSums: number[]): [number[], number[]] {
   const groups: [number[], number[]] = [[], []];
   const bins = binSums.length / BIN_STRIDE;
@@ -129,7 +119,6 @@ function splitByColour(binSums: number[]): [number[], number[]] {
   return groups;
 }
 
-/** Divides the requested cluster count between the coloured and grey groups. */
 function allocateBudgets(
   groups: [number[], number[]],
   requestedClusters: number,
@@ -147,10 +136,6 @@ function allocateBudgets(
   return [requested - greyClusters, greyClusters];
 }
 
-/**
- * Runs k-means over each colour group's bins and appends the resulting
- * clusters. Returns the cluster index of every bin (-1 when unassigned).
- */
 function clusterBins(
   groups: [number[], number[]],
   budgets: [number, number],
@@ -202,7 +187,6 @@ function clusterBins(
   return clusterOfBin;
 }
 
-/** Totals, per region, how many pixels each cluster covers and its mean Lab. */
 function accumulateRegions(
   clusterCount: number,
   clusterOfBin: Int32Array,
@@ -232,10 +216,6 @@ function accumulateRegions(
   return { regionLab, regionWeights };
 }
 
-/**
- * Groups an image's pixels into weighted colour clusters, plus per-region
- * statistics, ready for palette selection.
- */
 export function clusterAmbientPixels(
   pixels: AmbientPixels,
   options: AmbientAnalysisOptions,

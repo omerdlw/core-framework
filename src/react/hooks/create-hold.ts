@@ -6,9 +6,6 @@ import { createStore } from "@/foundation/utils";
 
 import { useStore } from "./use-store";
 
-/**
- * A counted flag: true while at least one component holds it.
- */
 export interface Hold {
   held(): boolean;
   useHeld(): boolean;
@@ -17,10 +14,6 @@ export interface Hold {
 
 const isHeld = (count: number) => count > 0;
 
-/**
- * Creates a counted flag that components take with `useHold` and read with
- * `useHeld`.
- */
 export function createHold(): Hold {
   const count = createStore(0);
 

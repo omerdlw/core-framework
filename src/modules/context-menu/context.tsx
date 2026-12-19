@@ -22,9 +22,6 @@ import {
   type ContextMenuTrigger,
 } from "./types";
 
-/**
- * React context holding the context menu store and actions.
- */
 export const ContextMenuContext =
   getOrCreateGlobalContext<ContextMenuProviderValue | null>(
     "ContextMenuContext",
@@ -39,7 +36,6 @@ interface ContextMenuProviderProps {
   children?: ReactNode;
 }
 
-/** Builds the menu context for a menu opened from a bound element's event. */
 function createTriggerContext(
   event: ContextMenuTrigger,
   point: ContextMenuContextValue["point"],
@@ -57,12 +53,10 @@ function createTriggerContext(
 }
 
 interface ContextMenuInstance {
-  /** Keeps the pathname a bound element's menu reports up to date. */
   setPathname: (pathname: string) => void;
   value: ContextMenuProviderValue;
 }
 
-/** Builds the menu store and its actions. */
 function createContextMenu(): ContextMenuInstance {
   let pathname = "";
   const store = createStore<ContextMenuState>(createInitialMenuState(), {
@@ -116,9 +110,6 @@ function createContextMenu(): ContextMenuInstance {
   };
 }
 
-/**
- * Provides the context menu store and actions to its children.
- */
 export function ContextMenuProvider({ children }: ContextMenuProviderProps) {
   const pathname = usePathname();
   const [{ setPathname, value: contextValue }] = useState(createContextMenu);

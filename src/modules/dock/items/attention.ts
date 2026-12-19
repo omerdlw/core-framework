@@ -20,11 +20,6 @@ import type {
   SurfaceViewModelOptions,
 } from "../types";
 
-/**
- * Applies the item the dock is currently paying attention to (surface,
- * status, HUD or operation). Returns `undefined` when nothing has attention
- * and the item should be resolved normally.
- */
 export function applyAttentionToItem(
   baseActiveItem: DockItem,
   attention: DockAttention,
@@ -98,7 +93,6 @@ function normalizeAttentionPriority(value: unknown): number {
   return Math.min(DOCK_ATTENTION_PRIORITY_OFFSET_MAX, Math.max(0, priority));
 }
 
-/** Picks the highest-priority thing the dock should currently draw attention to. */
 export function resolveDockAttention({
   hud = null,
   isPageLoading = false,
@@ -205,7 +199,6 @@ function resolveSceneCompanion({
   return null;
 }
 
-/** Derives which layer sits on top of the dock and which companion shows beside it. */
 export function resolveDockScene({
   expanded = false,
   hasBreadcrumbs = false,

@@ -220,10 +220,6 @@ function resolveSurfaceViewModel(
   });
 }
 
-/**
- * Overlays the active surface (and its step) onto a dock item, producing
- * the item the dock renders while a surface is open.
- */
 export function applySurfaceToDockItem(
   item: DockItem | null,
   rawSurfaceEntry: RenderableSurfaceEntry | null,

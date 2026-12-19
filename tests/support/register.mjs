@@ -20,15 +20,12 @@ const CANDIDATE_SUFFIXES = [
   "/index.js",
 ];
 
-// Public subpath -> source file, derived from scripts/entries.mjs.
 const PUBLIC_SOURCES = new Map(
   ENTRIES.map((entry) => [
     entry.subpath,
     path.resolve(SRC_ROOT, "..", entry.source),
   ]),
 );
-// BASE_FRAMEWORK_TARGET=dist leaves package imports to Node's own
-// resolution (self-reference through package.json#exports).
 const USE_DIST = process.env.BASE_FRAMEWORK_TARGET === "dist";
 
 function resolveFile(basePath) {

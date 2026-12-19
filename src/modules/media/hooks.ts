@@ -14,15 +14,11 @@ import {
   type MediaState,
 } from "./types";
 
-/** Audio events after which `isPlaying` must be re-read. */
 const PLAYBACK_EVENTS = ["play", "playing", "pause", "ended"] as const;
 
 const clampVolume = (volume: number) =>
   Math.min(MAX_VOLUME, Math.max(MIN_VOLUME, volume));
 
-/**
- * Subscribes to the media state.
- */
 export function useMediaState(): MediaState {
   const { store } = useRequiredContext(
     MediaContext,
@@ -32,18 +28,11 @@ export function useMediaState(): MediaState {
   return useStore(store);
 }
 
-/**
- * Returns the media actions without subscribing to state changes.
- */
 export function useMediaActions(): MediaActions {
   return useRequiredContext(MediaContext, "useMediaActions", "MediaProvider")
     .actions;
 }
 
-/**
- * Like useMediaState, but returns the default state outside a MediaProvider.
- * Accepts a selector.
- */
 export function useOptionalMediaState(): MediaState;
 export function useOptionalMediaState<T>(
   selector: (state: MediaState) => T,
@@ -61,15 +50,10 @@ export function useOptionalMediaState<T = MediaState>(
   );
 }
 
-/**
- * Like useMediaActions, but returns inert actions outside a MediaProvider.
- */
 export function useOptionalMediaActions(): MediaActions {
   const ctx = use(MediaContext);
   return ctx?.actions ?? INERT_MEDIA_ACTIONS;
 }
-
-// ---- Audio sources ----
 
 function createAudio(src: string, initial: MediaOptions): HTMLAudioElement {
   const audio = new Audio();
@@ -83,17 +67,12 @@ function createAudio(src: string, initial: MediaOptions): HTMLAudioElement {
   return audio;
 }
 
-/** Stops an audio element and frees its resource. */
 function releaseAudio(audio: HTMLAudioElement): void {
   audio.pause();
   audio.removeAttribute("src");
   audio.load();
 }
 
-/**
- * Registers an audio source for the lifetime of the component and returns
- * controls for it.
- */
 export function useMedia(options: MediaOptions): MediaHandle {
   const generatedId = useId();
   const id = options.id ?? `media-${generatedId}`;
@@ -152,17 +131,13 @@ export function useMedia(options: MediaOptions): MediaHandle {
     upsertSource({ follow, id, ...(follow ? {} : { loop: audio.loop }) });
   }, [follow, id, isEnabled, loop, muted, src, upsertSource, volume]);
 
-  // stable identity: part of the public hook contract
   const play = useCallback(() => {
     const audio = audioRef.current;
     if (audio) safePlay(audio);
   }, []);
-  // stable identity: part of the public hook contract
   const pause = useCallback(() => audioRef.current?.pause(), []);
-  // stable identity: part of the public hook contract
   const toggle = useCallback(() => toggleElement(audioRef.current), []);
 
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({ id, pause, play, toggle }),
     [id, pause, play, toggle],

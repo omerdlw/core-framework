@@ -44,10 +44,6 @@ async function evaluateGuard(
   }
 }
 
-/**
- * Creates the registry that holds active navigation guards and checks them,
- * in registration order, before a navigation is allowed.
- */
 export function createDockGuardRegistry(): DockGuardRegistry {
   const guards = new Map<number, DockGuard>();
   let nextId = 0;
@@ -84,10 +80,6 @@ export function createDockGuardRegistry(): DockGuardRegistry {
   };
 }
 
-/**
- * Blocks navigation while `when` is truthy (or returns true) and warns before
- * the page unloads. Returns the guard state with `setGuard` and `clearGuard`.
- */
 export function useDockGuard(options: UseDockGuardOptions = {}) {
   const { message = DEFAULT_UNSAVED_MESSAGE, when = false, onBlock } = options;
 
@@ -137,7 +129,6 @@ export function useDockGuard(options: UseDockGuardOptions = {}) {
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [message]);
 
-  // stable identity: part of the public hook contract
   const setGuard = useCallback(
     (
       active:
@@ -150,7 +141,6 @@ export function useDockGuard(options: UseDockGuardOptions = {}) {
     [],
   );
 
-  // stable identity: part of the public hook contract
   const clearGuard = useCallback(() => {
     whenRef.current = false;
     setIsActive(false);
@@ -160,7 +150,6 @@ export function useDockGuard(options: UseDockGuardOptions = {}) {
   return { isActive, clearGuard, setGuard };
 }
 
-/** Emits the confirmation prompt for a navigation a guard blocked. */
 export function openDockGuardConfirmation({
   closeSurface,
   commit,

@@ -31,10 +31,6 @@ import { createRegistryTransaction } from "./transaction";
 
 const NO_DEFINITIONS: RegistryDefinitions = new Map();
 
-/**
- * Creates a registry store: a prioritized, observable collection of typed
- * entries.
- */
 export function createRegistryStore(
   initialEntries: InitialRegistryEntries = [],
   definitions: RegistryDefinitions = NO_DEFINITIONS,
@@ -193,10 +189,6 @@ interface BatchQueueInit {
   timestamp: number;
 }
 
-/**
- * Creates the queue handed to a batch executor. It records operations instead
- * of applying them, so the store can commit them together.
- */
 function createBatchQueue({
   definitions,
   getStore,

@@ -36,8 +36,6 @@ import {
 } from "./records";
 import { validateRegistryKey } from "./schema";
 
-// ---- Operation builders ----
-
 export function createRegisterOperation(
   type: string,
   key: string,
@@ -86,8 +84,6 @@ export function createUnregisterOperation(
     key: typeof key === "string" ? key.trim() : key,
   };
 }
-
-// ---- Applying operations ----
 
 function isValidRegistryTargetFor(
   definitions: RegistryDefinitions,
@@ -170,14 +166,6 @@ function hasOperationEffectFor(
   return false;
 }
 
-// ---- Batches ----
-
-/**
- * Copy-on-write view of a registry state for applying many operations: each
- * touched type and entry is copied once, so a batch of n operations costs
- * O(n) instead of re-spreading the whole type registry per operation.
- * Untouched entries keep their identity (snapshot caches key on it).
- */
 interface StateDraft {
   readonly base: RegistryState;
   readonly entries: Set<string>;
@@ -257,8 +245,6 @@ function resolveEffectiveOperationsFor(
   return { effectiveOperations, nextState: draft.state };
 }
 
-// ---- Value resolution ----
-
 function resolveEntryValueFor(
   definitions: RegistryDefinitions,
   type: string,
@@ -325,12 +311,6 @@ function createResolverCacheFor(
   };
 }
 
-// ---- Factory ----
-
-/**
- * Creates the pure operations (apply, resolve, validate targets) for a set of
- * registry definitions.
- */
 export function createRegistryOperations(definitions: RegistryDefinitions) {
   return Object.freeze({
     applyOperation: (state: RegistryState, operation: RegistryOperation) =>

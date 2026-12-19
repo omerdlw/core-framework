@@ -33,10 +33,6 @@ function createCommandEntries(commands: DockCommandInput): DockCommandEntries {
   return entries;
 }
 
-/**
- * Compares the fields named by `fieldsOf`. `onClick` handlers are compared by
- * type only, so a re-created inline handler does not count as a change.
- */
 function haveSameCommandFields(
   left: Partial<DockCommandEntry>,
   right: Partial<DockCommandEntry>,
@@ -97,10 +93,6 @@ function registerDockCommand(
   return { ...currentEntries, [key]: { key, ...command } };
 }
 
-/**
- * The entries without `key`, or the same object when it is absent. Module
- * level: the compiler cannot lower a computed key in a destructuring pattern.
- */
 function withoutCommand(
   currentEntries: DockCommandEntries,
   key: string,
@@ -114,7 +106,6 @@ export function useDockCommandRegistry() {
   const [commandEntries, setCommandEntries] = useState<DockCommandEntries>({});
   const generatedCommandIdRef = useRef(0);
 
-  // stable identity: part of the dock actions (useDockActions) consumers hold
   const registerCommand = useCallback(
     (command: Partial<DockActionDescriptor>) => {
       if (!command) return;
@@ -129,13 +120,11 @@ export function useDockCommandRegistry() {
     [],
   );
 
-  // stable identity: part of the dock actions (useDockActions) consumers hold
   const unregisterCommand = useCallback((key: string) => {
     if (!key) return;
     setCommandEntries((currentEntries) => withoutCommand(currentEntries, key));
   }, []);
 
-  // stable identity: part of the dock actions (useDockActions) consumers hold
   const setCommands = useCallback((commands: DockCommandInput) => {
     if (!commands) {
       setCommandEntries({});
@@ -149,20 +138,17 @@ export function useDockCommandRegistry() {
     );
   }, []);
 
-  // stable identity: part of the dock actions (useDockActions) consumers hold
   const clearCommands = useCallback(() => {
     setCommandEntries((currentEntries) =>
       Object.keys(currentEntries).length === 0 ? currentEntries : {},
     );
   }, []);
 
-  // stable identity: published in the dock state, compared by reference
   const contextCommands = useMemo(
     () => Object.values(commandEntries),
     [commandEntries],
   );
 
-  // stable identity: part of the dock actions (useDockActions) consumers hold
   const actions = useMemo(
     () => ({
       clearContextActions: clearCommands,
@@ -176,10 +162,6 @@ export function useDockCommandRegistry() {
   return { actions, contextActions: contextCommands };
 }
 
-/**
- * Registers the given actions as dock context actions while the component is
- * mounted and removes the ones that are no longer passed.
- */
 export function useDockContextActions(
   actions: Partial<DockActionDescriptor> | Partial<DockActionDescriptor>[],
 ) {
@@ -239,11 +221,6 @@ function resolveActionSettings(definition: DefineDockActionOptions) {
   };
 }
 
-/**
- * Defines a reusable dock action. `create` builds the descriptor (a function
- * argument is treated as the click handler) and `use()` registers it as a
- * context action while the calling component is mounted.
- */
 export function defineDockAction(
   definition: DefineDockActionOptions = {},
 ): DockActionDefinition {

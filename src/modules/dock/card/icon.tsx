@@ -83,7 +83,6 @@ function DockIconOverlay({ overlay }: DockIconOverlayProps) {
   );
 }
 
-/** Icon slot for a dock card; accepts an icon name, image URL or node, plus an overlay. */
 export function DockIcon({
   icon,
   iconOverlay = null,

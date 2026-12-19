@@ -16,9 +16,6 @@ function getDefaultSchedulerNow(): number {
 
 type ScheduledTaskKind = "timer" | "frame";
 
-/**
- * A read-only view of one pending scheduler task.
- */
 export interface ScheduledTaskSnapshot {
   readonly createdAt: number;
   readonly dueAt: number;
@@ -27,22 +24,13 @@ export interface ScheduledTaskSnapshot {
   readonly label: string;
 }
 
-/**
- * A read-only view of all pending scheduler tasks.
- */
 export interface SchedulerSnapshot {
   readonly pendingCount: number;
   readonly tasks: readonly ScheduledTaskSnapshot[];
 }
 
-/**
- * The native handle returned by a timer or animation frame request.
- */
 export type ScheduleHandle = ReturnType<typeof setTimeout> | number;
 
-/**
- * Overrides for timers, frames and the clock, mainly for tests and non-DOM hosts.
- */
 export interface CoreSchedulerOptions {
   cancelFrame?: (id: ScheduleHandle) => void;
   clearTimer?: (id: ScheduleHandle) => void;
@@ -88,7 +76,6 @@ function toTaskSnapshot(task: TaskRecord): ScheduledTaskSnapshot {
   };
 }
 
-/** Cancels the native handle; a throwing canceller is reported, not rethrown. */
 function cancelNative(task: TaskRecord): void {
   try {
     task.cancel(task.nativeId);
@@ -97,10 +84,6 @@ function cancelNative(task: TaskRecord): void {
   }
 }
 
-/**
- * Creates a scheduler that tracks timers and animation frames so they can be
- * inspected, subscribed to and cancelled together.
- */
 export function createScheduler({
   cancelFrame = createDefaultCancelFrame(),
   clearTimer = (id: ScheduleHandle) => clearTimeout(id),
@@ -116,8 +99,6 @@ export function createScheduler({
     pendingCount: 0,
     tasks: EMPTY_SCHEDULER_TASKS,
   };
-  // The snapshot is rebuilt on read, not on every schedule/cancel: without
-  // readers, tracking a task costs O(1) instead of copying every pending task.
   let stale = false;
 
   const readSnapshot = (): SchedulerSnapshot => {

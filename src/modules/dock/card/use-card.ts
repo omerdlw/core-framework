@@ -146,8 +146,6 @@ export function useDockCardItemModel({
       prefetchRoute(item.path);
     if (!expanded) onMouseEnter?.();
   };
-  // Leaving always clears the hover, even while an overlay (a surface) holds
-  // the card: otherwise the stack peek it started outlives the surface.
   const handleMouseLeave = () => {
     setIsHovered(false);
     if (!expanded) onMouseLeave?.();
@@ -259,7 +257,6 @@ function useActionSlot(
   const action = isSurface ? item.restingAction : item.action;
   const showsSurface = isSurfaceLayerShown({ isSurface, surfacePhase });
   const hasMedia = useDockHasMedia();
-  // A held route item keeps its own action until the next page replaces it.
   const actionPathname = item.isRoutePending && path ? path : pathname;
 
   if (isLoading || (isOverlay && !isStatus) || showsSurface) return null;

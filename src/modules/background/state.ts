@@ -11,9 +11,6 @@ import {
   isYouTubeUrl,
 } from "./youtube/parse";
 
-/**
- * Background state used when nothing is registered.
- */
 export const DEFAULT_BACKGROUND: BackgroundState = Object.freeze({
   animation: null,
   className: "",
@@ -43,9 +40,6 @@ export const DEFAULT_BACKGROUND: BackgroundState = Object.freeze({
   width: null,
 });
 
-/**
- * `DEFAULT_BACKGROUND` with its derived fields, for use outside a provider.
- */
 export const DEFAULT_BACKGROUND_COMPUTED: BackgroundStateComputed =
   Object.freeze({
     ...DEFAULT_BACKGROUND,
@@ -56,9 +50,6 @@ export const DEFAULT_BACKGROUND_COMPUTED: BackgroundStateComputed =
     youtubeVideoId: null,
   });
 
-/**
- * No-op actions returned when no `BackgroundProvider` is mounted.
- */
 export const INERT_BACKGROUND_ACTIONS: BackgroundActions = Object.freeze({
   resetBackground: () => {},
   setBackground: () => {},
@@ -70,10 +61,6 @@ export const INERT_BACKGROUND_ACTIONS: BackgroundActions = Object.freeze({
   toggleVideo: () => {},
 });
 
-/**
- * Turns a patch or a URL string into a partial state; video and YouTube URLs
- * become `video`, anything else `image`.
- */
 export function normalizeBackgroundInput(
   patch: Partial<BackgroundState> | string | null | undefined = {},
 ): Partial<BackgroundState> {
@@ -120,9 +107,6 @@ function mergeAnimation(
   return { ...(base || {}), ...patch };
 }
 
-/**
- * Merges a patch or a URL string over a base state; `videoOptions` are merged key by key.
- */
 export function mergeBackgroundState(
   baseState: BackgroundState,
   patch: Partial<BackgroundState> | string = {},
@@ -162,9 +146,6 @@ export function mergeBackgroundState(
   };
 }
 
-/**
- * Resolves the effective state from the registry entry and the override for the current path.
- */
 export function resolveBackgroundState(
   registryBackground: Partial<BackgroundState> | null,
   override: ScopedOverride,
@@ -177,9 +158,6 @@ export function resolveBackgroundState(
   return patch ? mergeBackgroundState(base, patch) : base;
 }
 
-/**
- * Adds the derived fields (has background, video kind, YouTube id, poster) to a background state.
- */
 export function computeBackgroundState(
   background: BackgroundState,
 ): BackgroundStateComputed {
@@ -205,13 +183,11 @@ export function computeBackgroundState(
   };
 }
 
-/** The page inputs the provider keeps current for override updates. */
 export interface BackgroundInputs {
   pathname: string | null;
   registryBackground: Partial<BackgroundState> | null;
 }
 
-/** Layers a normalized patch over the current one, merging `videoOptions`. */
 function mergeOverridePatch(
   currentPatch: Partial<BackgroundState> | null,
   nextPatch: Partial<BackgroundState>,
@@ -230,10 +206,6 @@ function mergeOverridePatch(
   };
 }
 
-/**
- * Applies an updater to the override for the current path. Returns `prev`
- * itself when the updater yields nothing, so subscribers are not notified.
- */
 export function applyOverrideUpdate(
   prev: ScopedOverride,
   inputs: BackgroundInputs,

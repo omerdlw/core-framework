@@ -64,7 +64,6 @@ export function areHudDefinitionsEqual(
   ) {
     return false;
   }
-  // Both HUD states are compared field by field through one string index.
   const currentFields = current as unknown as Record<string, unknown>;
   const nextFields = next as unknown as Record<string, unknown>;
   return Object.keys(nextFields).every((key) => {
@@ -172,7 +171,6 @@ function resolveDismissHandler(
   return handler ?? null;
 }
 
-/** Normalizes a component, node or descriptor into a HUD definition; null when empty. */
 export function createHudDefinition(
   input: unknown,
   config: Partial<DockHudDescriptor> = {},
@@ -208,7 +206,6 @@ export function createHudDefinition(
   };
 }
 
-/** Builds the HUD definition for selection mode, or null when it is off. */
 export function createSelectionModeState(
   config: (Partial<DockHudDescriptor> & { id?: string }) | null | undefined,
 ): DockHudDescriptor | null {
@@ -246,7 +243,6 @@ function buildOperationHudInput(
   return { content: operation.hud };
 }
 
-/** Builds the progress HUD for a pending operation; null once it has settled. */
 export function createDockOperationHud(
   operation: DockOperation | null | undefined,
   {

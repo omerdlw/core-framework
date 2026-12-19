@@ -42,8 +42,6 @@ export function resolveDockHeaderKey({
   const statusPart = link?.isStatus
     ? `status:${link.statusType || link.type || "status"}`
     : "standard";
-  // Only what the header shows: a new page with the same header (a season
-  // under its show) keeps the header still instead of crossfading it.
   const titlePart = link?.title || link?.name || "";
   const descPart = description || "";
   const iconPart = showVideoIcon ? "video" : link?.icon || "no-icon";

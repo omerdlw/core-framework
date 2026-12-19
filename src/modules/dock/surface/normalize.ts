@@ -25,7 +25,6 @@ const isNormalizedExtension = (
   extension: NormalizedSurfaceExtension | null,
 ): extension is NormalizedSurfaceExtension => extension !== null;
 
-/** Normalizes one or many raw extension inputs, dropping invalid ones. */
 export function normalizeExtensions(
   raw: SurfaceDescriptor["extensions"],
 ): NormalizedSurfaceExtension[] {
@@ -166,11 +165,6 @@ function resolveSurfaceOptions(
   };
 }
 
-/**
- * Turns any accepted surface input (component, element, descriptor or steps)
- * plus open options into a normalized definition, or null when the input
- * has nothing to render.
- */
 export function normalizeSurfaceDefinition(
   input: unknown,
   config: OpenSurfaceOptions = {},

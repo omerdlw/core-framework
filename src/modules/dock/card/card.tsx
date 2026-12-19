@@ -54,7 +54,6 @@ export function DockCardItem({
   compact = null,
   contentWidth = null,
 }: DockCardItemProps & {
-  /** Inner width of the full card: the content keeps it, centred. */
   contentWidth?: number | null;
 }) {
   const dockMotion = useDockMotion();
@@ -160,11 +159,6 @@ export function DockCardItem({
       isActionDismissed={isActionDismissed}
     />
   );
-  // The compact row and the full card are two families of content: switching
-  // between them lets the leaving one clear before the next arrives, instead
-  // of crossfading two layouts inside a card that is resizing. A surface
-  // stays in the family it opened from, so it still crossfades with the row
-  // (or the header) it grows out of and folds back into.
   const [shownFamily, setShownFamily] = useState<"compact" | "full">(
     compact ? "compact" : "full",
   );
@@ -176,33 +170,15 @@ export function DockCardItem({
   }
   const isActionBeingDismissed =
     item.surfacePhase === DOCK_SURFACE_PHASE.DISMISSING_ACTION;
-  /*
-   * Laid out at the full card's width and centred, so a card growing out of
-   * (or into) another size reveals the content rather than reflowing it: the
-   * content is drawn once, where it ends, and only the card's edges move.
-   */
   const heldWidth = contentWidth
     ? {
         width: contentWidth,
         marginInline: `calc((100% - ${contentWidth}px) / 2)`,
       }
     : null;
-  /*
-   * The top card is as big as the deck, and the deck's size is laid out every
-   * frame it moves. Content placed at the card's top rode that layout, so it
-   * moved in whole pixels while the edges moved smoothly, and the motion read
-   * as steps. Here the content is laid out on the card's foot, where it does
-   * not move as the deck resizes, and carried up to the card's top by a
-   * translate: its own height less the card's, both read by CSS in the same
-   * frame (`100cqh` is the card's content height). It sits and moves exactly
-   * as it did at the top, but by a transform, smoothly.
-   */
   const ridesTop = isTop;
   const renderContentLayer = () => {
     if (compact) {
-      // A surface opening from the compact row: the row leaves where it is,
-      // at the compact width, before the card grows into the surface (its
-      // exit should finish within the dismiss-action phase).
       return (
         <motion.div
           key="compact-content-layer"

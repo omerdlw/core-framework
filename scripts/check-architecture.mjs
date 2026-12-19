@@ -54,7 +54,6 @@ for (const file of files) {
     }
     if (!target || target === file) continue;
     edges.push({ from: file, to: target, specifier: match[2] });
-    // Type-only imports obey layers and isolation but cannot form runtime cycles.
     if (!match[1]) targets.add(target);
   }
   graph.set(file, [...targets]);
@@ -138,8 +137,6 @@ for (const { file, specifier } of bareImports) {
   }
 }
 
-// Only the framework's own package.json is checked against ENTRIES; a fixture
-// tree has no such package.json, so just the graph rules apply there.
 const isFrameworkRoot =
   fs.existsSync("package.json") &&
   JSON.parse(fs.readFileSync("package.json", "utf8")).name ===
@@ -204,7 +201,6 @@ if (fs.existsSync(modulesDir)) {
   }
 }
 
-// Files allowed to exceed MAX_LINES; keep empty, split the file instead.
 const MAX_LINES_ALLOWLIST = [];
 const MAX_LINES = 500;
 for (const file of files) {

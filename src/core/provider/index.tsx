@@ -31,10 +31,6 @@ function ModuleBoundary({ children, name }: ModuleBoundaryProps): JSX.Element {
   );
 }
 
-/**
- * Props for {@link CoreProvider}: the modules to host, extra providers and
- * registry entries and content slots.
- */
 export interface CoreProviderProps {
   children: ReactNode;
   modules: readonly AnyCoreModule[];
@@ -44,10 +40,6 @@ export interface CoreProviderProps {
   slots?: CoreProviderSlots;
 }
 
-/**
- * Root provider that mounts the global error boundary, the module
- * host and any extra providers around the application.
- */
 export function CoreProvider({
   children,
   modules,

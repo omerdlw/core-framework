@@ -12,7 +12,6 @@ import type { AnyFunction, StableFunctionEntry } from "../types/registry";
 import { hasOwnProperty } from "../utils";
 
 const MAX_STABILIZATION_DEPTH = 64;
-/** A function at `config.<slice>.<key>` of a component slice is a component. */
 const DIRECT_COMPONENT_PATH = /^config\.([^.[]+)\.[^.[]+$/;
 
 function createStableFunctionEntry(fn: AnyFunction): StableFunctionEntry {
@@ -84,7 +83,7 @@ function stabilizeFunction(
   scope: StabilizeScope,
 ): unknown {
   const first = fn.name.charCodeAt(0);
-  const isComponent = first >= 65 && first <= 90; // A-Z
+  const isComponent = first >= 65 && first <= 90;
   if (
     isComponent ||
     isDirectRegistryComponentPath(path, scope.componentSlices)
@@ -135,7 +134,7 @@ function stabilizeArray(
   depth: number,
 ): unknown {
   const nextValue = array.every(isReactNodeLike)
-    ? Children.toArray(array as ReactNode[]) // every item passed isReactNodeLike
+    ? Children.toArray(array as ReactNode[])
     : array;
   const previousArray = Array.isArray(previousValue) ? previousValue : null;
   let hasChanged = !previousArray || previousArray.length !== nextValue.length;
@@ -220,11 +219,6 @@ function stabilize(
   );
 }
 
-/**
- * Replaces function values with stable wrappers and reuses unchanged objects
- * from `previousValue`, so a config can be compared by reference across
- * renders.
- */
 export function stabilizeRegistryValue(
   value: unknown,
   path: string,

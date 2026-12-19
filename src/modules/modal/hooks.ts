@@ -50,9 +50,6 @@ import type {
   ModalState,
 } from "./types";
 
-/**
- * Registers the modals a page declares and removes them on unmount.
- */
 export function useModalRegistration(
   config: ModalPageConfig | null | undefined,
   options?: RegistryMetadata & { enabled?: boolean },
@@ -60,28 +57,18 @@ export function useModalRegistration(
   useModuleRegistration("modal", config, options);
 }
 
-/**
- * Looks up a registered modal component by its type.
- */
 export function useModalRegistryEntries(): {
   get: (type: string) => ModalComponent | undefined;
 } {
   const entries = useRegistryEntries<"modal", ModalComponent>("modal");
-  // stable identity: part of the public hook contract
   return useMemo(() => ({ get: (type: string) => entries[type] }), [entries]);
 }
 
-/**
- * Returns the stable modal actions. Must be used inside `ModalProvider`.
- */
 export function useModalActions(): ModalActions {
   return useRequiredContext(ModalContext, "useModalActions", "ModalProvider")
     .actions;
 }
 
-/**
- * Reads the modal state. Must be used inside `ModalProvider`.
- */
 export function useModalState(): ModalState {
   const { store } = useRequiredContext(
     ModalContext,
@@ -91,10 +78,6 @@ export function useModalState(): ModalState {
   return useStore(store);
 }
 
-/**
- * Without arguments, returns the modal state and actions. With a modal, returns an
- * `[open, controls]` binding for that modal (also usable as an object).
- */
 export function useModal(): ModalState & ModalActions;
 export function useModal(modalInput: ModalInput): ModalHookBinding;
 export function useModal(
@@ -103,7 +86,6 @@ export function useModal(
   const actions = useModalActions();
   const state = useModalState();
 
-  // stable identity: part of the public hook contract
   return useMemo(() => {
     if (!modalInput) return { ...actions, ...state };
 
@@ -127,10 +109,6 @@ export function useModal(
     (ModalState & ModalActions) | ModalHookBinding;
 }
 
-/**
- * View model of one modal layer: resolved position, component and chrome, plus
- * focus handling while it is on top.
- */
 export function useModalLayerModel({
   closeModal,
   entry,
@@ -174,22 +152,13 @@ export function useModalLayerModel({
   };
 }
 
-/**
- * View model of `ModalContainer`: its resolved theme.
- */
 export function useModalContainerModel() {
   return { theme: useTheme(modalTheme) };
 }
 
-/**
- * View model of the `Modal` overlay: visible stack, viewport kind, exit settling and
- * page scroll lock.
- */
 export function useModalModel() {
   const { modalStack = [], isOpen, closeModal } = useModal();
   const registry = useModalRegistryEntries();
-  // stable identity: part of the public hook contract
-  // (also a dep of the exit-settling layout effect below)
   const visibleModalStack = useMemo(
     () =>
       modalStack.filter((entry: ModalEntry) =>
@@ -236,7 +205,6 @@ export function useModalModel() {
   };
 }
 
-/** Whether the viewport is in the mobile range; follows resizes. */
 function useMobileViewport() {
   const [isMobileViewport, setIsMobileViewport] = useState(getViewportIsMobile);
   useEffect(() => {
@@ -255,10 +223,6 @@ function useMobileViewport() {
   return isMobileViewport;
 }
 
-/**
- * While the modal is on top: focuses its first control, closes it on Escape,
- * keeps Tab inside it, and gives focus back when it goes away.
- */
 function useModalFocusTrap({
   closeModal,
   entryId,
@@ -291,7 +255,6 @@ function useModalFocusTrap({
   }, [closeModal, entryId, isTopModal, modalRef]);
 }
 
-/** Locks page scrolling while a modal is visible and always releases it on unmount. */
 function useModalScrollLock(isModalVisible: boolean) {
   const releaseScrollLockRef = useRef<(() => void) | null>(null);
   useEffect(() => {

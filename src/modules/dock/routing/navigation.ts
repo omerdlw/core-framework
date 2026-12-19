@@ -83,10 +83,6 @@ function useDockLocationKey() {
   return { locationKey, syncLocationKey };
 }
 
-/**
- * Makes useSyncExternalStore re-read the location key. Module level, so it is
- * a stable effect dep in useDockNavigation.
- */
 function syncLocationKey() {
   window.dispatchEvent(new Event(LOCATION_SYNC_EVENT));
 }
@@ -126,8 +122,6 @@ function useDockNavigator(router: NavigationRouter): Navigator {
     own?.setRouter(router);
   }, [own, router]);
   useEffect(() => (own ? () => own.dispose() : undefined), [own]);
-  // stable identity: effect dep (the arrive and setNavigator effects) and
-  // input of useDock's navigate
   return useMemo(
     () =>
       own ?? { ...shared!.actions, dispose: () => {}, store: shared!.store },
@@ -189,8 +183,6 @@ export function useDockNavigation() {
     }
   }, [clearPreparedRouteReset, lastTransaction, stopLoading, syncLocationKey]);
 
-  // stable identity: dep of useDock's callbacks, which must hold without the
-  // compiler (tests run the uncompiled source)
   const cancelDock = useCallback(
     (reason = GUARD_CANCEL_REASON) => {
       navigator.cancel(reason);
@@ -200,11 +192,8 @@ export function useDockNavigation() {
     [clearPreparedRouteReset, closeSurface, navigator],
   );
 
-  // stable identity: input of navigate below
   const commitDock = useCallback(
     (request: DockCommitRequest): Promise<boolean> => {
-      // A confirmed guard re-runs through this local function rather than
-      // through commitDock itself, so the hook stays compilable.
       const run = async ({
         force = false,
         from,
@@ -252,7 +241,6 @@ export function useDockNavigation() {
     [closeSurface, continuity, guards, navigator, prepareRouteReset],
   );
 
-  // stable identity: dep of useDock's navigate (see cancelDock)
   const navigate = useCallback(
     async (
       href: string,

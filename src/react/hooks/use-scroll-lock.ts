@@ -2,18 +2,13 @@
 
 import { useEffect } from "react";
 
-/**
- * The attribute set on the root element while page scrolling is locked.
- */
 export const SCROLL_LOCK = "data-scroll-lock";
 
 let holds = 0;
 let startY = 0;
 
-/** Listener options for the handlers that may cancel scrolling. */
 const BLOCKING = { capture: true, passive: false } as const;
 
-// Sub-pixel rounding makes scroll metrics off by one at the edges.
 const SCROLL_EDGE_TOLERANCE_PX = 1;
 const SCROLLABLE_OVERFLOW = new Set(["auto", "scroll", "overlay"]);
 
@@ -33,7 +28,6 @@ function canScrollFurther(element: HTMLElement, delta: number): boolean {
   return delta === 0 || (delta < 0 && !atTop) || (delta > 0 && !atEnd);
 }
 
-/** True when the nearest scroll container under `target` can still move in the direction of `delta`. */
 function canScroll(target: EventTarget | null, delta: number): boolean {
   let element = target instanceof Element ? target : null;
   while (
@@ -87,9 +81,6 @@ function release(): void {
   window.removeEventListener("touchmove", onTouchMove, BLOCKING);
 }
 
-/**
- * Locks page scrolling while `active` is true; nested locks are counted.
- */
 export function useScrollLock(active: boolean): void {
   useEffect(() => {
     if (!active) return;

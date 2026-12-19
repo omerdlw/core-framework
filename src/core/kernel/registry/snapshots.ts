@@ -11,11 +11,6 @@ type ResolveValue = (
 
 const SCOPE_KEY_SEPARATOR = "\u0000";
 
-/**
- * Builds the snapshot readers for a registry. Results are cached per entry so
- * the same reference is returned until the underlying entry changes, which is
- * what useSyncExternalStore requires.
- */
 export function createSnapshotReaders(
   getState: () => RegistryState,
   resolveValue: ResolveValue,

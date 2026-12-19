@@ -115,10 +115,6 @@ export function createOverlayStatus({
   };
 }
 
-/**
- * Builds an error overlay status whose actions retry (or reload the page)
- * and refresh. Pass `action` to replace the default action component.
- */
 export function createErrorStatus({
   type,
   title,
@@ -159,10 +155,6 @@ export function createErrorStatus({
   });
 }
 
-/**
- * Builds a navigation-guard overlay status with confirm and cancel actions.
- * Both handlers clear the status first, then call the given callbacks.
- */
 export function createGuardStatus({
   action,
   guardAction,
@@ -260,9 +252,7 @@ function readSessionStorage(): Storage | null {
 export function clearPersistedOverlayStatus(): void {
   try {
     readSessionStorage()?.removeItem(OVERLAY_STATUS_STORAGE_KEY);
-  } catch {
-    // Storage may be unavailable (private mode or quota).
-  }
+  } catch {}
 }
 
 export function persistOverlayStatus(
@@ -284,9 +274,7 @@ export function persistOverlayStatus(
         type: status.type,
       }),
     );
-  } catch {
-    // Storage may be unavailable (private mode or quota).
-  }
+  } catch {}
 }
 
 export function restorePersistedOverlayStatus(): {

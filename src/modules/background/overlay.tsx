@@ -215,10 +215,6 @@ function FullBleedEffects({ model }: OverlayLayerProps) {
   );
 }
 
-/**
- * Renders the page background (image or video) with its gradients, noise and
- * tint overlay. Mounted once by the background module as the app backdrop.
- */
 export function BackgroundOverlay() {
   const model = useBackgroundOverlayModel();
   const {

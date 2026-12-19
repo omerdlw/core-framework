@@ -36,11 +36,6 @@ type SurfaceState = ReturnType<typeof createSurfaceState>;
 
 const RESTORE_FOCUS_LABEL = "surface:restore-focus";
 
-/**
- * Builds the surface stack runtime once per provider: the runtime refs and
- * the actions that open, close and navigate surfaces. Behaviour lives in the
- * `runtime/*` factories; this function wires them together in a fixed order.
- */
 function createSurfaceStackRuntime({
   live,
   scheduler,
@@ -124,7 +119,6 @@ function createSurfaceStackRuntime({
     syncSurfaceStack,
   });
 
-  /** Cancels pending work and releases every open surface. */
   const dispose = () => {
     clearChoreographyTimers();
     if (ctx.focusRestoreFrame.current !== null) {
@@ -143,7 +137,6 @@ function createSurfaceStackRuntime({
     refs.flowIndex.clear();
   };
 
-  /** Closes every surface when the browser goes back past a URL-synced one. */
   const handlePopState = () => {
     const activeEntry = refs.stackRef.current[refs.stackRef.current.length - 1];
     if (!activeEntry?.syncWithUrl && !activeEntry?.urlKey) return;
@@ -174,11 +167,6 @@ function createSurfaceStackRuntime({
   };
 }
 
-/**
- * Owns the dock's surface stack: state, runtime and the actions that open,
- * close and navigate surfaces. The runtime is built once; inputs that may
- * change (timings, callbacks) are pushed into it after each commit.
- */
 export function useSurfaceStack({
   onSurfaceFlowSettled = null,
   scheduler = null,
@@ -225,17 +213,11 @@ export function useSurfaceStack({
 
   return {
     actions,
-    /** The parts of `surfaceState`, each stable until it changes. */
     surfaceParts: { surfaceLifecycle, surfacePhase, surfaceState },
     surfaceState: { ...surfaceState, surfacePhase, surfaceLifecycle },
   };
 }
 
-/**
- * Builds the close finalizer: releases a closed surface's resources, settles
- * its flow and restores focus to the element that opened it. The settled
- * callback is read from `ctx.live`, so async close paths call the latest one.
- */
 function createSurfaceRelease(ctx: SurfaceRuntimeContext) {
   const { focusRestoreFrame, refs, scheduler } = ctx;
 

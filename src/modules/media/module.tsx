@@ -20,7 +20,6 @@ function useMediaPage(
   page: PageModuleApi,
 ): MediaPageApi {
   const actions = useMediaActions();
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       ...actions,
@@ -30,10 +29,6 @@ function useMediaPage(
   );
 }
 
-/**
- * Module definition that plays page and component audio and exposes shared
- * media controls.
- */
 export const mediaModule = defineModule({
   id: "media",
   context: MediaContext,

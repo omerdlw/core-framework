@@ -28,17 +28,12 @@ import { resolveIframeSafetyEnd } from "./timing";
 
 const PROGRESS_INTERVAL_MS = 200;
 
-// The try/catch helpers live at module level: the compiler cannot lower
-// optional chaining inside a try block in a hook.
-
-/** Destroys an iframe player; a player already torn down may throw. */
 function destroyQuietly(player: YouTubePlayer | null) {
   try {
     player?.destroy?.();
   } catch {}
 }
 
-/** Pushes play, mute and rate to the iframe player; it may not be ready. */
 function applyPlayerState(
   player: YouTubePlayer,
   {
@@ -53,9 +48,7 @@ function applyPlayerState(
     if (isMuted) player.mute?.();
     else player.unMute?.();
     if (playbackRate) player.setPlaybackRate?.(playbackRate);
-  } catch {
-    // The player may be torn down between calls; the next sync retries.
-  }
+  } catch {}
 }
 
 export function useYouTubeIframePlayer({
@@ -176,7 +169,6 @@ export function useYouTubeIframePlayer({
   }, [enabled, isMuted, isPlaying, playbackRate]);
 }
 
-/** Everything the iframe player's event handlers read or update. */
 export interface IframeEngineOptions {
   emit: (type: string) => void;
   getPlayer: () => YouTubePlayer | null;
@@ -192,10 +184,6 @@ export interface IframeEngineOptions {
   state: IframePlaybackState;
 }
 
-/**
- * Builds the iframe player's ready / state-change handlers and its progress
- * tick, all sharing one playback snapshot.
- */
 function createIframeEngine({
   emit,
   getPlayer,

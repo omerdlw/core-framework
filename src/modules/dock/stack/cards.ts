@@ -4,10 +4,8 @@ import { DOCK_SURFACE_PHASE } from "../constants";
 import { getIsItemActive, getItemKey } from "../items/pipeline";
 import type { DockCardItemProps, DockCompactProps, DockItem } from "../types";
 
-/** Focus index meaning that no card is focused. */
 export const NO_FOCUSED_INDEX = -1;
 
-/** Result of `dismissSurfaceFromOutside` when it closed or blocked a surface. */
 export const OUTSIDE_DISMISS_HANDLED = "handled";
 const OUTSIDE_DISMISS_UNHANDLED = "unhandled";
 
@@ -15,7 +13,6 @@ const ACTIVE_KEY_FALLBACK = "active";
 const DEFAULT_ROUTE_KEY = "default";
 const FRONT_CARD_KEY = "dock-card:front";
 
-/** Key that changes whenever the content the dock shows is replaced. */
 export function resolveDockContentKey(
   activeItem: DockItem | null | undefined,
   isHudActive: boolean,
@@ -27,10 +24,6 @@ export function resolveDockContentKey(
   return `route:${activeItem?.path || activeItem?.name || DEFAULT_ROUTE_KEY}`;
 }
 
-/**
- * Handles a click outside the dock for an open surface: closes it, or keeps
- * it open when it is not dismissible.
- */
 export function dismissSurfaceFromOutside(
   activeItem: DockItem | null | undefined,
 ) {
@@ -58,9 +51,7 @@ interface DockCardPropsInput {
     DockCardItemProps["onContentHeightChange"]
   >;
   hud: DockCardItemProps["hud"];
-  /** Set while the dock shows the compact layout: only the front card stays. */
   compact: DockCompactProps | null;
-  /** Inner width of the full card, for the front card's standard content. */
   contentWidth: number | null;
   isExtensionsVisible: boolean;
   isHudActive: boolean;
@@ -116,8 +107,6 @@ function createCardHandlers({
 
   const handleMouseLeave = () => {
     if (expanded) setFocusedIndex(NO_FOCUSED_INDEX);
-    // Clearing is always safe, so a peek started before a surface or the
-    // compact layout took the card still ends when the pointer leaves.
     if (!isTop) return;
     setIsStackHovered(false);
     setIsHovered(false);
@@ -144,10 +133,6 @@ function createCardHandlers({
   return { handleClick, handleMouseEnter, handleMouseLeave };
 }
 
-/**
- * Builds the props of every dock card, ordered by key, with the hover, focus
- * and click handlers wired to the given setters.
- */
 export function createDockCardProps({
   activeItem,
   clearHoverState,
@@ -170,8 +155,6 @@ export function createDockCardProps({
   setIsStackHovered,
   statusStyle,
 }: DockCardPropsInput) {
-  // The front card is one persistent element: navigation, status and HUD
-  // changes swap its content in place instead of mounting a new card.
   const shownItems = compact ? dockItems.slice(0, 1) : dockItems;
   const positionedDockItems = shownItems
     .map((item, index) => ({

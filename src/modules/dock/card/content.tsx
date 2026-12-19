@@ -211,11 +211,6 @@ function useStandardItemContentModel({
   };
 }
 
-/**
- * True once the front card's page change has stayed pending for the theme's
- * `timings.pendingSkeleton` seconds, so a fast navigation never blinks a
- * skeleton in and out.
- */
 function usePendingSkeleton(isPending: boolean): boolean {
   const delay = useDockMotion().timings.pendingSkeleton ?? 0;
   const [isDue, setIsDue] = useState(false);

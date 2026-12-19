@@ -20,9 +20,6 @@ import { validateRegistryMetadata, validateRegistryValue } from "./schema";
 const DEFAULT_VALIDATION = REGISTRY_VALIDATION_MODES.WARN;
 const NOOP_HANDLE: RegistrationHandle = createNoopHandle();
 
-// ---- Values and validation ----
-
-/** Deep-copies plain objects and arrays; elements and class instances are kept as they are. */
 function cloneRegistryValue<T>(
   value: T,
   seen = new WeakMap<object, unknown>(),
@@ -130,8 +127,6 @@ export function prepareRegisterOperation(
   };
 }
 
-// ---- Handles ----
-
 export function createNoopHandle(
   status: RegistrationHandle["status"] = "rejected",
   reason = "unknown",
@@ -217,8 +212,6 @@ export function createRegistrationHandle(
 
   return handle;
 }
-
-// ---- Initial state ----
 
 export type InitialRegistryEntries = readonly AppRegistryEntry[];
 

@@ -16,10 +16,6 @@ export type AmbientExtractResult =
 
 type Context2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
 
-/**
- * Fetches an image as a blob, retrying cross-origin images without the cache
- * and then through the proxy. Null when every attempt fails.
- */
 export async function fetchImageBlob(
   src: string,
   proxyUrl: string | null,
@@ -37,23 +33,18 @@ export async function fetchImageBlob(
     const blob = await read(src);
     if (blob) return blob;
   } catch {
-    // A cached opaque response can fail CORS; retry once without the cache.
     if (isCrossOrigin(src)) {
       try {
         const blob = await read(src, { cache: "reload" });
         if (blob) return blob;
-      } catch {
-        // Still refused: try the proxy next.
-      }
+      } catch {}
     }
   }
 
   if (proxyUrl) {
     try {
       return await read(proxyUrl);
-    } catch {
-      // The proxy failed too: there is nothing to analyse.
-    }
+    } catch {}
   }
   return null;
 }
@@ -62,7 +53,6 @@ function isCrossOrigin(url: string): boolean {
   try {
     return new URL(url).origin !== globalThis.location?.origin;
   } catch {
-    // A relative or malformed URL is treated as same-origin.
     return false;
   }
 }
@@ -82,7 +72,6 @@ function createContext2D(width: number, height: number): Context2D | null {
   return null;
 }
 
-/** Draws an image scaled to the sample size and reads its RGBA pixels. */
 export function readPixels(
   image: CanvasImageSource,
   sourceWidth: number,
@@ -112,7 +101,6 @@ async function decodeBlob(
       resizeWidth: size,
     });
   } catch {
-    // Some browsers reject resize options; decode at full size instead.
     bitmap = await createImageBitmap(blob);
   }
   try {
@@ -126,7 +114,6 @@ const canDecodeHere = () =>
   typeof createImageBitmap === "function" &&
   (typeof OffscreenCanvas === "function" || typeof document !== "undefined");
 
-/** Fetches, decodes and analyses an image on the current thread. */
 export async function extractHere(
   request: AmbientExtractRequest,
 ): Promise<AmbientExtractResult> {
@@ -140,7 +127,6 @@ export async function extractHere(
       supported: true,
     };
   } catch {
-    // An undecodable image simply has no palette.
     return { palette: null, supported: true };
   }
 }

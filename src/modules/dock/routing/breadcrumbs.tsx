@@ -161,7 +161,6 @@ function withoutBreadcrumbOverride(
 
 const BreadcrumbContext = createContext<BreadcrumbContextValue | null>(null);
 
-/** Override actions; built once per provider so consumer effects stay put. */
 function createBreadcrumbActions(
   setOverrides: Dispatch<SetStateAction<BreadcrumbOverrides>>,
 ): BreadcrumbContextValue["actions"] {
@@ -198,7 +197,6 @@ export function BreadcrumbProvider({
 
   const [actions] = useState(() => createBreadcrumbActions(setOverrides));
 
-  // stable identity: consumers subscribe by reference
   const value = useMemo<BreadcrumbContextValue>(
     () => ({
       actions,
@@ -266,10 +264,6 @@ export function useRegisterBreadcrumbOverride({
   }, [icon, path, registerOverride, title, unregisterOverride]);
 }
 
-/**
- * Defines a breadcrumb override for a path. `create` builds the override from
- * props, and `use()` registers it for the lifetime of the calling component.
- */
 export function defineBreadcrumb(definition: DefineBreadcrumbOptions = {}) {
   const { icon = null, path = null, title = null, ...extraConfig } = definition;
 

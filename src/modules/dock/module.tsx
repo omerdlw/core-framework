@@ -37,7 +37,6 @@ import type {
 
 const REGISTRY_CLEANUP_DELAY_MS = 600;
 const NO_GUARD: DockPageGuard = Object.freeze({ when: false });
-// Object.freeze narrows the empty array to readonly never[]; the config type is mutable.
 const NO_ACTIONS: NonNullable<DockPageConfig["actions"]> = Object.freeze(
   [],
 ) as unknown as NonNullable<DockPageConfig["actions"]>;
@@ -70,8 +69,6 @@ const BEHAVIOR_FIELDS: ReadonlySet<string> = new Set([
   "surfaces",
 ]);
 
-// ---- Page config ----
-
 function isRenderable(value: unknown): boolean {
   if (
     value === null ||
@@ -84,7 +81,6 @@ function isRenderable(value: unknown): boolean {
   return Array.isArray(value) && value.every(isRenderable);
 }
 
-/** Checks a dock registry entry's field types and returns any issues found. */
 function validateDockEntry(entry: unknown): ValidationResult {
   if (!isPlainObject(entry))
     return { issues: ["dock card must be a plain object"], valid: false };
@@ -121,7 +117,6 @@ function validateDockEntry(entry: unknown): ValidationResult {
   return { issues, valid: issues.length === 0 };
 }
 
-/** Merges dock registry entries in order, combining their style sections. */
 function mergeDockEntries(
   entries: Record<string, unknown>[],
 ): Record<string, unknown> {
@@ -150,7 +145,6 @@ function pageLoadingFlag(loading: unknown): boolean | undefined {
   return undefined;
 }
 
-/** Extracts the dock slice from a page config, folding in its title, banner and loading flag. */
 function selectPageDock(config: PageConfig): DockPageConfig | null {
   const dock = config.dock;
   const title = dock?.title ?? config.title;
@@ -173,7 +167,6 @@ function selectPageDock(config: PageConfig): DockPageConfig | null {
   return slice;
 }
 
-/** Turns a page's dock slice into registry entries keyed by path. */
 function toDockEntries(
   slice: DockPageConfig,
   { pathname }: ModulePageContext,
@@ -198,7 +191,6 @@ function toDockEntries(
   return [{ key: path, value }];
 }
 
-/** Opens a surface given as a handle, factory, descriptor or node from a page. */
 function openPageSurface(
   target: unknown,
   props: Record<string, unknown>,
@@ -214,9 +206,7 @@ function openPageSurface(
       if (isObject(entry) && (entry.component || entry.id || entry.render)) {
         return openSurface(entry as Parameters<typeof openSurface>[0]);
       }
-    } catch {
-      // A target that throws is not a surface factory.
-    }
+    } catch {}
     return openSurface(
       createInlineSurfaceEntry({ component: target, props }) as Parameters<
         typeof openSurface
@@ -228,8 +218,6 @@ function openPageSurface(
     return openSurface(target as Parameters<typeof openSurface>[0]);
   return undefined;
 }
-
-// ---- Module ----
 
 function useDockPage(
   slice: DockPageConfig | null,
@@ -244,7 +232,6 @@ function useDockPage(
     surfacesRef.current = slice?.surfaces;
   }, [slice?.surfaces]);
 
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       ...actions,
@@ -274,10 +261,6 @@ function DockModuleProvider({ children }: { children?: ReactNode }) {
   );
 }
 
-/**
- * The dock module: registers the dock overlay, its provider and the page
- * `dock` config with the framework kernel.
- */
 export const dockModule = defineModule({
   id: "dock",
   context: DockContext,

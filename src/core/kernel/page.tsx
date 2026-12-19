@@ -49,7 +49,6 @@ const PageControllerContext = getOrCreateGlobalContext<PageController | null>(
 const PageControllerStoreContext =
   getOrCreateGlobalContext<PageControllerStore>(
     "PageControllerStoreContext",
-    // Pages outside any PageControllerProvider share one standalone store.
     createPageControllerStore(),
   );
 
@@ -60,8 +59,6 @@ const FALLBACK_PAGE_CONTROLLER: PageController = Object.freeze({
   reset: noopHook,
   set: noopHook,
 });
-
-// ---- Controller stores ----
 
 function createPageControllerStore(): PageControllerStore {
   const listeners = new Set<() => void>();
@@ -145,11 +142,6 @@ function createControllerScope(): {
   };
 }
 
-// ---- Provider and hooks ----
-
-/**
- * Provides the page controller store that tracks mounted pages.
- */
 export function PageControllerProvider({ children }: ChildrenProps) {
   const [store] = useState<PageControllerStore>(() =>
     createPageControllerStore(),
@@ -161,9 +153,6 @@ export function PageControllerProvider({ children }: ChildrenProps) {
   );
 }
 
-/**
- * Returns the current page's controller, or an inert fallback outside any page.
- */
 export function usePageController(): PageController {
   const scopedContext = use(PageControllerContext);
   const controllerStore = use(PageControllerStoreContext);
@@ -201,12 +190,10 @@ function createOverrideApi(
   return { page: { set }, reset, set };
 }
 
-/** Local config overrides layered over the page config, with set/reset. */
 function usePageOverrides(pageConfig: PageConfig) {
   const [overrides, setOverrides] = useState<Partial<PageConfig>>(EMPTY_OBJECT);
   const [api] = useState(() => createOverrideApi(setOverrides));
 
-  // stable identity: part of the public hook contract
   const effectiveConfig = useMemo<PageConfig>(() => {
     const base = pageConfig || EMPTY_OBJECT;
     if (Object.keys(overrides).length === 0) return base;
@@ -216,19 +203,13 @@ function usePageOverrides(pageConfig: PageConfig) {
   return { api, effectiveConfig };
 }
 
-/** Runs each module's `page.use` hook on its slice and returns the controllers. */
 function useModuleControllers(
   modules: readonly AnyCoreModule[],
   effectiveConfig: PageConfig,
   pageApi: PageModuleApi,
 ): PageModules {
-  // Each `page.use` is a hook the compiler cannot see; compiled, the loop
-  // below is memoized and the module hooks are skipped on re-render.
   "use no memo";
 
-  // kept: useModuleControllers is a compiler exception (docs/architecture-and-rules.md)
-  // stable identity: part of the public hook contract
-  // (page.use receives the same slice until the config changes)
   const moduleSlices = useMemo(
     () =>
       modules.map((coreModule) =>
@@ -250,10 +231,6 @@ function useModuleControllers(
   return useShallowStable(moduleControllers);
 }
 
-/**
- * Declares the current page: applies its config to the registry and returns its
- * controller.
- */
 export function usePage(
   pageConfig: PageConfig = EMPTY_OBJECT,
   options?: PageOptions,
@@ -271,7 +248,6 @@ export function usePage(
 
   const [scope] = useState(createControllerScope);
 
-  // stable identity: part of the public hook contract
   const controller = useMemo<PageController>(
     () => ({
       Provider: scope.Provider,

@@ -37,11 +37,6 @@ export {
   useThemeComponents,
 } from "./parts";
 
-// ---- Theme definitions ----
-
-/**
- * A theme's identity and, through its type parameters, its slot names and motion shape.
- */
 export interface ThemeSpec<S extends string = string, M = never> {
   readonly id: string;
   readonly _slots?: S;
@@ -53,48 +48,31 @@ interface ThemeVisuals<S extends string> {
   styles?: Readonly<Partial<Record<S, CSSProperties>>>;
 }
 
-/**
- * The slot classes, styles and (when the spec has motion) motion of a theme.
- */
 export type ThemeConfig<S extends string, M = never> = ThemeVisuals<S> &
   ([M] extends [never] ? { motion?: undefined } : { motion: M });
 
-/**
- * The slot classes and styles a component receives from `useTheme`.
- */
 export interface ResolvedTheme<S extends string> {
   readonly slots: Readonly<Record<S, string>>;
   readonly styles: Readonly<Partial<Record<S, CSSProperties>>>;
 }
 
-/**
- * A theme id paired with its configuration, as passed to `ThemeProvider`.
- */
 export interface ThemeEntry {
   readonly id: string;
   readonly config: ThemeVisuals<string> & { motion?: unknown };
 }
 
-/**
- * Declares a theme's identity with its slot names and optional motion type.
- */
 export function defineThemeSpec<S extends string, M = never>(
   id: string,
 ): ThemeSpec<S, M> {
   return Object.freeze({ id });
 }
 
-/**
- * Binds a configuration to a theme spec.
- */
 export function defineTheme<S extends string, M = never>(
   spec: ThemeSpec<S, M>,
   config: ThemeConfig<NoInfer<S>, NoInfer<M>>,
 ): ThemeEntry {
   return { id: spec.id, config };
 }
-
-// ---- Contexts and providers ----
 
 const EMPTY: ReadonlyMap<string, ThemeEntry["config"]> = new Map();
 const ThemeContext = getOrCreateGlobalContext<
@@ -126,7 +104,6 @@ function MotionProvider({ children, tokens }: MotionProviderProps) {
   const reduced =
     tokens.reducedMotion === "always" ||
     (tokens.reducedMotion === "user" && prefersReduced);
-  // stable identity: consumers subscribe by reference
   const state = useMemo<MotionState>(
     () =>
       Object.freeze({
@@ -142,17 +119,12 @@ function MotionProvider({ children, tokens }: MotionProviderProps) {
 
 interface ThemeProviderProps {
   children?: ReactNode;
-  /** The button, icon, spinner and tooltip the modules draw with. */
   components?: Partial<ThemeComponents>;
-  /** The app's icon name for each icon the framework's modules show. */
   icons?: ThemeIcons;
   motion?: MotionTokens;
   themes: readonly ThemeEntry[];
 }
 
-/**
- * Provides themes, and motion tokens when given, to the tree below it.
- */
 export function ThemeProvider({
   children,
   components,
@@ -160,7 +132,6 @@ export function ThemeProvider({
   motion,
   themes,
 }: ThemeProviderProps) {
-  // stable identity: consumers subscribe by reference
   const configs = useMemo(
     () => new Map(themes.map((entry) => [entry.id, entry.config])),
     [themes],
@@ -176,7 +147,6 @@ export function ThemeProvider({
   );
   const parentComponents = use(ComponentsContext);
   const parentIcons = use(IconsContext);
-  // stable identity: consumers subscribe by reference
   const parts = useMemo(
     () => mergeComponents(parentComponents, components),
     [components, parentComponents],
@@ -194,17 +164,12 @@ export function ThemeProvider({
   );
 }
 
-// ---- Hooks ----
-
 function missingTheme(id: string): Error {
   return new Error(
     `Theme "${id}" is missing. Ensure its theme configuration is provided to <ThemeProvider themes={[...]}> (e.g. in src/config/ or your theme setup).`,
   );
 }
 
-/**
- * Returns the slot classes and styles configured for a theme spec.
- */
 export function useTheme<S extends string>(
   spec: ThemeSpec<S, unknown>,
 ): ResolvedTheme<S> {
@@ -216,15 +181,11 @@ export function useTheme<S extends string>(
   };
 }
 
-// Cached per motion state, so `useMotionTokens` returns a stable object without memo.
 const motionTokens = new WeakMap<
   MotionState,
   MotionTokens & { readonly reduced: boolean }
 >();
 
-/**
- * Returns the current motion tokens plus whether motion is reduced.
- */
 export function useMotionTokens<T extends MotionTokens = MotionTokens>(): T & {
   readonly reduced: boolean;
 } {
@@ -236,7 +197,6 @@ export function useMotionTokens<T extends MotionTokens = MotionTokens>(): T & {
   return tokens as T & { readonly reduced: boolean };
 }
 
-// Retimed module motion, cached per motion state and motion config.
 const resolvedMotion = new WeakMap<MotionState, WeakMap<object, unknown>>();
 
 function resolveModuleMotion(state: MotionState, motion: object): unknown {
@@ -244,9 +204,6 @@ function resolveModuleMotion(state: MotionState, motion: object): unknown {
   return getOrInsert(byConfig, motion, () => retimeModuleMotion(motion, state));
 }
 
-/**
- * Returns a theme's motion, retimed to the current tempo; throws if it has none.
- */
 export function useModuleMotion<M>(spec: ThemeSpec<string, M>): M {
   const config = use(ThemeContext).get(spec.id);
   const state = use(MotionContext);
@@ -259,9 +216,6 @@ export function useModuleMotion<M>(spec: ThemeSpec<string, M>): M {
   return resolveModuleMotion(state, config.motion) as M;
 }
 
-/**
- * Like `useModuleMotion`, but returns null when the theme has no motion.
- */
 export function useOptionalModuleMotion<M>(
   spec: ThemeSpec<string, M>,
 ): M | null {
@@ -271,15 +225,10 @@ export function useOptionalModuleMotion<M>(
   return resolveModuleMotion(state, motion) as M;
 }
 
-// ---- Motion config ----
-
 interface ModuleMotionConfigProps {
   children?: ReactNode;
 }
 
-/**
- * Applies the motion tokens' reduced-motion policy to motion components below it.
- */
 export function ModuleMotionConfig({ children }: ModuleMotionConfigProps) {
   const { tokens } = use(MotionContext);
   return (

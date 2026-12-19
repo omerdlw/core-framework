@@ -194,7 +194,6 @@ describe("ambient: analyzeAmbientPixels", () => {
   });
 
   test("a dark page keeps a share of its shadow's own chroma", () => {
-    // The same hue, muted and vivid: the muted film lights a quieter room.
     const muted = parse(analyzeAmbientPixels(solid([60, 70, 100])).page);
     const vivid = parse(analyzeAmbientPixels(solid(NAVY)).page);
     assert.ok(hueDistance(muted.h, vivid.h) < 20, `h ${muted.h} ${vivid.h}`);
@@ -202,7 +201,6 @@ describe("ambient: analyzeAmbientPixels", () => {
   });
 
   test("a frame that is mostly one colour lights the page in that colour", () => {
-    // A yellow frame over dark orange shadows: the room follows the yellow.
     const pixels = image(60, 40, (_x, y) =>
       y > 30 ? [70, 30, 8] : [235, 200, 40],
     );
@@ -215,7 +213,6 @@ describe("ambient: analyzeAmbientPixels", () => {
   });
 
   test("on a dark page the accent is a second colour, apart from the page", () => {
-    // Navy shadows under a wide navy frame and a smaller orange light.
     const pixels = image(60, 40, (x, y) =>
       y > 28 ? [12, 20, 60] : x < 44 ? NAVY : ORANGE,
     );
@@ -233,8 +230,6 @@ describe("ambient: analyzeAmbientPixels", () => {
       analyzeAmbientPixels(pixels, { ground: "light" });
 
     test("the page is paper in the image's mood, not its shadows", () => {
-      // Teal shadows under an orange frame: a dark page takes the shadows,
-      // a light one the image's dominant hue.
       const pixels = image(60, 40, (x, y) =>
         y > 30 ? [10, 45, 50] : x < 50 ? ORANGE : TEAL,
       );

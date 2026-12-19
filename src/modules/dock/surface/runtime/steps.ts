@@ -9,7 +9,6 @@ import {
   updateSurfaceStackEntry,
 } from "./records";
 
-/** Step navigation (push, pop, jump) inside the targeted or topmost surface. */
 export function createSurfaceSteps(
   { payloads, stackRef }: SurfaceRuntimeRefs,
   syncSurfaceStack: SurfaceChoreography["syncSurfaceStack"],
@@ -111,10 +110,6 @@ function createInitialStep(entry: ResolvedSurfaceEntry): SurfaceStep {
   };
 }
 
-/**
- * Returns the step list with `stepInput` appended, seeding it from the
- * surface's own content when the surface has no steps yet.
- */
 function appendSurfaceStep(
   entry: ResolvedSurfaceEntry,
   stepInput: SurfaceStep,
@@ -126,7 +121,6 @@ function appendSurfaceStep(
   return [...currentSteps, stepInput];
 }
 
-/** True when `index` is an integer inside `[0, stepCount)`. */
 function isSurfaceStepIndexInRange(index: number, stepCount: number): boolean {
   return Number.isInteger(index) && index >= 0 && index < stepCount;
 }

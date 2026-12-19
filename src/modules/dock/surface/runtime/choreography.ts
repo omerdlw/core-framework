@@ -19,10 +19,6 @@ import {
   SURFACE_TRANSITION_EFFECTS,
 } from "./transition";
 
-/**
- * Drives the surface open/close transitions and keeps the stack, phase and
- * lifecycle state in sync with them.
- */
 export function createSurfaceChoreography(
   ctx: SurfaceRuntimeContext,
   finalizeSurfaceClose: (
@@ -125,7 +121,6 @@ export function createSurfaceChoreography(
 
 export type SurfaceChoreography = ReturnType<typeof createSurfaceChoreography>;
 
-/** Inputs that may change between renders; the stack hook keeps them current. */
 export interface SurfaceRuntimeLive {
   onSurfaceFlowSettled:
     | ((settled: {
@@ -138,7 +133,6 @@ export interface SurfaceRuntimeLive {
   timings: DockSurfaceTimings;
 }
 
-/** Shared state of one surface stack runtime, built once per provider. */
 export interface SurfaceRuntimeContext {
   focusRestoreFrame: { current: DockScheduledTaskId | null };
   live: SurfaceRuntimeLive;

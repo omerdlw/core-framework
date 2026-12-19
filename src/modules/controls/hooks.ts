@@ -16,10 +16,6 @@ import {
   type DefineControlsOptions,
 } from "./types";
 
-/**
- * Calls `update` whenever the dock element resizes, changes its anchor
- * attributes or is replaced. Returns a function that stops watching.
- */
 function watchDockLayout(update: () => void): () => void {
   let observed: Element | null | undefined;
   let resizeObserver: ResizeObserver | undefined;
@@ -62,10 +58,6 @@ function watchDockLayout(update: () => void): () => void {
   };
 }
 
-/**
- * Tracks the position and size of the dock so controls can sit beside it.
- * Returns null until the dock is in the page.
- */
 export function useControlsLayout(): ControlsLayout | null {
   const [layout, setLayout] = useState<ControlsLayout | null>(null);
 
@@ -86,9 +78,6 @@ export function useControlsLayout(): ControlsLayout | null {
   return layout;
 }
 
-/**
- * Registers controls config for the current page.
- */
 export function useControlsRegistration(
   config: ControlsPageConfig | null | undefined,
   options?: RegistryMetadata & { enabled?: boolean },
@@ -113,9 +102,6 @@ function resolveControlEntries(
   return resolved?.length ? resolved : null;
 }
 
-/**
- * Registers controls from a definition or entries and returns the rail layout.
- */
 export function useControls(
   config?: DefineControlsOptions | ControlEntry | ControlEntry[] | null,
   options?: ControlsUseOptions,

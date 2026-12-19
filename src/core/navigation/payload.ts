@@ -6,7 +6,6 @@ import type {
   NavigationPayloadValue,
 } from "./types";
 
-/** Registry of values merged into every trip's payload; function values are read lazily. */
 export function createPayloadProviders() {
   const providers: { key: string; value: unknown }[] = [];
 
@@ -14,8 +13,6 @@ export function createPayloadProviders() {
     const payload: Record<string, unknown> = {};
     for (const { key, value } of providers) {
       try {
-        // Payload values are lazy when given as a function; narrowing a
-        // generic value union to a callable needs the cast.
         payload[key] =
           typeof value === "function" ? (value as () => unknown)() : value;
       } catch (error) {

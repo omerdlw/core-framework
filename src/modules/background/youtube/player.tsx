@@ -6,10 +6,6 @@ import { ThemeSpinner } from "@/react/theme";
 import type { YouTubeBackgroundPlayerProps } from "../types";
 import { useYouTubeBackgroundPlayerModel } from "./use-player";
 
-/**
- * Plays a YouTube video as a background: a proxied native stream first, with the
- * iframe player as fallback.
- */
 export function YouTubeBackgroundPlayer({
   codec = "auto",
   corp = 0,

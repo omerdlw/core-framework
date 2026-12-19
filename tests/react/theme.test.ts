@@ -159,7 +159,6 @@ describe("theme components", () => {
           icons: { close: "app:close" },
           themes: [],
         },
-        // A nested provider keeps what it does not set.
         h(
           ThemeProvider,
           { icons: { danger: "app:danger" }, themes: [] },

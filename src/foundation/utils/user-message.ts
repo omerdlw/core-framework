@@ -1,6 +1,3 @@
-/**
- * Default user-facing messages for common failure kinds.
- */
 export const USER_MESSAGES = Object.freeze({
   generic: "Something went wrong. Please try again",
   network: "You appear to be offline. Check your connection and try again",
@@ -23,9 +20,6 @@ const STATUS_GATEWAY_TIMEOUT = 504;
 const STATUS_CLIENT_ERROR_MIN = 400;
 const STATUS_SERVER_ERROR_MIN = 500;
 
-/**
- * An error whose message is safe to show to the user as-is.
- */
 export class UserError extends Error {
   readonly status?: number;
 
@@ -36,9 +30,6 @@ export class UserError extends Error {
   }
 }
 
-/**
- * Options for `toUserMessage`: a fallback text and per-code messages.
- */
 export interface UserMessageOptions {
   fallback?: string;
   codes?: Readonly<Record<string, string>>;
@@ -71,7 +62,6 @@ function messageForStatus(
     return USER_MESSAGES.timeout;
   }
   if (status >= STATUS_SERVER_ERROR_MIN) return USER_MESSAGES.server;
-  // Written as a negation so a NaN status is not treated as an HTTP error.
   if (!(status >= STATUS_CLIENT_ERROR_MIN)) return undefined;
 
   const authored = readPayloadMessage(error);
@@ -91,9 +81,6 @@ function isNetworkFailure(error: unknown): boolean {
   );
 }
 
-/**
- * Turns any thrown value into a message that is safe to show to a user.
- */
 export function toUserMessage(
   error: unknown,
   { codes, fallback = USER_MESSAGES.generic }: UserMessageOptions = {},

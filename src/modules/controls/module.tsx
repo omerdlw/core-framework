@@ -27,7 +27,6 @@ function useControlsPage(
   _slice: PageControlEntry[] | null,
   page: PageModuleApi,
 ): ControlsPageApi {
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       set: (controls: ControlsPageConfig | null) => page.set({ controls }),
@@ -36,9 +35,6 @@ function useControlsPage(
   );
 }
 
-/**
- * Creates a reusable controls definition whose `use` hook registers it.
- */
 export function defineControls(
   definition: DefineControlsOptions = {},
 ): DefinedControls {
@@ -60,9 +56,6 @@ export function defineControls(
   });
 }
 
-/**
- * Module definition that renders controls beside the dock.
- */
 export const controlsModule = defineModule({
   id: "controls",
   Overlay: Controls,

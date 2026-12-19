@@ -9,18 +9,12 @@ import { useToast } from "./hooks";
 
 type Settled<T> = Exclude<T, { success: false }>;
 
-/**
- * Options for `useTask`.
- */
 export interface TaskOptions {
   fallback: string;
   message?: (error: unknown, fallback: string) => string;
   name?: string;
 }
 
-/**
- * Options for one `Task.run` call; each one overrides the task's own.
- */
 export interface TaskRunOptions {
   fallback?: string;
   key?: string;
@@ -28,9 +22,6 @@ export interface TaskRunOptions {
   success?: string;
 }
 
-/**
- * What `useTask` returns.
- */
 export interface Task {
   busy(key: string): boolean;
   pending: boolean;
@@ -45,13 +36,6 @@ type Outcome<T> = { error: unknown; ok: false } | { ok: true; value: T };
 const errorText = (error: unknown): string =>
   typeof error === "string" ? error : String(error);
 
-/**
- * Runs async work from a click: one run per `key` at a time, a toast with the
- * user message when it fails (a `{ success: false }` answer counts as a
- * failure), a report for anything that is not a `UserError`, and an optional
- * toast on success. `run` resolves to the answer, or null when it failed or
- * the key was busy.
- */
 export function useTask({ fallback, message, name }: TaskOptions): Task {
   const toast = useToast();
   const running = useRef(new Set<string>());
@@ -103,19 +87,12 @@ export function useTask({ fallback, message, name }: TaskOptions): Task {
   };
 }
 
-/**
- * One page of a paged list: its items, the cursor of the next page (null at
- * the end) and, when known, the total.
- */
 export interface Page<T, C> {
   items: T[];
   next: C | null;
   total?: number | null;
 }
 
-/**
- * Options for `usePages`.
- */
 export interface PagesOptions<T, C> {
   enabled?: boolean;
   fallback?: string;
@@ -126,9 +103,6 @@ export interface PagesOptions<T, C> {
   name: string;
 }
 
-/**
- * What `usePages` returns.
- */
 export interface Pages<T, C> {
   drop(gone: (item: T) => boolean): () => void;
   error: unknown;
@@ -165,13 +139,6 @@ function seeded<T, C>(seed: Page<T, C> | undefined): PagesState<T, C> {
   };
 }
 
-/**
- * A list that loads page by page. With `initial` (a server-rendered first
- * page) it loads again only on `reload`; without it, it loads the first page
- * itself whenever `key` changes. `more` appends the next page, skipping items
- * whose `id` is already listed, and shows `fallback` as a toast when it fails.
- * `drop` removes items at once and returns an undo.
- */
 export function usePages<T, C>({
   enabled = true,
   fallback,

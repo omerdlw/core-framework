@@ -1,9 +1,6 @@
 const DEFAULT_DEBOUNCE_MS = 300;
 const DEFAULT_THROTTLE_MS = 300;
 
-/**
- * Delays calls until `wait` ms pass without a new one. The result has `cancel()`.
- */
 export function debounce<T extends (...args: never[]) => void>(
   func: T,
   wait = DEFAULT_DEBOUNCE_MS,
@@ -24,9 +21,6 @@ export function debounce<T extends (...args: never[]) => void>(
   return debounced;
 }
 
-/**
- * Runs at most once per `limit` ms, with a trailing call. The result has `cancel()`.
- */
 export function throttle<T extends (...args: never[]) => void>(
   func: T,
   limit = DEFAULT_THROTTLE_MS,

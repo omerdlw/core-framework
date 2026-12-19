@@ -73,10 +73,6 @@ function deriveLifecycle(phase: string, hasClosingSurfaces: boolean) {
   return hasClosingSurfaces ? DOCK_LIFECYCLE.CLOSING : DOCK_LIFECYCLE.OPENING;
 }
 
-/**
- * Normalizes a partial transition state: dedupes ids and falls back to a
- * phase and lifecycle derived from the remaining surfaces.
- */
 export function createSurfaceTransitionState(
   input: Partial<SurfaceTransitionState> | null = {},
 ): SurfaceTransitionState {

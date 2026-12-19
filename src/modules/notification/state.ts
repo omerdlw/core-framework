@@ -12,18 +12,11 @@ import {
   type ToastPromiseMessages,
 } from "./types";
 
-/**
- * Trims a text message and removes trailing periods and spaces; other values
- * pass through.
- */
 export function normalizeFeedbackText<T = unknown>(value: T): T {
   if (typeof value !== "string") return value;
   return value.trim().replace(/[.\s]+$/, "") as T;
 }
 
-/**
- * The most recent notification, or null.
- */
 export function getActiveNotification(
   notifications: Record<string, NotificationEntry>,
 ): NotificationEntry | null {
@@ -34,19 +27,12 @@ export function getActiveNotification(
   return active;
 }
 
-/**
- * Turns a duration or options into an options object.
- */
 export function normalizeToastOptions(
   options?: ToastOptionsInput,
 ): NotificationOptions {
   return typeof options === "number" ? { duration: options } : options || {};
 }
 
-/**
- * Validates a toast duration in milliseconds. Undefined means the default;
- * null, zero, negative or invalid values mean never dismiss.
- */
 export function normalizeDuration(value: unknown): number | null {
   if (value === null) return null;
   if (value === undefined) return TOAST_DURATIONS.DEFAULT;
@@ -54,9 +40,6 @@ export function normalizeDuration(value: unknown): number | null {
   return Number.isFinite(duration) && duration > 0 ? duration : null;
 }
 
-/**
- * Normalizes toast options, using a default duration when none is set.
- */
 export function withDefaultDuration(
   duration: number,
   options?: ToastOptionsInput,
@@ -69,9 +52,6 @@ export function withDefaultDuration(
   };
 }
 
-/**
- * Whether a value is a notification data object rather than a plain message.
- */
 export function isNotificationDataObject(
   value: unknown,
 ): value is NotificationData {
@@ -85,10 +65,6 @@ export function resolveMessage<A>(
   return typeof message === "function" ? message(arg) : message;
 }
 
-/**
- * Picks the success or error message for a settled value, falling back to a
- * message derived from the error.
- */
 export function getOutcomeMessage<T, E>(
   value: unknown,
   messages: ToastPromiseMessages<T, E>,
@@ -103,16 +79,11 @@ export function getOutcomeMessage<T, E>(
 const isEmptyMessage = (message: ReactNode) =>
   message === null || message === undefined || message === "";
 
-/** Text messages identify themselves, so repeating one replaces it. */
 function deriveNotificationId(message: ReactNode, fallbackId?: string): string {
   if (typeof message === "string") return message.slice(0, MESSAGE_ID_LENGTH);
   return fallbackId || `notification-${Date.now()}`;
 }
 
-/**
- * Builds a notification entry and its auto-dismiss duration from a message or
- * data object. Returns null when the message is empty.
- */
 export function createNotificationEntry(
   messageOrData: ReactNode | NotificationData,
   options?: ToastOptionsInput,

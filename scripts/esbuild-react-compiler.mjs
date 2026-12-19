@@ -3,13 +3,6 @@ import presetTypescript from "@babel/preset-typescript";
 import babelReactCompiler from "babel-plugin-react-compiler";
 import fs from "node:fs/promises";
 
-/**
- * Event kinds the compiler logs, grouped by outcome. Function-level events:
- * CompileSuccess means the function was memoized; the others mean it was left
- * as written (CompileError: bailed on a rule violation, CompileSkip: skipped
- * by configuration or an opt-out, CompileDiagnostic: reported a problem
- * without compiling, PipelineError: an unexpected compiler failure).
- */
 const SUCCESS = "CompileSuccess";
 const SKIPPED = new Set([
   "CompileError",
@@ -31,13 +24,6 @@ function where(event) {
   return line ? `:${line}` : "";
 }
 
-/**
- * esbuild plugin that runs the React Compiler over matching files before
- * esbuild handles them. Babel strips the TypeScript syntax and keeps JSX.
- *
- * @param {{ include: RegExp, report: (event: { filename: string, kind: string, reason?: string }) => void }} options
- * @returns {import("esbuild").Plugin}
- */
 export function reactCompiler(options) {
   const { include, report } = options;
   return {

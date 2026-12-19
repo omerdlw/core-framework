@@ -13,7 +13,6 @@ import type {
   DockCardBannerProps,
 } from "../types";
 
-/** Background banner image layer for a dock card. */
 export function DockCardBanner({
   banner,
   bannerUrl,
@@ -109,7 +108,6 @@ function useDockCardBannerModel({ banner, bannerUrl }: DockCardBannerProps) {
 
 const bannerPreloadCache = new Set<string>();
 
-/** Warms the browser cache for a banner image, once per URL. */
 function preloadBannerImage(url: string) {
   if (!isValidBannerUrl(url) || bannerPreloadCache.has(url)) return;
   if (typeof window === "undefined") return;
@@ -121,7 +119,6 @@ function preloadBannerImage(url: string) {
   }
 }
 
-/** Banner settings a caller may pass alongside a banner source. */
 export interface BannerRegistrationOptions {
   path?: string;
   position?: string;
@@ -130,12 +127,10 @@ export interface BannerRegistrationOptions {
   repeat?: string;
 }
 
-/** Object form of a banner source, or null for strings and empty values. */
 function getBannerObject(banner: DockBannerSource | undefined) {
   return typeof banner === "object" && banner !== null ? banner : null;
 }
 
-/** Picks the banner URL from an object banner, a string banner or a fallback URL. */
 export function resolveBannerUrl(
   banner: DockBannerSource | undefined,
   fallbackUrl: string | null | undefined,
@@ -148,7 +143,6 @@ export function resolveBannerUrl(
   );
 }
 
-/** Builds the dock registration config for a banner, or null when there is none. */
 export function buildBannerRegistration(
   banner: DockBannerInput | null | undefined,
   { opacity, path, position, repeat, size }: BannerRegistrationOptions,

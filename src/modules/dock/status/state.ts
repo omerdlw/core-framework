@@ -8,10 +8,6 @@ import {
 
 const ACCOUNT_DELETE_STATUS_TYPE = "ACCOUNT_DELETE";
 
-/**
- * Applies a status update: identical statuses are ignored and a lower
- * priority status never replaces a higher priority one.
- */
 export function resolveUpdatedStatus(
   currentStatus: StatusState,
   nextStatusOrFn: StatusUpdate,
@@ -30,7 +26,6 @@ export function resolveUpdatedStatus(
     : currentStatus;
 }
 
-/** Clears the status when its type is in `clearTypes` (or the list is empty). */
 export function resolveExpiredStatus(
   currentStatus: StatusState,
   clearTypes: string[],
@@ -41,7 +36,6 @@ export function resolveExpiredStatus(
   return currentStatus;
 }
 
-/** True for error statuses that a route change dismisses. */
 export function isClearedByRouteChange(currentStatus: StatusState): boolean {
   return Boolean(
     currentStatus &&

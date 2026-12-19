@@ -54,10 +54,6 @@ function toBlock(
   return verdict ?? { blocked: false };
 }
 
-/**
- * Creates a navigator: the state machine behind client navigation, covering
- * guards, holds, prefetching, payloads and arrival detection.
- */
 export function createNavigator(options: NavigatorOptions = {}): Navigator {
   const now = options.now ?? Date.now;
   const settings = options.settings ?? getNavigationSettings;
@@ -179,7 +175,6 @@ export function createNavigator(options: NavigatorOptions = {}): Navigator {
     return true;
   }
 
-  /** Runs the guard; returns the blocking result, or null to continue. */
   async function checkGuard(
     trip: NavigationTrip,
     guard: NonNullable<NavigateOptions["guard"]>,

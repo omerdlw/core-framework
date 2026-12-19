@@ -437,7 +437,6 @@ describe("modal overlay", () => {
     await act(async () => {
       void open!(Dialog);
     });
-    // The overlay chunk resolves asynchronously.
     for (let tries = 0; tries < 50; tries += 1) {
       if (document.getElementById("lazy-dialog")) break;
       await act(() => new Promise((resolve) => setTimeout(resolve, 10)));

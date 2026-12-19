@@ -10,7 +10,6 @@ import type { DockCompactProps, DockItem } from "../types";
 import { DockIcon } from "./icon";
 import { stopPropagationOnly } from "./model";
 
-/** The one line a status shows in the compact row: its message, else its title. */
 function statusLine(item: DockItem | null | undefined): string | null {
   if (!item?.isStatus) return null;
   const text = (value: unknown) =>
@@ -27,12 +26,6 @@ function CompactAction({ action }: { action: ReactNode }) {
   );
 }
 
-/**
- * The compact layout: the card shrunk to one row. A page shows its action
- * small on the left and its commands on the right; a status (signed out,
- * offline…) shows its icon and one line instead. Commands and the action work
- * in place; a tap anywhere else on the card asks for the full card again.
- */
 export function DockCompact({
   action = null,
   activeItem,
@@ -44,8 +37,6 @@ export function DockCompact({
   const rowRef = useRef<HTMLDivElement>(null);
   const line = statusLine(activeItem);
 
-  // The observer reports after layout, so the dock never reads geometry
-  // right after writing styles.
   useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row || typeof ResizeObserver === "undefined") return;
@@ -56,14 +47,10 @@ export function DockCompact({
     observer.observe(row);
     return () => {
       observer.disconnect();
-      // The next compact row is measured afresh: the card holds its full
-      // width until then instead of shrinking to this row's width.
       onWidthChange(0);
     };
   }, [onWidthChange]);
 
-  // One view at a time: the leaving one clears where it is before the next
-  // arrives, so the card resizes once and the centred row never drifts.
   const view = line ? (
     <motion.div
       key={`status:${line}`}
@@ -87,9 +74,6 @@ export function DockCompact({
       {action ? <CompactAction action={action} /> : null}
     </motion.div>
   ) : (
-    // Keyed by the action too: a page whose action comes or goes while compact
-    // (a hero scrolled away) swaps rows instead of re-centring the commands
-    // in one frame.
     <motion.div
       key={action ? "page:action" : "page"}
       className={theme.slots.compactView}

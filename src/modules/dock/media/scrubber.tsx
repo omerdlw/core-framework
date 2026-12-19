@@ -105,10 +105,6 @@ interface SeekEvent {
   touches?: ArrayLike<{ clientX: number }>;
 }
 
-/**
- * Moves the video to `time`. Module level: the compiler does not allow writing
- * to a value the hook received.
- */
 function seekVideo(video: HTMLMediaElement, time: number) {
   video.currentTime = time;
 }
@@ -132,7 +128,6 @@ function useDockMediaScrubberModel(_props: {
     if (!videoElement) {
       if (progressBarRef.current)
         progressBarRef.current.style.transform = "scaleX(0)";
-      // Clears state that mirrors the media element once it goes away.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrentTime(0);
       setDuration(0);
@@ -178,7 +173,6 @@ function useDockMediaScrubberModel(_props: {
       videoElement.removeEventListener("loadedmetadata", publishProgress);
     };
   }, [isPlaying, videoElement]);
-  // DOM event handlers only, so a new function per render is fine.
   const seekToTime = (targetTime: number) => {
     if (!videoElement || duration <= 0) return;
     const nextTime = clamp(targetTime, 0, duration);

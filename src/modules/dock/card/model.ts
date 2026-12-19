@@ -19,7 +19,6 @@ const PAGE_FACING_SURFACE_PHASES: ReadonlySet<string> = new Set([
   DOCK_SURFACE_PHASE.RESTORING_HEADER,
 ]);
 
-/** Layers an item's own style over a status style, section by section. */
 export function mergeStatusStyle(
   itemStyle: DockVisualStyleInput | null | undefined,
   statusStyle: DockVisualStyleInput | null | undefined,
@@ -36,7 +35,6 @@ export function mergeStatusStyle(
   };
 }
 
-/** Adds the theme's status class names to each section of a resolved style. */
 export function applyStatusSlots(
   resolved: DockVisualStyle,
   slots: DockTheme["slots"],
@@ -62,7 +60,6 @@ export function applyStatusSlots(
   };
 }
 
-/** True when the active item is a surface that is not restoring its header. */
 export function isActiveSurfaceInProgress(
   activeItem: DockItem | null | undefined,
 ): boolean {
@@ -72,7 +69,6 @@ export function isActiveSurfaceInProgress(
   );
 }
 
-/** How many stacked cards stay visible for the current status/extension state. */
 export function resolveVisibleCardCount({
   expanded,
   hasExtensions,
@@ -91,7 +87,6 @@ export function resolveVisibleCardCount({
   return stacking.visible.stack;
 }
 
-/** True when the dock stack should lay out for an open (non-collapsing) surface. */
 export function isStackSurfaceActive(
   activeItem: DockItem | null | undefined,
 ): boolean {
@@ -102,7 +97,6 @@ export function isStackSurfaceActive(
   );
 }
 
-/** Role flags for a card: which layer it belongs to and whether it shows the scrubber. */
 export function resolveCardRoleFlags({
   activeItem,
   expanded,
@@ -167,7 +161,6 @@ export function resolveCardRoleFlags({
   };
 }
 
-/** Where a card sits in the stack: extension shelf, background or ghost. */
 export function resolveCardStackFlags(
   expanded: boolean | undefined,
   position: number,
@@ -186,7 +179,6 @@ export function resolveCardStackFlags(
   return { isCollapsedBackgroundCard, isCollapsedGhostCard, isExtensionShelf };
 }
 
-/** True when a back card is offset by `deck.peek` because the front card is hovered. */
 export function isDockCardPeeking({
   expanded = false,
   isStackHovered = false,
@@ -245,7 +237,6 @@ export function ownsPathname(
   return !path || isInlineActionPathMatch(path, pathname);
 }
 
-/** True when an action slot holds something React can render (element or component). */
 export function isRenderableAction(
   action: DockSlotContent | undefined,
 ): boolean {

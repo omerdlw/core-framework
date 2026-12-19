@@ -27,7 +27,6 @@ function emitIfChanged(): void {
   listeners.forEach((listener) => listener());
 }
 
-/** One MutationObserver is shared by all subscribers and lives while any remain. */
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   if (!observer && typeof document !== "undefined") {
@@ -49,9 +48,6 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-/**
- * True while any fullscreen-state root that affects global state is on the page.
- */
 export function useIsFullscreenStateActive(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }

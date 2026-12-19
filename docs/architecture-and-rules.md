@@ -74,7 +74,8 @@ Inside a feature folder, a component and the view-model hook only it uses share 
 - A name prefix shared by several files (`store-*.ts`) means they belong in a folder (`registry/`).
 - A file under about 40 lines joins its only user or its closest sibling instead of standing alone.
 - No file under `src/` exceeds 500 lines; `npm run check:architecture` enforces it.
-- Inside a file: imports, then constants, then code in reading order. A file with several concerns separates them with `// ---- Section ----` headers.
+- Inside a file: imports, then constants, then code in reading order.
+- No comments. Names carry the meaning; the docs carry the reasons. Only tool directives stay (`eslint-disable-next-line … -- reason`, `@ts-expect-error`, `webpackIgnore`).
 
 ---
 
@@ -125,7 +126,7 @@ Asynchronous workflows, Server Actions, and data mutations must never throw unha
 - ❌ `if (!id) throw new Error("Invalid ID");`
 - ✅ `if (!id) return err("Invalid ID"); return ok({ success: true });`
 
-Errors that the framework catches, such as a user callback that throws, go through `report(scope, error)` before any fallback. An empty `catch` is only for browser APIs that may throw harmlessly, and it carries a comment that says why.
+Errors that the framework catches, such as a user callback that throws, go through `report(scope, error)` before any fallback. An empty `catch` is only for browser APIs that may throw harmlessly.
 
 ### Rule 7: Declarative Chrome (`usePage`)
 
@@ -193,16 +194,16 @@ What are you adding?
 
 Client entries are built with `babel-plugin-react-compiler` (infer mode). The build prints `React Compiler (client entries): N compiled, M skipped` and lists every skip.
 
-Code must behave the same with and without the compiler: tests, SSR and consumers who bundle the source run it uncompiled. A value that reaches an effect dependency, a render-phase comparison, a `useSyncExternalStore` subscribe, a context value or a public hook return needs a stable source without the compiler (a module constant, a lazy `useState` factory, or a kept memo). Every kept `useMemo`/`useCallback` carries a reason comment, for example:
+Code must behave the same with and without the compiler: tests, SSR and consumers who bundle the source run it uncompiled. A value that reaches an effect dependency, a render-phase comparison, a `useSyncExternalStore` subscribe, a context value or a public hook return needs a stable source without the compiler (a module constant, a lazy `useState` factory, or a kept memo). A `useMemo`/`useCallback` is kept only for one of these reasons:
 
-- `// stable identity: consumers subscribe by reference` (context values)
-- `// stable identity: part of the public hook contract` (public hook returns)
+- stable identity that consumers subscribe to by reference (context values)
+- stable identity that is part of the public hook contract (public hook returns)
 
 Memos that only feed render output or DOM event handlers are dropped.
 
 ### Compiler exceptions
 
-These functions are skipped by the compiler on purpose. Their memos stay hand-written and are marked `// kept: <fn> is a compiler exception`.
+These functions are skipped by the compiler on purpose. Their memos stay hand-written.
 
 | File                                           | Function                          | Reason                                                                                                                  |
 | :--------------------------------------------- | :-------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |

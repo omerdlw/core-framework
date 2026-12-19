@@ -30,18 +30,11 @@ export {
 } from "../analysis/oklab";
 export type * from "../types";
 
-/**
- * Turns image bytes into RGBA pixels no larger than `size`.
- */
 export type AmbientDecoder = (
   bytes: Uint8Array,
   size: number,
 ) => Promise<AmbientPixels>;
 
-/**
- * Options for server-side palette extraction: fetching, limits, SSRF checks and
- * caching.
- */
 export interface AmbientServerOptions {
   analysis?: Partial<AmbientAnalysisOptions>;
   allow?: (url: URL) => boolean;
@@ -63,10 +56,6 @@ const REDIRECT_STATUS_MAX = 400;
 
 const SHARP = "sharp";
 
-/**
- * Whether a URL is plain http(s) without credentials and not on a private
- * hostname.
- */
 export function isPublicImageUrl(url: URL): boolean {
   return (
     (url.protocol === "https:" || url.protocol === "http:") &&
@@ -95,7 +84,6 @@ async function reachesOnlyPublic(
       : await (resolve ?? lookupAll)(host);
     return addresses.length > 0 && !addresses.some(isPrivateAddress);
   } catch {
-    // A host that does not resolve is never fetched.
     return false;
   }
 }
@@ -119,9 +107,6 @@ interface SharpPipeline {
   }>;
 }
 
-/**
- * Thrown when no decoder is passed and `sharp` is not installed.
- */
 export class AmbientDecoderMissingError extends Error {
   override name = "AmbientDecoderMissingError";
 }
@@ -129,9 +114,7 @@ export class AmbientDecoderMissingError extends Error {
 let sharpModule: Promise<SharpLike> | null = null;
 
 function loadSharp(): Promise<SharpLike> {
-  sharpModule ??= import(
-    /* webpackIgnore: true */ /* turbopackIgnore: true */ SHARP
-  )
+  sharpModule ??= import(/* webpackIgnore: true */ SHARP)
     .then((mod: { default?: SharpLike }) => (mod.default ?? mod) as SharpLike)
     .catch((error: unknown) => {
       sharpModule = null;
@@ -143,9 +126,6 @@ function loadSharp(): Promise<SharpLike> {
   return sharpModule;
 }
 
-/**
- * Default decoder, backed by `sharp`.
- */
 export const sharpDecoder: AmbientDecoder = async (bytes, size) => {
   const sharp = await loadSharp();
   const { data, info } = await sharp(bytes, { failOn: "none" })
@@ -187,9 +167,6 @@ async function readLimited(
   return bytes;
 }
 
-/**
- * Extracts a palette from encoded image bytes.
- */
 export async function extractAmbientPaletteFromBytes(
   bytes: Uint8Array,
   options: Pick<AmbientServerOptions, "analysis" | "decode"> = {},
@@ -252,10 +229,6 @@ async function fetchAndExtract(
   return null;
 }
 
-/**
- * Downloads an image and extracts its palette, or returns null when the URL is
- * unsafe or the download fails. Results are cached.
- */
 export async function extractAmbientPalette(
   src: string | URL,
   options: AmbientServerOptions = {},

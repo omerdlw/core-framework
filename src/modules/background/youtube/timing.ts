@@ -1,9 +1,7 @@
 import { report } from "@/foundation/utils";
 
-/** Smallest distance from the end at which the iframe player is stopped, in seconds. */
 const IFRAME_MIN_END_MARGIN = 0.4;
 
-/** Schedules a guarded retry and tracks its timer id so it can be cancelled. */
 export function scheduleRetryTimer(
   timerIds: Set<number>,
   callback: () => void,
@@ -20,14 +18,12 @@ export function scheduleRetryTimer(
   timerIds.add(timerId);
 }
 
-/** Playback position (seconds) at which a video should end, or 0 for "never". */
 function resolveEffectiveEnd(endTime: number, corp: number, duration: number) {
   if (endTime > 0) return endTime;
   if (corp > 0 && duration > 0) return duration - corp;
   return 0;
 }
 
-/** Like `resolveEffectiveEnd`, but for the iframe player, which needs a margin. */
 export function resolveIframeSafetyEnd(
   endTime: number,
   corp: number,
@@ -38,7 +34,6 @@ export function resolveIframeSafetyEnd(
   return 0;
 }
 
-/** Whether playback reached the effective end (explicit end time or cropped tail). */
 export function hasPassedEnd(
   currentTime: number,
   endTime: number,
@@ -49,7 +44,6 @@ export function hasPassedEnd(
   return effectiveEnd > 0 && currentTime >= effectiveEnd;
 }
 
-/** Whether a native video is within `corp` seconds of its end. */
 export function isWithinCorp(
   currentTime: number,
   duration: number | undefined,

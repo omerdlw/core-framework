@@ -9,11 +9,6 @@ import { ERROR_LISTENER_CONFIG } from "./constants";
 import { getErrorReporter } from "./reporter";
 import { getErrorMessage, shouldIgnoreError } from "./utils";
 
-/**
- * Sends an error to the configured reporter. Its own failures are reported
- * as warnings. Module level so the try/catch stays out of the component (the
- * compiler cannot lower optional chaining inside a try block).
- */
 function captureGlobalError(error: unknown, source: string) {
   try {
     getErrorReporter().captureError(error, { globalListener: true, source });
@@ -22,10 +17,6 @@ function captureGlobalError(error: unknown, source: string) {
   }
 }
 
-/**
- * Listens for uncaught window errors and unhandled rejections, then reports
- * them and emits an app error event (throttled and de-duplicated).
- */
 export function GlobalErrorListener(): null {
   const lastError = useRef<number>(0);
   const count = useRef<number>(0);
@@ -60,9 +51,7 @@ export function GlobalErrorListener(): null {
     const removeSink = setReportSink((scope, error, level) => {
       try {
         getErrorReporter().captureError(error, { level, scope });
-      } catch {
-        // A failing reporter must not throw back into report().
-      }
+      } catch {}
     });
     const onError = (event: ErrorEvent) =>
       handleError(event.error || event.message, "window.onerror");

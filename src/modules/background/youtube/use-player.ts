@@ -68,8 +68,6 @@ export function useYouTubeBackgroundPlayerModel({
     shouldAutoPlay,
     startTime,
   });
-  // Compiler exception (docs/architecture-and-rules.md): imperative player
-  // callbacks read the latest props from live.current; render only writes it.
   // eslint-disable-next-line react-hooks/refs
   live.current = {
     corp,
@@ -82,8 +80,6 @@ export function useYouTubeBackgroundPlayerModel({
     startTime,
   };
   useEffect(() => {
-    // Resets the player state when the video changes; the player itself is
-    // the external system these flags track.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setUseIframeFallback(Boolean(forceIframe));
     setIsFrameReady(false);
@@ -94,7 +90,6 @@ export function useYouTubeBackgroundPlayerModel({
   }, [forceIframe, videoId]);
   const { audioStreamUrl, resolvedPoster, videoStreamUrl } =
     useYouTubeStreamSources({ codec, posterUrl, quality, showPoster, videoId });
-  // kept: useYouTubeBackgroundPlayerModel is a compiler exception (docs/architecture-and-rules.md)
   const syncCompanionAudio = useCallback((forceSeek = false) => {
     syncCompanionAudioElements({
       audio: audioRef.current,
@@ -103,7 +98,6 @@ export function useYouTubeBackgroundPlayerModel({
       video: videoRef.current,
     });
   }, []);
-  // kept: useYouTubeBackgroundPlayerModel is a compiler exception (docs/architecture-and-rules.md)
   const playWithFallback = useCallback(
     (video: HTMLVideoElement, forceSeek: boolean, unlockAudio: boolean) => {
       playWithMutedFallback({
@@ -121,7 +115,6 @@ export function useYouTubeBackgroundPlayerModel({
   const scheduleRetry = (callback: () => void, delay: number) => {
     scheduleRetryTimer(retryTimerIdsRef.current, callback, delay);
   };
-  // kept: useYouTubeBackgroundPlayerModel is a compiler exception (docs/architecture-and-rules.md)
   const handleEnded = useCallback(() => {
     endVideoPlayback({
       audioRef,
@@ -131,7 +124,6 @@ export function useYouTubeBackgroundPlayerModel({
       videoRef,
     });
   }, [setVideoPlaying, syncCompanionAudio]);
-  // kept: useYouTubeBackgroundPlayerModel is a compiler exception (docs/architecture-and-rules.md)
   const handleAudioError = useCallback(() => {
     handleCompanionAudioError({
       audioErrorRetryCountRef,
@@ -218,7 +210,6 @@ export function useYouTubeBackgroundPlayerModel({
   };
 }
 
-/** Resolves the proxied video and audio stream URLs and the optional poster. */
 function useYouTubeStreamSources({
   codec,
   posterUrl,

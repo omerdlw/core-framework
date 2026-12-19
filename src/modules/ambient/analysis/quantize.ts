@@ -11,11 +11,6 @@ export interface KMeansOptions {
 
 type Distance = (i: number, j: number) => number;
 
-/**
- * Seeds centroids: the heaviest point first, then repeatedly the point with the
- * highest weight times distance to its nearest centroid. Returns how many
- * centroids were placed.
- */
 function seedCentroids(
   points: Float64Array,
   weights: Float64Array,
@@ -48,7 +43,6 @@ function seedCentroids(
   return found;
 }
 
-/** Assigns each point to its nearest centroid. Returns whether any moved. */
 function assignPoints(
   assignment: Int32Array,
   found: number,
@@ -73,7 +67,6 @@ function assignPoints(
   return moved;
 }
 
-/** Moves each centroid to the weighted mean of its points. */
 function updateCentroids(
   points: Float64Array,
   weights: Float64Array,
@@ -100,10 +93,6 @@ function updateCentroids(
   }
 }
 
-/**
- * Weighted k-means over 3-component points (Lab), with lightness
- * down-weighted. Returns each point's cluster and the centroids.
- */
 export function kmeans(
   points: Float64Array,
   weights: Float64Array,

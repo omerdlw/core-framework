@@ -1,7 +1,4 @@
 const IMAGE_SOURCE_PREFIXES = ["http://", "https://", "/", "data:image/"];
-/**
- * Stringifies and trims a value, returning null for nullish or blank input.
- */
 export function trimToNull(value: unknown): string | null {
   if (value === null || value === undefined) return null;
   // eslint-disable-next-line @typescript-eslint/no-base-to-string -- any value is accepted; objects become "[object Object]"
@@ -9,17 +6,11 @@ export function trimToNull(value: unknown): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-/**
- * Removes trailing slashes from a URL string; non-strings give "".
- */
 export function stripTrailingSlash(url: unknown): string {
   if (typeof url !== "string") return "";
   return url.replace(/\/+$/, "");
 }
 
-/**
- * Trims a path and drops trailing slashes while keeping the root "/".
- */
 export function normalizePath(path: unknown): string {
   const trimmed = trimToNull(path);
   if (!trimmed) return "";
@@ -27,10 +18,6 @@ export function normalizePath(path: unknown): string {
   return stripTrailingSlash(trimmed);
 }
 
-/**
- * True when an icon value is an image source (URL, absolute path or data URI)
- * rather than an icon name.
- */
 export function isImageIconSource(icon: unknown): boolean {
   return (
     typeof icon === "string" &&

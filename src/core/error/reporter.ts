@@ -122,7 +122,6 @@ class ErrorReporter {
     }
   }
 
-  /** Records a fingerprint for the dedupe window; false when already seen. */
   private remember(dedupeKey: string): boolean {
     if (this.seen.has(dedupeKey)) return false;
 
@@ -137,7 +136,6 @@ class ErrorReporter {
     return true;
   }
 
-  /** Runs beforeSend; a throwing hook leaves the report unchanged. */
   private transform(report: ErrorReport): ErrorReport | null {
     if (typeof this.beforeSend !== "function") return report;
 
@@ -152,9 +150,7 @@ class ErrorReporter {
     this.handlers.forEach((handler) => {
       try {
         handler.handle(report);
-      } catch {
-        // One failing handler must not stop the others.
-      }
+      } catch {}
     });
   }
 }
@@ -165,20 +161,12 @@ type GlobalWithReporter = typeof globalThis & {
 
 const globalScope = globalThis as GlobalWithReporter;
 
-/**
- * Returns the shared error reporter, creating it with the given options on
- * first use.
- */
 export function getErrorReporter(
   options: ErrorReporterOptions = {},
 ): ErrorReporter {
   return (globalScope[GLOBAL_REPORTER_KEY] ??= new ErrorReporter(options));
 }
 
-/**
- * Creates a reporter handler that logs errors to the console outside
- * production.
- */
 export function createConsoleHandler(): ErrorReporterHandler {
   return {
     name: "console",
@@ -225,13 +213,7 @@ function toSentryError(report: ErrorReport): Error {
   return error;
 }
 
-/**
- * Creates a reporter handler that forwards errors to Sentry, falling back to
- * the console handler when Sentry is unusable.
- */
 export function createSentryHandler(Sentry: unknown): ErrorReporterHandler {
-  // The argument is untyped on purpose (window.Sentry or a user-supplied
-  // client); isSentryApi narrows it before use.
   if (!isSentryApi(Sentry)) return createConsoleHandler();
 
   return {

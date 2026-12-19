@@ -65,13 +65,10 @@ export function settleTrip(
 
 export type ArrivalVerdict = "complete" | "cancel" | "ignore";
 
-/** Decides what arriving at `key` means for the active trip. */
 export function judgeArrival(
   trip: NavigationTrip,
   key: string,
 ): ArrivalVerdict {
-  // The origin is its pathname: a page that rewrites its own query
-  // (history.replaceState to sync its state) has not gone anywhere.
   const onOrigin = isSamePathname(key, trip.from);
   if (trip.phase === NAVIGATION_PHASE.ROUTING) {
     const stillOnOrigin = onOrigin && !isSameLocation(key, trip.to);

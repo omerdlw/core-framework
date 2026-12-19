@@ -42,7 +42,6 @@ import type {
 } from "./types";
 import { createDockScheduler } from "./utils";
 
-/** Owns dock state and actions and provides them, with surfaces and breadcrumbs, to its children. */
 export function DockProvider({
   breadcrumbConfig = null,
   children,
@@ -87,8 +86,6 @@ export function DockProvider({
   const [{ onSurfaceFlowSettled, restorePending, setRoute }] = useState(() =>
     createSurfaceFlowReturns(continuity, { pathname, router }),
   );
-  // Runs after the children's layout effects; fine, since onSurfaceFlowSettled
-  // only fires from later timers and events, never during this commit.
   useLayoutEffect(() => {
     setRoute({ pathname, router });
   }, [pathname, router, setRoute]);
@@ -108,7 +105,6 @@ export function DockProvider({
     restorePending(pathname);
   }, [pathname, restorePending]);
 
-  // useDockRouteReset calls this from an effect event, so it is not an effect dep.
   const handleRouteChange = () => {
     const routePolicy = takeRouteResetPolicy();
 
@@ -158,7 +154,6 @@ export function DockProvider({
       surfacePhase,
     }),
   );
-  // Built inside the effect from its parts, so it runs only when one changes.
   useLayoutEffect(() => {
     const next: DockState = {
       ...rawSurfaceState,
@@ -207,7 +202,6 @@ export function DockProvider({
     surfacePhase,
   ]);
 
-  // stable identity: part of the public hook contract
   const actionsValue: DockActions = useMemo(
     () => ({
       ...commandActions,
@@ -242,10 +236,8 @@ export function DockProvider({
     ],
   );
 
-  // surfaceState is a new object on every render, so a memo here never hit.
   const surfaceFlowValue = { ...surfaceActions, surfaceState };
 
-  // stable identity: consumers subscribe by reference
   const dockContextValue = useMemo<DockContextValue>(
     () => ({
       actions: actionsValue,
@@ -306,7 +298,6 @@ function normalizeDockHeight(nextHeight: number): number {
     : 0;
 }
 
-/** Dock height and route-reset handshake, built once per provider. */
 function createDockLocalActions(
   setRawDockHeight: Dispatch<SetStateAction<number>>,
 ) {
@@ -326,7 +317,6 @@ function createDockLocalActions(
       dockHeight = height;
       setRawDockHeight(height);
     },
-    /** Returns the prepared route policy and clears it. */
     takeRouteResetPolicy: () => {
       const routePolicy = pendingRouteResetPolicy;
       pendingRouteResetPolicy = null;
@@ -340,11 +330,6 @@ interface DockRoute {
   router: { push: (href: string) => void };
 }
 
-/**
- * Hands a settled surface flow's result back to the route it returns to,
- * navigating there first when needed. Built once per provider; the provider
- * pushes the current route in after each commit.
- */
 function createSurfaceFlowReturns(
   continuity: DockContinuityActions,
   initialRoute: DockRoute,
@@ -380,7 +365,6 @@ function createSurfaceFlowReturns(
       }
       return true;
     },
-    /** Restores a pending return once the route has reached its path. */
     restorePending: (pathname: string | null) => {
       const handshake = pending;
       if (!handshake || !isSamePath(pathname, handshake.pathname)) return;
@@ -393,10 +377,6 @@ function createSurfaceFlowReturns(
   };
 }
 
-/**
- * True when two dock states hold the same values. Arrays are compared by
- * their items, since `hudEntries` is rebuilt from the entry map each time.
- */
 function isSameDockState(current: DockState, next: DockState): boolean {
   return (Object.keys(next) as (keyof DockState)[]).every((key) => {
     const a = current[key];

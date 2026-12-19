@@ -87,14 +87,6 @@ export function DockCommandBar({
   const size = useRef<{ width: number; height: number } | null>(null);
   const leaving = actions.length === 0 && isExiting;
 
-  /*
-   * A command that leaves is taken out of the flow (popLayout) and kept where
-   * it stood, measured against the bar. When every command leaves at once, as
-   * when a surface opens, nothing is left in the bar: it shrank to nothing at
-   * the end of the row, and the leaving commands, placed against it, leapt
-   * there, whole, then faded. The bar keeps the room its commands had until
-   * they are gone.
-   */
   useLayoutEffect(() => {
     const element = bar.current;
     if (!element) return;

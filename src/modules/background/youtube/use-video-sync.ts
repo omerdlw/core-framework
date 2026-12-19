@@ -8,11 +8,6 @@ import { AUDIO_SYNC_EVENTS, setElementMuted } from "./audio";
 
 const AUDIO_SYNC_INTERVAL_MS = 1000;
 
-/**
- * Pauses the video and its companion audio; a detached element may throw.
- * Module level: the compiler cannot lower optional chaining inside a try
- * block in a hook.
- */
 function pauseQuietly(
   video: HTMLVideoElement,
   audio: HTMLAudioElement | null | undefined,
@@ -20,15 +15,9 @@ function pauseQuietly(
   try {
     video.pause();
     audio?.pause();
-  } catch {
-    // Elements that are already detached have nothing to pause.
-  }
+  } catch {}
 }
 
-/**
- * Keeps the native video element and its companion audio in sync: registers the
- * element, mirrors audio on media events, and applies play/rate/mute props.
- */
 export function useYouTubeVideoSync({
   audioRef,
   isMuted,

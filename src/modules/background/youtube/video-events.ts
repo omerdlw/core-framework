@@ -12,7 +12,6 @@ const AUDIO_RETRY_DELAY_MS = 200;
 const MAX_VIDEO_LOAD_RETRIES = 1;
 const MAX_AUDIO_LOAD_RETRIES = 1;
 
-/** Everything the native `<video>` event handlers read or update. */
 export interface VideoEventContext {
   audioRef: RefObject<HTMLAudioElement | null>;
   errorRetryCountRef: RefObject<number>;
@@ -35,13 +34,11 @@ export interface VideoEventContext {
   videoRef: RefObject<HTMLVideoElement | null>;
 }
 
-/** Context for the ended handler, which is memoized separately. */
 export type VideoEndedContext = Pick<
   VideoEventContext,
   "audioRef" | "live" | "setVideoPlaying" | "syncCompanionAudio" | "videoRef"
 >;
 
-/** Context for the companion-audio error handler, which is memoized separately. */
 export interface AudioErrorContext {
   audioErrorRetryCountRef: RefObject<number>;
   audioRef: RefObject<HTMLAudioElement | null>;
@@ -51,10 +48,6 @@ export interface AudioErrorContext {
   videoRef: RefObject<HTMLVideoElement | null>;
 }
 
-/**
- * Plays the video; if the browser blocks autoplay, retries muted and, when
- * asked, restores sound on the first user gesture.
- */
 export function playWithMutedFallback({
   forceSeek,
   live,

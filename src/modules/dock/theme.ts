@@ -24,7 +24,6 @@ const CARD_STACK_BASE = 10;
 const CARD_PERSPECTIVE_PX = 1000;
 const OPACITY_PRECISION = 2;
 
-/** True for banner URLs that are http(s), root-relative or image data URIs. */
 export function isValidBannerUrl(banner: unknown): boolean {
   const value = trimToNull(banner);
   if (!value) return false;
@@ -164,7 +163,6 @@ function resolveCardMotionValues({
   return { y, scale, opacity };
 }
 
-/** Computes class, data attributes, inline style and motion values for a stacked dock card. */
 export function getDockItemCardProps({
   cardScale,
   cardStyle,
@@ -287,15 +285,12 @@ export function resolveDockVisualStyle(
   };
 }
 
-/** Returns the active dock theme (slots, styles and motion). */
 export function useDockTheme() {
   return useTheme(dockTheme);
 }
 
-/** Returns a function that resolves class names for dock action buttons. */
 export function useDockActionClass() {
   const { slots } = useDockTheme();
-  // stable identity: part of the public hook contract
   return useCallback(
     (options?: Parameters<typeof resolveDockActionClass>[1]) =>
       resolveDockActionClass(slots, options),

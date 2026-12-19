@@ -23,7 +23,6 @@ import { stabilizeRegistryValue } from "./stabilize";
 
 const NO_METADATA: RegistryMetadata = Object.freeze({});
 
-/** Register arguments with the instance id added to whichever argument holds the options. */
 function withInstanceId(
   instanceId: string,
   sourceOrOptions: RegistrySourceOrOptions | undefined,
@@ -54,8 +53,6 @@ function withInstanceIdForUnregister(
 
 export function useShallowStable<T extends object>(value: T): T {
   const ref = useRef(value);
-  // Compiler exception (docs/architecture-and-rules.md): the ref keeps the
-  // last shallow-equal value; writing it during render is idempotent.
   /* eslint-disable react-hooks/refs */
   if (ref.current !== value && !shallowEqual(ref.current, value)) {
     ref.current = value;
@@ -64,10 +61,6 @@ export function useShallowStable<T extends object>(value: T): T {
   /* eslint-enable react-hooks/refs */
 }
 
-/**
- * What `useRegistry` applies. The context and payload are derived from these
- * inside the layout effect, so they stay stable without hand-written memos.
- */
 interface RegistryInputs {
   actions: Pick<RegistryApplyContext, "batch"> & RegistryQueue;
   cleanupScope: Map<string, RegistryCleanupTimer>;
@@ -105,8 +98,6 @@ function samePayloadInputs(a: RegistryInputs, b: RegistryInputs): boolean {
   );
 }
 
-// The installed modules array is frozen for the host's lifetime, so the set
-// is built once instead of on every render's registry pass.
 const componentSlicesByModules = new WeakMap<
   readonly AnyCoreModule[],
   ReadonlySet<string>
@@ -182,7 +173,6 @@ function useAppliedRegistryConfig(inputs: RegistryInputs): void {
   );
 }
 
-/** Wraps a queue so every register/unregister carries the instance id. */
 function stampQueue(queue: RegistryQueue, instanceId: string): RegistryQueue {
   return {
     register: (
@@ -218,10 +208,6 @@ interface ApplyContextOptions extends Pick<
   cleanupScope?: RegistryApplyContext["cleanupScope"];
 }
 
-/**
- * Creates the context used to apply a page config: registry actions stamped
- * with one instance id, plus the cleanup scope and installed modules.
- */
 export function createRegistryApplyContext(
   actions: RegistryQueue & Pick<RegistryApplyContext, "batch">,
   {

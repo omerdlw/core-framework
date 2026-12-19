@@ -37,10 +37,6 @@ const EMPTY_MENU_CONTEXT: ContextMenuContextValue = Object.freeze({
   point: { x: 0, y: 0 },
 });
 
-/**
- * Icon of the menu header: an image when the icon is an image source, otherwise
- * an icon name or a custom node.
- */
 export function ContextMenuHeaderIcon({
   classes,
   icon,
@@ -71,9 +67,6 @@ interface ContextMenuHeaderProps {
   header: ContextMenuResolvedHeader | null;
 }
 
-/**
- * Header of the menu showing an icon, eyebrow, title and description.
- */
 export function ContextMenuHeader({ classes, header }: ContextMenuHeaderProps) {
   if (!header) return null;
 
@@ -106,9 +99,6 @@ interface ContextMenuItemProps {
   setButtonRef: (node: HTMLButtonElement | null) => void;
 }
 
-/**
- * One row of the menu: an action button or a separator.
- */
 export function ContextMenuItem({
   classes,
   isActive,
@@ -259,9 +249,6 @@ function ContextMenuContent({
   );
 }
 
-/**
- * Renders the open menu in a portal on the document body.
- */
 export function ContextMenuRenderer() {
   const { closeMenu, config, context, isOpen, items, position } =
     useContextMenu();
@@ -290,10 +277,6 @@ export function ContextMenuRenderer() {
   );
 }
 
-/**
- * Overlay that listens for right-clicks and renders the matching menu. The
- * module mounts it automatically.
- */
 export function ContextMenuGlobal() {
   useContextMenuListener();
   return <ContextMenuRenderer />;

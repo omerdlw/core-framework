@@ -1044,8 +1044,6 @@ describe("dock utils", () => {
     });
 
     test("getDockRoutePathname resolves an in-flight href by its pathname", () => {
-      // A query-only step (?month=) keeps the card it is on: matching the
-      // whole href instead fell back to the ancestor card mid-flight.
       assert.equal(
         getDockRoutePathname(
           "/account/a/diary",

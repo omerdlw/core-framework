@@ -31,9 +31,6 @@ import type {
   ScopedOverride,
 } from "./types";
 
-/**
- * React context carrying the background store and actions; null outside a provider.
- */
 export const BackgroundContext =
   getOrCreateGlobalContext<BackgroundContextValue | null>(
     "BackgroundContext",
@@ -41,7 +38,6 @@ export const BackgroundContext =
   );
 
 interface BackgroundRuntime {
-  /** Resolves the computed state, reusing the last result for identical inputs. */
   resolveState: (
     registryBackground: Partial<BackgroundState> | null,
     scopedOverride: ScopedOverride,
@@ -52,7 +48,6 @@ interface BackgroundRuntime {
   value: BackgroundContextValue;
 }
 
-/** Builds the override and state stores and the background actions. */
 function createBackground(initial: BackgroundInputs): BackgroundRuntime {
   let inputs = initial;
   let videoElement: HTMLVideoElement | null = null;
@@ -179,10 +174,6 @@ function createBackground(initial: BackgroundInputs): BackgroundRuntime {
   };
 }
 
-/**
- * Owns the page background: resolves it from the registry, applies runtime overrides
- * and exposes the state store and actions.
- */
 export function BackgroundProvider({ children }: BackgroundProviderProps) {
   const pathname = usePathname();
   const registryBackground =
@@ -211,7 +202,6 @@ export function BackgroundProvider({ children }: BackgroundProviderProps) {
   return <BackgroundContext value={value}>{children}</BackgroundContext>;
 }
 
-/** Publishes the background video to the media module, and withdraws it. */
 function useBackgroundMediaSource(
   state: BackgroundStateComputed,
   actions: BackgroundActions,

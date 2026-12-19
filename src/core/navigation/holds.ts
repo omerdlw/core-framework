@@ -12,7 +12,6 @@ interface HoldEntry {
   hold: NavigationHold;
 }
 
-/** Starts every applicable hold and collects the promises of async ones. */
 function startHolds(
   holds: Iterable<HoldEntry>,
   trip: NavigationTrip,
@@ -36,7 +35,6 @@ function startHolds(
   return pending;
 }
 
-/** Resolves when all pending holds settle, the trip aborts or the cap passes. */
 function waitForHolds(
   pending: Promise<unknown>[],
   trip: NavigationTrip,
@@ -54,7 +52,6 @@ function waitForHolds(
   });
 }
 
-/** Registry of holds that may delay a trip before it routes. */
 export function createNavigationHolds(settings: typeof getNavigationSettings) {
   let nextHoldId = 0;
   const holds = new Map<number, HoldEntry>();

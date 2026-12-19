@@ -3,10 +3,6 @@ interface MapLike<K, V> {
   set(key: K, value: V): unknown;
 }
 
-/**
- * Returns the value stored under `key`, storing `create()` there first when
- * the key has no value yet. Works with Map and WeakMap.
- */
 export function getOrInsert<K, V>(
   map: MapLike<K, V>,
   key: K,

@@ -21,7 +21,6 @@ interface RestingLink {
   timer: ReturnType<typeof setTimeout>;
 }
 
-/** The href to prefetch for an event target, or null when it is not wanted. */
 function wantedHref(
   target: EventTarget | null,
   settings: () => NavigationSettings,
@@ -35,11 +34,6 @@ function wantedHref(
   return intent.match(href) ? href : null;
 }
 
-/**
- * Prefetches links the user shows intent for: after the pointer rests on one,
- * or immediately on pointer down and focus. Returns a function that stops
- * watching.
- */
 export function watchIntent(
   navigator: Pick<Navigator, "prefetch">,
   settings: () => NavigationSettings,
@@ -88,11 +82,6 @@ export function watchIntent(
 
 type PopAction = "cancel" | "ignore" | "depart";
 
-/**
- * Decides what a browser back/forward move means: returning to where an
- * in-flight history trip started cancels it, a move within the current
- * pathname is ignored, and anything else is a departure.
- */
 function classifyPop(
   to: string,
   { active, location }: NavigationState,
@@ -106,10 +95,6 @@ function classifyPop(
   return isSamePathname(to, location) ? "ignore" : "depart";
 }
 
-/**
- * Routes browser back/forward moves through the navigator so holds can block
- * or delay them. Returns a function that stops watching.
- */
 export function watchHistory(
   navigator: Pick<Navigator, "cancel" | "depart" | "holdsHistory" | "store">,
   win: Window = window,

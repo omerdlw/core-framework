@@ -113,9 +113,7 @@ function getTargetScore(
       if (matched) {
         minDepth = Math.min(minDepth, getElementDepth(targetElement, matched));
       }
-    } catch {
-      // An invalid selector simply does not match.
-    }
+    } catch {}
   }
   return minDepth === Infinity
     ? null
@@ -197,7 +195,6 @@ function resolveEventTarget(event: MouseEvent): Element | null {
       .find((element) => !isMenuOverlayTarget(element));
     return underneath || initialTarget;
   } catch {
-    // elementsFromPoint is missing in some test DOMs; keep the event target.
     return initialTarget;
   }
 }
@@ -220,10 +217,6 @@ function passesWhen(
   }
 }
 
-/**
- * Builds a candidate's context and items and scores it against the event, or
- * returns null when the candidate does not apply.
- */
 function matchCandidate(
   { config, order, registryKey }: ContextMenuCandidate,
   event: MouseEvent,
@@ -258,10 +251,6 @@ function matchCandidate(
   return { config, context, items, order, score };
 }
 
-/**
- * Picks the registered menu that best matches a context-menu event, or null
- * when none applies. Ranked by priority, then route, then target distance.
- */
 export function resolveContextMenu(
   registryMenus: Record<string, unknown> | null | undefined,
   pathname: string | undefined,
@@ -277,10 +266,6 @@ export function resolveContextMenu(
   return winner;
 }
 
-/**
- * Runs a menu's `onOpen` hook and resolves its items. Returns null when the
- * hook cancels the menu or no items remain.
- */
 export function prepareMenu(
   config: ContextMenuConfig,
   context: ContextMenuContextValue,

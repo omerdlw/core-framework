@@ -227,10 +227,6 @@ function transitionOnAdvance(
   }
 }
 
-/**
- * Pure transition function of the surface choreography: given the current
- * state and an event, returns the next state and the effects to run.
- */
 export function transitionSurface(
   currentState: Partial<SurfaceTransitionState> | null,
   event: Partial<SurfaceTransitionEvent>,
@@ -333,10 +329,6 @@ function finishTransition(
   return runner.currentState;
 }
 
-/**
- * Runs a surface transition against a scheduler. Returns a controller to
- * dispatch further events, finish synchronously or cancel pending steps.
- */
 export function runSurfaceTransition({
   event,
   onEffect = () => {},

@@ -4,8 +4,6 @@ import {
   ThemeProvider,
 } from "@omerdlw/base-framework/theme";
 
-// The app hands its own components to the modules; each one is optional and
-// must accept the props the modules pass.
 function Button(props: ThemeButtonProps) {
   return <button {...props} />;
 }

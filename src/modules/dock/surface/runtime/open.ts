@@ -33,7 +33,6 @@ const INVALID_SURFACE_CODE = "DOCK_SURFACE_INVALID_COMPONENT";
 const INVALID_SURFACE_MESSAGE = "Dock surface input is invalid";
 const INVALID_SURFACE_REPORT_LABEL = "Dock surface input";
 
-/** Builds `openSurface`: opens a surface and returns a promise that settles with its close result. */
 export function createSurfaceOpen(
   ctx: SurfaceRuntimeContext,
   {
@@ -117,10 +116,6 @@ export function createSurfaceOpen(
   };
 }
 
-/**
- * Expands a surface factory into its concrete input. Factories consume the
- * caller's config, so the remaining open options are reset in that case.
- */
 function resolveSurfaceOpenInput(
   input: SurfaceInput,
   config: OpenSurfaceOptions,
@@ -139,10 +134,6 @@ function resolveSurfaceOpenInput(
   };
 }
 
-/**
- * Creates and registers the runtime entry, payload and record for a newly
- * opened surface, remembering the focused element for later restoration.
- */
 function registerOpenedSurface({
   definition,
   payloads,

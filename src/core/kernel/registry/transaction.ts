@@ -54,7 +54,6 @@ function createTraceId(): string {
   return `tx-${time}-${suffix}`;
 }
 
-/** Fills in the transaction's default source and scope where options omit them. */
 function withTransactionDefaults(
   metadata: RegistryMetadata,
   options: RegistryMetadata | undefined,

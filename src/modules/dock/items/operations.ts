@@ -25,7 +25,6 @@ import type {
 
 const DEFAULT_OPERATION_LABEL = "Working";
 
-/** Creates an empty operation queue state. */
 export function createDockOperationState(): DockOperationState {
   return { entries: [] };
 }
@@ -53,7 +52,6 @@ function normalizeOperationProgress(progress: unknown): number | null {
     : null;
 }
 
-/** Normalizes loosely typed input into a pending operation; null without a usable id. */
 export function createDockOperation({
   cancellable = true,
   description = null,
@@ -176,7 +174,6 @@ function resolveSettledStatus(actionType: string | undefined): string | null {
   return null;
 }
 
-/** Reducer for the operation queue: start, update, complete, cancel and clear. */
 export function dockOperationReducer(
   state: DockOperationState | null | undefined,
   action: DockOperationAction,
@@ -211,7 +208,6 @@ export function dockOperationReducer(
   };
 }
 
-/** Returns the pending operation with the highest priority (oldest wins ties). */
 export function resolveActiveDockOperation(
   state: DockOperationState | null | undefined,
 ): DockOperation | null {
@@ -242,7 +238,6 @@ export function useDockOperationState() {
     operationStateRef.current = operationState;
   }, [operationState]);
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const start = useCallback((input: DockOperationInput = {}) => {
     const operation = createDockOperation({
       ...input,
@@ -257,7 +252,6 @@ export function useDockOperationState() {
     return operation;
   }, []);
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const update = useCallback(
     (id: string | number, patch: Partial<DockOperationInput> = {}) => {
       if (id == null) return false;
@@ -267,7 +261,6 @@ export function useDockOperationState() {
     [],
   );
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const complete = useCallback(
     (id: string | number, result: unknown = null) => {
       if (id == null) return false;
@@ -277,7 +270,6 @@ export function useDockOperationState() {
     [],
   );
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const cancel = useCallback((id: string | number, result: unknown = null) => {
     if (id == null) return false;
     const operation = operationStateRef.current.entries.find(
@@ -295,25 +287,21 @@ export function useDockOperationState() {
     return true;
   }, []);
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const clear = useCallback(
     (id: string | number | null = null) =>
       dispatchOperation({ id, type: DOCK_OPERATION_EVENTS.CLEAR }),
     [],
   );
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const operationActions = useMemo(
     () => ({ cancel, clear, complete, start, update }),
     [cancel, clear, complete, start, update],
   );
 
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const activeOperation = useMemo(
     () => resolveActiveDockOperation(operationState),
     [operationState],
   );
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const pendingCount = useMemo(
     () =>
       operationState.entries.filter(
@@ -321,11 +309,8 @@ export function useDockOperationState() {
       ).length,
     [operationState.entries],
   );
-  // kept: useDockOperationState is a compiler exception (docs/architecture-and-rules.md)
   const operationHud = useMemo(
     () =>
-      // Compiler exception (docs/architecture-and-rules.md): cancel reads
-      // the ref only when the HUD's cancel button is pressed, not in render.
       // eslint-disable-next-line react-hooks/refs
       createDockOperationHud(activeOperation, {
         onCancel: cancel,

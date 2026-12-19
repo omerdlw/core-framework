@@ -55,13 +55,11 @@ function isSameExtension(
   );
 }
 
-/** Context carrying the extension and header-action stores of a surface. */
 export const SurfaceExtensionsContext = getOrCreateGlobalContext<{
   extensions: SurfaceExtensionsStore;
   headerActions: SurfaceHeaderActionStore;
 } | null>("SurfaceExtensionsContext", null);
 
-/** Context identifying the surface a component belongs to. */
 export const SurfaceItemContext = getOrCreateGlobalContext<{
   id: SurfaceKey;
   width: number | string | null;
@@ -70,23 +68,18 @@ export const SurfaceItemContext = getOrCreateGlobalContext<{
   width: null,
 });
 
-/** Dimensions of the surface the calling component is rendered in. */
 export function useSurfaceDimensions() {
   const { width } = use(SurfaceItemContext);
-  // stable identity: part of the public hook contract
   return useMemo(() => ({ width }), [width]);
 }
 
-/** Id of the surface the calling component is rendered in. */
 export function useSurfaceId() {
   return use(SurfaceItemContext).id;
 }
 
-/** Returns a setter that updates the current surface's header action. */
 export function useSurfaceHeader() {
   const store = use(SurfaceExtensionsContext)?.headerActions ?? null;
   const surfaceId = useSurfaceId();
-  // stable identity: part of the public hook contract
   return useCallback(
     (
       patch:
@@ -102,7 +95,6 @@ export function useSurfaceHeader() {
   );
 }
 
-/** Shows `action` as the current surface's header action while mounted. */
 export function useSurfaceAction(action: DockSlotContent | undefined) {
   const store = use(SurfaceExtensionsContext)?.headerActions ?? null;
   const surfaceId = useSurfaceId();
@@ -113,7 +105,6 @@ export function useSurfaceAction(action: DockSlotContent | undefined) {
   }, [store, surfaceId, action]);
 }
 
-/** Per-surface store of header actions, observable by subscription. */
 class SurfaceHeaderActionStore {
   private store = createStore<{
     actionsBySurface: Record<string, DockSlotContent>;
@@ -167,7 +158,6 @@ class SurfaceHeaderActionStore {
   clearSurface = (surfaceId: SurfaceKey) => this.removeAction(surfaceId);
 }
 
-/** Per-surface store of extensions, observable by subscription. */
 class SurfaceExtensionsStore {
   private extensionsBySurface = new Map<
     string,
@@ -273,12 +263,10 @@ class SurfaceExtensionsStore {
   };
 }
 
-/** Context exposing the surface flow actions and state. */
 export const SurfaceFlowContext = createContext<SurfaceFlowContextValue | null>(
   null,
 );
 
-/** Context carrying the header border radius of the current surface. */
 export const DockSurfaceHeaderRadiusContext = createContext<string | null>(
   null,
 );

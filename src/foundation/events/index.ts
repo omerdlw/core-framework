@@ -4,14 +4,8 @@ import { getOrInsert } from "../utils/collections";
 
 const DEFAULT_DEBOUNCE_MS = 100;
 
-/**
- * A function that receives an event payload.
- */
 export type EventListener<T = unknown> = (payload: T) => void;
 
-/**
- * Names of the events the framework itself emits.
- */
 export const EVENT_TYPES = Object.freeze({
   API_UNAUTHORIZED: "API_UNAUTHORIZED",
   STATE_CHANGE: "STATE_CHANGE",
@@ -19,9 +13,6 @@ export const EVENT_TYPES = Object.freeze({
   APP_ERROR: "APP_ERROR",
 } as const);
 
-/**
- * Payload types of the framework events, keyed by event name.
- */
 export interface FrameworkEventMap {
   [EVENT_TYPES.API_UNAUTHORIZED]: {
     error?: unknown;
@@ -52,10 +43,6 @@ export interface FrameworkEventMap {
 
 const GLOBAL_EVENTS_KEY = Symbol.for("__base_framework_global_events__");
 
-/**
- * A small typed publish/subscribe emitter. A throwing listener is reported and
- * does not stop the others.
- */
 export class EventEmitter<TEvents extends object = FrameworkEventMap> {
   private events = new Map<string, Set<EventListener<never>>>();
   private debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -88,7 +75,6 @@ export class EventEmitter<TEvents extends object = FrameworkEventMap> {
   emit(event: string, payload?: unknown): void {
     const listeners = this.events.get(event);
     if (!listeners || listeners.size === 0) return;
-    // A snapshot, so listeners that unsubscribe while being called are safe.
     for (const callback of [...listeners]) {
       try {
         (callback as EventListener<unknown>)(payload);
@@ -156,9 +142,6 @@ type GlobalWithEvents = typeof globalThis & {
 
 const globalScope = globalThis as GlobalWithEvents;
 
-/**
- * The shared emitter used by the framework, one per runtime.
- */
 export const globalEvents: EventEmitter<FrameworkEventMap> =
   globalScope[GLOBAL_EVENTS_KEY] ??
   (globalScope[GLOBAL_EVENTS_KEY] = new EventEmitter<FrameworkEventMap>());

@@ -4,9 +4,6 @@ import { useEffect, useEffectEvent } from "react";
 
 import { isBrowser } from "@/foundation/utils";
 
-/**
- * Options for `useHotkey`: whether it is active, whether it fires in form fields, and event handling.
- */
 export interface UseHotkeyOptions {
   enabled?: boolean;
   enableOnFormTags?: boolean;
@@ -85,9 +82,6 @@ function matchesKeyCombo(event: KeyboardEvent, combo: string): boolean {
   return keyMatches(event.key.toLowerCase(), wanted.key);
 }
 
-/**
- * Runs `callback` when a key combination such as "mod+k" is pressed.
- */
 export function useHotkey(
   combo: string | string[] | null | undefined,
   callback: (event: KeyboardEvent) => void,
@@ -119,9 +113,6 @@ export function useHotkey(
   }, [combo, enabled, enableOnFormTags, preventDefault, stopPropagation]);
 }
 
-/**
- * Runs `callback` when Escape is pressed, including inside form fields.
- */
 export function useEscapeKey(
   callback: (event: KeyboardEvent) => void,
   enabled = true,

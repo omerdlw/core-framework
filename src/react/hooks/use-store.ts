@@ -4,16 +4,10 @@ import { useRef, useSyncExternalStore } from "react";
 
 import { type ExternalStore } from "@/foundation/utils";
 
-// Module level so the default keeps one identity (and the compiler can lower
-// the parameter list).
 const selectWholeState = <T>(state: T) => state;
 
-/**
- * Subscribes a component to an external store, optionally to a selected slice with a custom equality check.
- */
 export function useStore<TState, TSlice = TState>(
   store: ExternalStore<TState>,
-  // The default selector returns the whole state, so TSlice is TState.
   selector: (state: TState) => TSlice = selectWholeState as unknown as (
     state: TState,
   ) => TSlice,
@@ -31,8 +25,6 @@ export function useStore<TState, TSlice = TState>(
     snapshot: null,
   });
 
-  // A new getter per render is fine: the cache above keeps the snapshot
-  // stable, and only subscribe's identity makes React resubscribe.
   const getSelectedSnapshot = () => {
     const snapshot = store.getSnapshot();
     const cache = cacheRef.current;

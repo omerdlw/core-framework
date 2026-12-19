@@ -27,10 +27,6 @@ import {
   primitivesThemeConfig,
 } from "../support/themes.ts";
 
-// These guards run on the uncompiled source: identities the dock depends on
-// (render-phase comparisons, effect deps, context values) must hold without
-// the React Compiler.
-
 const slots = new Proxy({}, { get: () => "" });
 const themes = [
   defineTheme(dockTheme, { slots, motion: dockMotion } as never),
@@ -86,8 +82,6 @@ describe("dock identities hold without the compiler", () => {
   test("a breadcrumb override registers once and the provider does not loop", async () => {
     let consumerRenders = 0;
     function Override() {
-      // Stops registering after a runaway, so a loop fails the assertion
-      // instead of exhausting the heap.
       const path = consumerRenders > 20 ? undefined : "/about";
       useRegisterBreadcrumbOverride({ path, title: "About us" });
       consumerRenders += 1;
@@ -110,8 +104,6 @@ describe("dock identities hold without the compiler", () => {
       renders += 1;
       return null;
     }
-    // The child element is created once, so after a parent re-render it only
-    // re-renders when the context value changes.
     const child = h(Override);
     function Parent() {
       const [, setTick] = useState(0);

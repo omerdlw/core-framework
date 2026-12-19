@@ -23,17 +23,11 @@ import {
   type MediaState,
 } from "./types";
 
-/**
- * React context holding the media store and actions.
- */
 export const MediaContext = getOrCreateGlobalContext<MediaContextValue | null>(
   "MediaContext",
   null,
 );
 
-/**
- * Store with the default state; used outside a MediaProvider.
- */
 export const NOOP_MEDIA_STORE = createStore<MediaState>(DEFAULT_MEDIA_STATE);
 
 interface Binding {
@@ -42,10 +36,6 @@ interface Binding {
   transport: HTMLMediaElement;
 }
 
-/**
- * Moves the follower binding to match the session: keeps it when the transport
- * and followers are unchanged, otherwise replaces it.
- */
 function rebindFollowers(
   current: Binding | null,
   session: MediaSession | null,
@@ -71,7 +61,6 @@ function rebindFollowers(
   };
 }
 
-/** Mutes an entry through its own controls, or directly on its element. */
 function setEntryMuted(entry: MediaEntry, muted: boolean): void {
   if (entry.controls?.setMuted) entry.controls.setMuted(muted);
   else if (entry.element) entry.element.muted = muted;
@@ -96,12 +85,10 @@ function toggleEntryLoop(
 }
 
 interface MediaInstance {
-  /** Releases the follower binding. */
   dispose: () => void;
   value: MediaContextValue;
 }
 
-/** Builds the media store, its source registry and the actions over them. */
 function createMedia(): MediaInstance {
   const store = createStore<MediaState>(DEFAULT_MEDIA_STATE, {
     freezeSnapshots: false,
@@ -163,10 +150,6 @@ function createMedia(): MediaInstance {
   };
 }
 
-/**
- * Provides media state and actions to its children and keeps follower
- * sources in sync with their transport.
- */
 export function MediaProvider({ children }: MediaProviderProps) {
   const [{ dispose, value }] = useState(createMedia);
   useEffect(() => dispose, [dispose]);

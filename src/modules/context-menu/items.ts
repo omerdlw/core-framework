@@ -11,9 +11,6 @@ import {
   type ContextMenuResolvedItem,
 } from "./types";
 
-/**
- * Plain text of a React node.
- */
 export function extractNodeText(value: unknown): string {
   if (typeof value === "string") return value;
   if (typeof value === "number" || typeof value === "boolean") {
@@ -33,10 +30,6 @@ export function extractNodeText(value: unknown): string {
   return "";
 }
 
-/**
- * Reads a boolean that may be a function of the context; a throwing function
- * counts as false.
- */
 export function resolveAsBoolean(
   value: unknown,
   context?: unknown,
@@ -56,10 +49,6 @@ export function resolveAsBoolean(
   return Boolean(value);
 }
 
-/**
- * Reads a value that may be a function of the context, with a fallback for
- * undefined or errors.
- */
 export function resolveAsValue<T = unknown>(
   value: unknown,
   context?: unknown,
@@ -77,10 +66,6 @@ export function resolveAsValue<T = unknown>(
   return value === undefined ? (fallback as T) : (value as T);
 }
 
-/**
- * Calls a handler, reporting errors instead of throwing, including rejected
- * promises.
- */
 export function safeInvoke<T = unknown>(
   handler: unknown,
   ...args: unknown[]
@@ -101,9 +86,6 @@ export function safeInvoke<T = unknown>(
   }
 }
 
-/**
- * Builds the page metadata for the menu header from the active dock item.
- */
 export function resolveContextMenuPageMeta(
   dockItem: unknown,
   pathname = "",
@@ -139,7 +121,6 @@ export function resolveContextMenuPageMeta(
   };
 }
 
-/** A label counts only when it is a non-blank string or number. */
 function resolveLabel(
   item: ContextMenuItem,
   context: ContextMenuContextValue,
@@ -198,9 +179,6 @@ function resolveItem(
   };
 }
 
-/**
- * Resolves a config's items, dropping hidden ones and stray separators.
- */
 export function resolveMenuItems(
   config: ContextMenuConfig | null | undefined,
   context: ContextMenuContextValue,
@@ -225,7 +203,6 @@ export function resolveMenuItems(
   return items;
 }
 
-/** The configured header wins; otherwise the page header is used. */
 function pickHeaderSource(
   configured: unknown,
   page: unknown,
@@ -235,10 +212,6 @@ function pickHeaderSource(
   return null;
 }
 
-/**
- * Resolves a menu's header from its config or the page, or null when there is
- * none.
- */
 export function resolveMenuHeader(
   config: ContextMenuConfig | null | undefined,
   context: ContextMenuContextValue,

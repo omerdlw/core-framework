@@ -31,16 +31,11 @@ import {
 } from "./types";
 
 let toastPromiseIdCounter = 0;
-// A function, not `++toastPromiseIdCounter` inline: the compiler cannot lower an
-// update of a module variable inside a hook.
 function nextToastPromiseId() {
   toastPromiseIdCounter += 1;
   return toastPromiseIdCounter;
 }
 
-/**
- * Returns the notification actions without subscribing to state changes.
- */
 export function useNotificationActions(): NotificationActions {
   return useRequiredContext(
     NotificationContext,
@@ -49,9 +44,6 @@ export function useNotificationActions(): NotificationActions {
   ).actions;
 }
 
-/**
- * Subscribes to the notification state.
- */
 export function useNotificationState(): NotificationState {
   const { store } = useRequiredContext(
     NotificationContext,
@@ -61,20 +53,12 @@ export function useNotificationState(): NotificationState {
   return useStore(store);
 }
 
-/**
- * Returns the notification state together with its actions.
- */
 export function useNotification(): NotificationState & NotificationActions {
   const actions = useNotificationActions();
   const state = useNotificationState();
-  // stable identity: part of the public hook contract
   return useMemo(() => ({ ...actions, ...state }), [actions, state]);
 }
 
-/**
- * Like useNotificationState, but returns an empty state outside a
- * NotificationProvider. Accepts a selector.
- */
 export function useOptionalNotificationState(): NotificationState;
 export function useOptionalNotificationState<T>(
   selector: (state: NotificationState) => T,
@@ -92,18 +76,11 @@ export function useOptionalNotificationState<T = NotificationState>(
   );
 }
 
-/**
- * Like useNotificationActions, but returns inert actions outside a
- * NotificationProvider.
- */
 export function useOptionalNotificationActions(): NotificationActions {
   const ctx = use(NotificationContext);
   return ctx?.actions ?? INERT_NOTIFICATION_ACTIONS;
 }
 
-/**
- * Whether any notification is currently shown.
- */
 export function useNotificationVisible(): boolean {
   return useOptionalNotificationState(
     ({ notifications }) => Object.keys(notifications).length > 0,
@@ -119,10 +96,6 @@ interface ToastPromiseDeps {
   ) => string | null;
 }
 
-/**
- * The body of `toast.promise`. Module level: the compiler cannot lower
- * optional chaining inside a try block in a hook.
- */
 async function runToastPromise<T = unknown, E = unknown>(
   { dismiss, showNotification, triggerToast }: ToastPromiseDeps,
   promiseOrFn: Promise<T> | (() => Promise<T>),
@@ -160,16 +133,11 @@ async function runToastPromise<T = unknown, E = unknown>(
   }
 }
 
-/**
- * Builds `toast.promise`: shows a loading toast, then replaces it with the
- * outcome message once the promise settles.
- */
 function useToastPromise({
   dismiss,
   showNotification,
   triggerToast,
 }: ToastPromiseDeps): ToastController["promise"] {
-  // stable identity: part of the public hook contract
   return useCallback(
     <T = unknown, E = unknown>(
       promiseOrFn: Promise<T> | (() => Promise<T>),
@@ -186,17 +154,12 @@ function useToastPromise({
   );
 }
 
-/**
- * Returns the toast API. `defaultDuration` sets how long toasts last unless a
- * call overrides it.
- */
 export function useToast(defaultDuration?: number | null): ToastController {
   const { dismissAllNotifications, dismissNotification, showNotification } =
     useNotificationActions();
 
   const resolvedDefaultDuration = defaultDuration ?? TOAST_DURATIONS.DEFAULT;
 
-  // stable identity: part of the public hook contract
   const triggerToast = useCallback(
     (message: ReactNode, options?: ToastOptionsInput): string | null =>
       showNotification(
@@ -206,7 +169,6 @@ export function useToast(defaultDuration?: number | null): ToastController {
     [resolvedDefaultDuration, showNotification],
   );
 
-  // stable identity: part of the public hook contract
   const dismiss = useCallback(
     (id?: string) => {
       if (id) dismissNotification(id);
@@ -215,7 +177,6 @@ export function useToast(defaultDuration?: number | null): ToastController {
     [dismissAllNotifications, dismissNotification],
   );
 
-  // stable identity: part of the public hook contract
   const fromResult = useCallback(
     <T = unknown, E = unknown, R = unknown>(
       result: R,
@@ -231,7 +192,6 @@ export function useToast(defaultDuration?: number | null): ToastController {
 
   const promise = useToastPromise({ dismiss, showNotification, triggerToast });
 
-  // stable identity: part of the public hook contract
   return useMemo<ToastController>(
     () =>
       Object.assign(
@@ -248,10 +208,6 @@ interface NotifyRequest {
   notify?: boolean;
 }
 
-/**
- * Shows notifications for framework events: unauthorized responses and errors
- * or state changes that ask to notify.
- */
 export function NotificationListener(): null {
   const { showNotification } = useNotificationActions();
   const showRequested = (data?: NotifyRequest) => {
@@ -270,14 +226,10 @@ export function NotificationListener(): null {
   return null;
 }
 
-/**
- * Active notification, hydration flag and theme for the notification container.
- */
 export function useNotificationContainerModel() {
   const { notifications } = useNotificationState();
   const { dismissNotification } = useNotificationActions();
   const isHydrated = useIsClient();
-  // Returns an entry of `notifications`, so its identity is already stable.
   const activeEntry = getActiveNotification(notifications);
 
   const theme = useTheme(notificationTheme);

@@ -96,7 +96,6 @@ export function buildBuilderDescriptor(
   };
 }
 
-/** Component a `useSurface` argument refers to, or null when it has none. */
 export function resolveSurfaceTargetComponent(
   surfaceDefinition: UseSurfaceInput,
 ): unknown {
@@ -106,7 +105,6 @@ export function resolveSurfaceTargetComponent(
   return surfaceDefinition.component || null;
 }
 
-/** Builds the descriptor to open for a `useSurface` argument. */
 export function createSurfaceOpenEntry(
   surfaceDefinition: UseSurfaceInput,
   props: DockComponentProps | undefined,
@@ -123,7 +121,6 @@ export function createSurfaceOpenEntry(
   };
 }
 
-/** Resolves a value that may be given directly or derived from props. */
 export function resolveFromProps<T>(
   value: T | ((props: DockComponentProps) => T),
   props: DockComponentProps,

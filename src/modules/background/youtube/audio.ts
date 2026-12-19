@@ -1,6 +1,5 @@
 import { DEFAULT_AUDIBLE_VOLUME } from "../constants";
 
-/** Minimum gap between two forced companion-audio seeks, in milliseconds. */
 const AUDIO_SEEK_COOLDOWN_MS = 1500;
 const AUDIO_DRIFT_LIMIT = 0.35;
 const AUDIO_DRIFT_LIMIT_SILENT = 0.5;
@@ -36,10 +35,6 @@ export function resolveCompanionVolume(volume: unknown) {
   return Math.max(0, Math.min(1, Number.isFinite(numeric) ? numeric : 1));
 }
 
-/**
- * Mirrors the video element's rate, volume, mute, pause and position onto the
- * companion audio element. `seekClock` remembers when the last seek happened.
- */
 export function syncCompanionAudioElements({
   audio,
   forceSeek,
@@ -90,7 +85,5 @@ export function syncCompanionAudioElements({
     }
 
     if (audio.paused) audio.play().catch(() => {});
-  } catch {
-    // The audio element may be detached mid-sync; the next tick retries.
-  }
+  } catch {}
 }

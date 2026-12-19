@@ -41,12 +41,8 @@ export default tseslint.config(
     },
     rules: {
       "@typescript-eslint/consistent-type-imports": "error",
-      // `||` is used deliberately to also fall back on "", 0 and false;
-      // `??` would change behaviour (312 sites), so the rule stays off.
       "@typescript-eslint/prefer-nullish-coalescing": "off",
-      // No-op callbacks and default handlers are intentional.
       "@typescript-eslint/no-empty-function": "off",
-      // Best-effort cleanup uses empty catch blocks on purpose.
       "no-empty": ["error", { allowEmptyCatch: true }],
       "@typescript-eslint/no-unused-vars": [
         "error",
@@ -59,20 +55,13 @@ export default tseslint.config(
           ignoreRestSiblings: true,
         },
       ],
-      // `{}` is the deliberate "no extra props" default in generic design types.
       "@typescript-eslint/no-empty-object-type": [
         "error",
         { allowInterfaces: "always", allowObjectTypes: "always" },
       ],
-      // Open unions like "a" | "b" | string are deliberate: they keep editor
-      // autocompletion for known values while accepting any string.
       "@typescript-eslint/no-redundant-type-constituents": "off",
-      // Rewriting `a && a.b` changes the falsy value that is returned.
       "@typescript-eslint/prefer-optional-chain": "off",
-      // Index loops that also use the index are kept as written.
       "@typescript-eslint/prefer-for-of": "off",
-      // React Compiler diagnostics. Scoped disables carry a reason; see
-      // "Compiler exceptions" in docs/architecture-and-rules.md.
       "react-hooks/refs": "error",
       "react-hooks/immutability": "error",
       "react-hooks/set-state-in-effect": "error",
@@ -104,8 +93,6 @@ export default tseslint.config(
     files: ["**/*.{ts,tsx,js,mjs}"],
     plugins: { "simple-import-sort": simpleImportSort },
     rules: {
-      // Order: side-effect imports, external packages (react, next, node:*),
-      // then `@/` aliases, then relative paths.
       "simple-import-sort/imports": [
         "error",
         { groups: [["^\\u0000"], ["^@?\\w"], ["^@/"], ["^\\."]] },
@@ -136,7 +123,6 @@ export default tseslint.config(
   {
     files: ["tests/**"],
     rules: {
-      // Tests drive untyped doubles (fake DOM, stubs, node:test handles).
       "@typescript-eslint/no-explicit-any": "off",
       "@typescript-eslint/no-unsafe-argument": "off",
       "@typescript-eslint/no-unsafe-assignment": "off",
@@ -145,10 +131,7 @@ export default tseslint.config(
       "@typescript-eslint/no-unsafe-return": "off",
       "@typescript-eslint/no-empty-function": "off",
       "@typescript-eslint/unbound-method": "off",
-      // `await act(async () => ...)` is the async form of React's act and is
-      // needed to flush effects; those callbacks have no await of their own.
       "@typescript-eslint/require-await": "off",
-      // node:test registration calls return promises that nothing awaits.
       "@typescript-eslint/no-floating-promises": [
         "error",
         {

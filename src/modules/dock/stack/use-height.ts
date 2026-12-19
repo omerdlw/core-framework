@@ -35,11 +35,6 @@ interface HeightControllerInputs {
   setDockHeight: UseDockHeightControllerOptions["setDockHeight"];
 }
 
-/**
- * Measures the top card and publishes the container and spacer heights.
- * Built once per dock; the hook pushes `isHud` and `setDockHeight` in after
- * each commit.
- */
 function createHeightController(
   initial: HeightControllerInputs,
   setContainerHeight: (height: number) => void,

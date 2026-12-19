@@ -23,8 +23,6 @@ import {
   toPercentString,
 } from "./model";
 
-// The media element is owned by the page; writing to it from handlers goes
-// through these helpers so the hook body does not mutate a received value.
 function setElementVolume(
   element: HTMLMediaElement,
   volume: number,
@@ -45,9 +43,7 @@ function setElementTime(element: HTMLMediaElement, time: number) {
 function capturePointer(target: Element, pointerId: number) {
   try {
     target.setPointerCapture?.(pointerId);
-  } catch {
-    // Capture fails for pointers that are already released.
-  }
+  } catch {}
 }
 
 export function useDockMediaControlsModel(_props: { className?: string }) {
@@ -87,14 +83,12 @@ export function useDockMediaControlsModel(_props: { className?: string }) {
       typeof document !== "undefined" &&
       "pictureInPictureEnabled" in document
     ) {
-      // Read after mount so server and first client render agree.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsPipSupported(Boolean(document.pictureInPictureEnabled));
     }
   }, []);
   useEffect(() => {
     if (!videoElement) {
-      // Clears state that mirrors the media element once it goes away.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPlaybackRate(1);
       setIsPipActive(false);
@@ -121,7 +115,6 @@ export function useDockMediaControlsModel(_props: { className?: string }) {
   }, [videoElement]);
   useEffect(() => {
     if (!audibleElement) {
-      // Clears state that mirrors the media element once it goes away.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setVolume(1);
       setIsMuted(false);
@@ -155,7 +148,6 @@ export function useDockMediaControlsModel(_props: { className?: string }) {
       audibleElement.removeEventListener("volumechange", syncVolumeState);
     };
   }, [audibleElement]);
-  // Handlers below only feed DOM events, so a new function per render is fine.
   const handleCycleSpeed = () => {
     if (!videoElement) return;
     const nextRate = getNextPlaybackRate(playbackRate);
@@ -262,9 +254,7 @@ export function useDockMediaControlsModel(_props: { className?: string }) {
       } else if (document.pictureInPictureEnabled) {
         await (videoElement as HTMLVideoElement).requestPictureInPicture();
       }
-    } catch {
-      // The browser may refuse picture-in-picture; the button stays as it is.
-    }
+    } catch {}
   };
   const handleSkipBackward = () => {
     if (!videoElement) return;

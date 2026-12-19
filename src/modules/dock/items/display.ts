@@ -84,16 +84,12 @@ export function usePendingRouteHold(
     match,
     pathname: normalizedPathname,
   });
-  // The item still in front from the previous page (held, or its entry not
-  // yet cleaned up) stays pending until the next page's item replaces it.
   const isStale = Boolean(
     (hold.isOpen || isNavigating) &&
     selected?.path &&
     !isInlineActionPathMatch(selected.path, normalizedPathname),
   );
   const isPending = selected !== match.item || isStale;
-  // stable identity: effect dep (activeItem feeds publishRoute in
-  // useDockViewConnection)
   return useMemo(
     () =>
       isPending && selected ? { ...selected, isRoutePending: true } : selected,
@@ -101,10 +97,6 @@ export function usePendingRouteHold(
   );
 }
 
-/**
- * Resolves the item the dock shows: the base route item with the surface,
- * status or media action that currently has attention applied on top.
- */
 export function resolveActiveItem({
   rawItems,
   dockItems,
@@ -171,8 +163,6 @@ function stripChildrenSystemFields(item: DockItem): DockItem {
 
 function useDockItems(): { rawItems: DockItem[] } {
   const entries = useRegistryEntries<"dock", DockItem>("dock");
-  // stable identity: render-phase comparison (usePendingRouteHold compares
-  // match.item, which comes from these items, against its held item)
   const rawItems = useMemo(
     () => Object.values(entries).map(stripChildrenSystemFields),
     [entries],
@@ -225,7 +215,6 @@ export function useDockDisplay(
     areShallowCollectionsEqual,
   );
 
-  // stable identity: input of the attention and activeItem memos below
   const surfaceState = useMemo(
     () => ({
       activeSurfaceId,
@@ -251,7 +240,6 @@ export function useDockDisplay(
   const actionStackClass = useTheme(dockTheme).slots.actionStack;
   const { toggle: toggleMedia } = useDockMediaActions();
 
-  // stable identity: input of activeItem; returned to useDock consumers
   const attention = useMemo(
     () =>
       resolveDockAttention({
@@ -266,13 +254,11 @@ export function useDockDisplay(
 
   const isNotFoundPage = rawItems.some(isNotFoundItem);
 
-  // stable identity: render-phase comparison (match.item comes from these)
   const dockItems = useMemo(
     () => buildDockItems({ rawItems, expanded, searchQuery, isNotFoundPage }),
     [rawItems, expanded, searchQuery, isNotFoundPage],
   );
 
-  // stable identity: render-phase comparison in usePendingRouteHold
   const baseMatch = useMemo(
     () =>
       resolveBaseActiveItemMatch({
@@ -287,7 +273,6 @@ export function useDockDisplay(
     isNavigating,
   });
 
-  // stable identity: effect dep (publishRoute in useDockViewConnection)
   const activeItem = useMemo(
     () =>
       resolveActiveItem({
@@ -342,13 +327,11 @@ export function useDockDisplay(
 
   const activeIndex = resolveActiveIndex({ dockItems, activeItem, pathname });
 
-  // stable identity: returned to useDock consumers
   const topology = useMemo(
     () => createDockTopology(dockItems, { pathname }),
     [dockItems, pathname],
   );
 
-  // stable identity: carries the stable values above to useDock
   return useMemo(
     () => ({
       dockItems,

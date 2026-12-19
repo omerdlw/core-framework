@@ -14,7 +14,6 @@ interface PrefetcherOptions {
   settings: typeof getNavigationSettings;
 }
 
-/** Router prefetching with a per-location TTL, plus intent listeners. */
 export function createPrefetcher({
   getRouter,
   now,

@@ -11,9 +11,6 @@ import type {
   ModalState,
 } from "./types";
 
-/**
- * Derives the modal state (top modal fields, open flag) from a stack of entries.
- */
 export function createModalState(modalStack: ModalEntry[] = []): ModalState {
   const activeModal = modalStack[modalStack.length - 1] || null;
   return {
@@ -31,12 +28,8 @@ export function createModalState(modalStack: ModalEntry[] = []): ModalState {
   };
 }
 
-/**
- * Modal state with nothing open.
- */
 export const INITIAL_MODAL_STATE = createModalState([]);
 
-/** Whether a stack entry is the modal described by `type` / `component`. */
 export function isSameModal(
   entry: ModalEntry | undefined,
   type: string,
@@ -49,10 +42,6 @@ export function isSameModal(
   );
 }
 
-/**
- * Builds the stack entry for a modal being opened, merging a definition's
- * defaults with the per-call options. Also returns the close callback.
- */
 export function createModalEntry({
   component,
   input,
@@ -90,9 +79,6 @@ export function createModalEntry({
   return { entry, onClose: merged.onClose };
 }
 
-/**
- * Resolves the type name and component of a modal input (string, component or definition).
- */
 export function getModalIdentity(input: ModalInput | DefineModalOptions): {
   component: ModalComponent | null;
   type: string;
@@ -111,9 +97,6 @@ export function getModalIdentity(input: ModalInput | DefineModalOptions): {
   };
 }
 
-/**
- * Human-readable label for a modal type, such as "user-settings" to "User Settings".
- */
 export function getModalLabel(modalType?: string | null): string {
   if (typeof modalType !== "string" || !modalType.trim()) return "Modal";
   return modalType
@@ -124,18 +107,12 @@ export function getModalLabel(modalType?: string | null): string {
     .join(" ");
 }
 
-/**
- * Whether a slot value renders anything: not null, undefined, false or an empty string.
- */
 export function hasSlotContent(value: unknown): boolean {
   return (
     value !== null && value !== undefined && value !== false && value !== ""
   );
 }
 
-/**
- * Whether a header value is a config object rather than a React node.
- */
 export function isHeaderConfig(value: unknown): boolean {
   return Boolean(
     value &&
@@ -145,9 +122,6 @@ export function isHeaderConfig(value: unknown): boolean {
   );
 }
 
-/**
- * Resolves header actions, calling them with `close` when they are a function.
- */
 export function resolveHeaderActions(
   actions:
     | ReactNode

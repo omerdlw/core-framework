@@ -32,26 +32,17 @@ import {
 import { clamp, formatOklch, hueDistance, labToLch } from "./oklab";
 import { buildSwatch, fitTone, roleChroma, roleTone } from "./swatches";
 
-/**
- * Version of the palette analysis algorithm; bump it to invalidate palettes
- * cached from an older version.
- */
 export const AMBIENT_ANALYSIS_VERSION = 6;
 
 export { findContentBounds } from "./bounds";
 export { skinLikeness } from "./measures";
 
-/** Two hues within this distance count as the same colour family. */
 const FAMILY_HUE_RANGE = 20;
-/** Chroma at or below which a cluster can serve as the muted role. */
 const MUTED_MAX_CHROMA = 0.09;
-/** Chroma at which the muted score reaches zero. */
 const MUTED_CHROMA_SPAN = 0.12;
-/** Minimum chroma and share for an accent when the image is neutral. */
 const NEUTRAL_ACCENT_MIN_SHARE = 0.006;
 const NEUTRAL_ACCENT_MIN_CHROMA = 0.06;
 const ACCENT_MIN_CHROMA = 0.035;
-/** Presence at which colour dilution stops applying. */
 const FULL_DILUTION_PRESENCE = 0.25;
 const MIN_DILUTION = 0.55;
 const DILUTION_RANGE = 0.45;
@@ -65,7 +56,6 @@ const CHROMA = {
   vibrant: { cap: 0.22, gain: 1.35 },
 };
 
-/** Presence at which an image counts as fully colourful. */
 const FULL_PRESENCE = FULL_DILUTION_PRESENCE;
 
 type ClusterShare = (cluster: Cluster) => number;
@@ -82,7 +72,6 @@ interface PaletteContext extends PageContext {
   share: ClusterShare;
 }
 
-/** Sums the population of every cluster whose hue is within the family range. */
 function createFamilyShare(chromatic: Cluster[]): ClusterShare {
   const family = new Map<Cluster, number>();
   for (const cluster of chromatic) {
@@ -223,7 +212,6 @@ function buildRoles(
   };
 }
 
-/** Picks the most salient reliable colour among one region's cluster samples. */
 function pickRegionColor(
   clusters: Cluster[],
   weights: Float64Array,
@@ -310,10 +298,6 @@ function buildRegions(
   return regions;
 }
 
-/**
- * Derives a colour palette (roles, regions, shadow) from raw RGBA pixels.
- * Options override DEFAULT_ANALYSIS.
- */
 export function analyzeAmbientPixels(
   pixels: AmbientPixels,
   overrides: Partial<AmbientAnalysisOptions> = {},
@@ -351,9 +335,6 @@ export function analyzeAmbientPixels(
       options.minHueDistance,
       pageHue,
     );
-  // A dark page is the hue of the shadows, which need not be the dominant
-  // one: the accent then stands apart from both, so it is a second colour
-  // of the picture and not the page's own hue again.
   const first = pick(null);
   const page = isLight
     ? buildLightPage(first.dominant, context)
@@ -375,9 +356,6 @@ export function analyzeAmbientPixels(
   };
 }
 
-/**
- * Scales an image size down to fit a square sample, keeping its aspect ratio.
- */
 export function fitSample(width: number, height: number, size: number) {
   const scale = Math.min(1, size / Math.max(width, height, 1));
   return {

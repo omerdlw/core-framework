@@ -38,9 +38,6 @@ function cachePalette(key: string, palette: AmbientPalette): void {
   paletteCache.set(key, palette);
 }
 
-/**
- * Stores a known palette for an image URL so it is not extracted again.
- */
 export function primeAmbientPalette(
   src: string,
   palette: AmbientPalette,
@@ -48,9 +45,6 @@ export function primeAmbientPalette(
   if (src && palette) cachePalette(src, { ...palette, source: src });
 }
 
-/**
- * Returns the cached palette for an image URL, or null.
- */
 export function getCachedAmbientPalette(src: string): AmbientPalette | null {
   return paletteCache.get(src) ?? null;
 }
@@ -203,10 +197,6 @@ async function extractPalette(
   return extractOnMainThread(request);
 }
 
-/**
- * Extracts a palette from an image in a worker or on the main thread. Results
- * are cached and concurrent calls share one extraction.
- */
 export async function extractPaletteFromImage(
   imageSource: AmbientImageSource,
   options: AmbientExtractOptions = {},

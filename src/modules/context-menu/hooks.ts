@@ -53,9 +53,6 @@ import type {
   ContextMenuThemeSlot,
 } from "./types";
 
-/**
- * Registers a context menu config for the current page.
- */
 export function useContextMenuRegistration(
   config: ContextMenuPageConfig | null | undefined,
   options?: RegistryMetadata & { enabled?: boolean },
@@ -63,10 +60,6 @@ export function useContextMenuRegistration(
   useModuleRegistration("contextMenu", config, options);
 }
 
-/**
- * Reads the menu state and actions; passing a config also registers it and
- * binds it by default.
- */
 export function useContextMenu(
   config?: Partial<ContextMenuConfig> | null,
   options?: RegistryMetadata & { enabled?: boolean },
@@ -79,7 +72,6 @@ export function useContextMenu(
   );
   const state = useStore(store);
 
-  // stable identity: part of the public hook contract
   return useMemo<ContextMenuContextApi>(() => {
     const ctx = { ...state, ...actions };
     if (!config) return ctx;
@@ -91,9 +83,6 @@ export function useContextMenu(
   }, [actions, config, state]);
 }
 
-/**
- * Returns the menu actions without subscribing to state changes.
- */
 export function useContextMenuActions(): ContextMenuActions {
   return useRequiredContext(
     ContextMenuContext,
@@ -102,9 +91,6 @@ export function useContextMenuActions(): ContextMenuActions {
   ).actions;
 }
 
-/**
- * Subscribes to the menu state.
- */
 export function useContextMenuState(): ContextMenuState {
   const { store } = useRequiredContext(
     ContextMenuContext,
@@ -114,7 +100,6 @@ export function useContextMenuState(): ContextMenuState {
   return useStore(store);
 }
 
-/** Appends a menu's own class names to the theme's class for each slot. */
 function mergeSlotClasses(
   slots: Record<ContextMenuThemeSlot, string>,
   overrides?: ContextMenuClassNames | null,
@@ -127,7 +112,6 @@ function mergeSlotClasses(
   return merged;
 }
 
-/** Inputs of useContextMenuContentModel. */
 interface ContextMenuContentModelOptions {
   config: ContextMenuConfig;
   items: ContextMenuResolvedItem[];
@@ -141,10 +125,6 @@ function selectDockPageCard(dock: DockState): DockItem | null {
   return card && !card.isSurface ? card : null;
 }
 
-/**
- * Opens the best matching registered menu on right-click. Used by
- * ContextMenuGlobal.
- */
 export function useContextMenuListener(): void {
   const menus = useRegistryEntries<"contextMenu", ContextMenuConfig>(
     "contextMenu",
@@ -183,10 +163,6 @@ export function useContextMenuListener(): void {
   }, [dockCard, menus, openMenu, pathname]);
 }
 
-/**
- * Closes the menu on outside clicks and Escape, and blocks page scrolling while
- * it is open.
- */
 export function useMenuDismissal(
   menuRef: RefObject<HTMLElement | null>,
   onClose: () => void,
@@ -221,9 +197,6 @@ export function useMenuDismissal(
   }, [menuRef, onClose]);
 }
 
-/**
- * State, refs and keyboard handling for the open menu's content.
- */
 export function useContextMenuContentModel({
   config,
   items,
@@ -234,12 +207,10 @@ export function useContextMenuContentModel({
   const menuRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const theme = useTheme(contextMenuTheme);
-  // stable identity: part of the public hook contract
   const classes = useMemo(
     () => mergeSlotClasses(theme.slots, config.classNames),
     [config.classNames, theme.slots],
   );
-  // stable identity: part of the public hook contract
   const header = useMemo(
     () => resolveMenuHeader(config, menuContext),
     [config, menuContext],
@@ -260,7 +231,6 @@ export function useContextMenuContentModel({
     target?.focus({ preventScroll: true });
   }, [activeIndex]);
   useMenuDismissal(menuRef, onClose);
-  // stable identity: part of the public hook contract
   const handleItemSelect = useCallback(
     (
       item: ContextMenuResolvedItem,

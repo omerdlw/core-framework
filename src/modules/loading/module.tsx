@@ -21,7 +21,6 @@ function useLoadingPage(
   page: PageModuleApi,
 ): LoadingPageApi {
   const actions = useLoadingActions();
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       ...actions,
@@ -31,9 +30,6 @@ function useLoadingPage(
   );
 }
 
-/**
- * Creates a reusable loading definition whose `use` hook registers it.
- */
 export function defineLoading(
   definition: (LoadingOptions & { id?: string }) | string = {},
 ): DefinedLoading {
@@ -52,9 +48,6 @@ export function defineLoading(
   });
 }
 
-/**
- * Module definition that shows a loading overlay and manages loading state.
- */
 export const loadingModule = defineModule({
   id: "loading",
   context: LoadingContext,

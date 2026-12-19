@@ -367,8 +367,6 @@ describe("createNavigator", () => {
   });
 
   test("the origin rewriting its own query while leaving keeps the trip", async () => {
-    // A page that syncs its state into the URL (history.replaceState) is
-    // still the origin: leaving it must not be taken for a move elsewhere.
     const { navigator } = setup();
     navigator.hold(() => new Promise(() => {}));
     void navigator.navigate("/b");

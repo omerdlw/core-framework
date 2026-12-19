@@ -48,7 +48,6 @@ function getDockFocusableElements(
   return Array.from(
     container.querySelectorAll<HTMLElement>(DOCK_FOCUSABLE_SELECTOR),
   ).filter((element) => {
-    // A roving group's unchosen items are not Tab stops.
     if (
       !element ||
       element.tabIndex === -1 ||
@@ -65,16 +64,10 @@ function getDockFocusableElements(
   });
 }
 
-/** The controls above the deck belong to the surface below them. */
 function getDockControls(): HTMLElement | null {
   return document.querySelector<HTMLElement>("[data-dock-controls]");
 }
 
-/**
- * Where Tab goes when it would leave a surface or its controls, which are one
- * loop: controls first, as they are drawn first. Null when the browser's own
- * next stop is already the right one.
- */
 export function getDockTabStop<T>(
   controls: readonly T[],
   surface: readonly T[],
@@ -135,8 +128,6 @@ export function useDockKeyboard({
   setExpanded: (expanded: boolean) => void;
   setFocusedIndex: (update: number | ((current: number) => number)) => void;
 }) {
-  // An effect event: the listener below reads the latest props without
-  // re-subscribing on every change.
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (
       isEditableDockTarget(event.target) ||

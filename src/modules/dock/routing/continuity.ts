@@ -104,15 +104,10 @@ function createContinuityActions(
   };
 }
 
-/** The continuity actions; built once per provider, so their identity is stable. */
 export type DockContinuityActions = ReturnType<
   typeof createContinuityActions
 >["actions"];
 
-/**
- * Remembers scroll position, focus and snapshots per path, and hands results
- * back to a route a surface flow returns to. Internal to the dock provider.
- */
 export function useDockContinuity({
   maxEntries = DOCK_CONTINUITY_MAX_ENTRIES,
 }: {
@@ -144,10 +139,6 @@ function escapeFocusKey(key: string) {
     : key.replace(/"/g, '\\"');
 }
 
-/**
- * On the next frame, restores the saved scroll position and focuses the
- * element tagged with the entry's (or the given) focus key.
- */
 function restoreContinuityView(
   entry: DockContinuityEntry | null,
   focusKey: string | null,

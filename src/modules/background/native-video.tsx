@@ -8,7 +8,6 @@ import { applyVideoPlaybackState } from "./playback";
 import type { BackgroundActions } from "./types";
 import { isWithinCorp } from "./youtube/timing";
 
-/** A plain `<video>` background that plays, loops and reports its element. */
 export function NativeVideo({
   corp,
   isLoop,
@@ -67,7 +66,6 @@ export interface NativeVideoProps {
   style: CSSProperties;
 }
 
-/** Pauses a video that may already be detached; a failure is irrelevant. */
 function pauseQuietly(video: HTMLVideoElement | null) {
   try {
     video?.pause();
@@ -87,7 +85,6 @@ function useNativeVideoModel({
   className: _className,
 }: NativeVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  // Media event handlers on <video> only, so a new function per render is fine.
   const handleEnded = () => {
     const video = videoRef.current;
     if (!video) return;

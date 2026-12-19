@@ -29,39 +29,28 @@ const DEFAULT_CARD_PADDING = DOCK_CARD_LAYOUT.chromeHeight / 2;
 
 const NOT_FOUND_INDEX = -1;
 
-/** Tallest height the dock may take, leaving a margin inside the viewport. */
 function getViewportMaxHeight(): number {
   if (typeof window === "undefined") return Infinity;
   return window.innerHeight - VIEWPORT_MARGIN;
 }
 
-/**
- * The card's vertical padding (one side) in px: the theme's `deck.padding`,
- * else 10. The card's height is its content plus this above and below.
- */
 export function getDockCardPadding(padding?: number | null): number {
   return typeof padding === "number" && Number.isFinite(padding) && padding >= 0
     ? padding
     : DEFAULT_CARD_PADDING;
 }
 
-/**
- * The shortest a card may be: the base and HUD heights are their content
- * (48 px, 32 px) plus the card's padding on both sides.
- */
 export function getDockCardMinHeight(
   isHud = false,
   padding?: number | null,
   fitContent = false,
 ): number {
   const chrome = getDockCardPadding(padding) * 2;
-  // Content-sized cards (compact row, surfaces) have no base height.
   if (fitContent) return chrome;
   const base = isHud ? DOCK_CARD_LAYOUT.hudHeight : DOCK_CARD_LAYOUT.baseHeight;
   return base - DOCK_CARD_LAYOUT.chromeHeight + chrome;
 }
 
-/** Height of the dock container for a given card content height, clamped to the viewport. */
 export function getContainerHeight({
   cardContentHeight,
   fitContent = false,
@@ -80,13 +69,11 @@ export function getContainerHeight({
   return Math.min(nextCardHeight, getViewportMaxHeight());
 }
 
-/** Card width for the current viewport, honouring an explicit width when given. */
 export function getDockCardWidth({
   width,
   fallback,
 }: {
   width?: number | string | null;
-  /** Width when `width` is unset: the theme's `deck.width`, else 460. */
   fallback?: number | null;
 } = {}): number {
   const fallbackWidth =
@@ -113,7 +100,6 @@ export function getDockCardWidth({
   );
 }
 
-/** Reads an element's border-box height from a resize entry, falling back to its offset height. */
 export function getObservedHeight(
   entry: ResizeObserverEntry | undefined,
   element: HTMLElement | null,
@@ -132,7 +118,6 @@ export function getObservedHeight(
   return Math.round(element?.offsetHeight || 0);
 }
 
-/** True when two heights differ by more than the jitter tolerance. */
 export function hasMeaningfulHeightChange(
   previousHeight: number,
   nextHeight: number,
@@ -143,10 +128,6 @@ export function hasMeaningfulHeightChange(
   );
 }
 
-/**
- * Publishes the dock height as a CSS variable on `<html>`: `--dock-h`, or
- * the theme's `deck.heightVar`; `false` publishes nothing.
- */
 export function publishDockHeightCssVar(
   heightPx: number,
   name: string | false = DOCK_HEIGHT_CSS_VAR,
@@ -163,7 +144,6 @@ function isSurfaceShapePhase(phase: string | undefined): boolean {
   );
 }
 
-/** Width the active item should animate toward, accounting for the surface phase. */
 export function getTargetItemWidth(activeItem: DockItem | null) {
   if (!activeItem?.isSurface || isSurfaceShapePhase(activeItem.surfacePhase)) {
     return activeItem?.width;
@@ -178,7 +158,6 @@ function resolveMeasurementState(link: DockItem, isHud: boolean): string {
   return "standard";
 }
 
-/** Key that changes whenever an item's measured height should be re-read. */
 export function getItemMeasurementKey({
   link,
   expanded,
@@ -194,7 +173,6 @@ export function getItemMeasurementKey({
   return `${link.path || link.name || "item"}:${state}:${expanded ? "expanded" : "collapsed"}`;
 }
 
-/** Measurement key scoped to a route. */
 export function getRouteMeasurementKey(
   pathname: string | null,
   key: string,
@@ -210,10 +188,6 @@ function resolveDisplayActiveIndex(
   return reorderedCount > 0 ? 0 : NOT_FOUND_INDEX;
 }
 
-/**
- * Orders and filters the dock items for display: the active item first, a
- * route-pending item held in front, loading leftovers and ancestors removed.
- */
 function computeDockLayout(
   dockItems: DockItem[] | undefined,
   activeItem: DockItem | null | undefined,
@@ -271,7 +245,6 @@ export function useDockLayout({
   const routePathname = usePathname();
   const pathname = overridePathname || routePathname;
 
-  // stable identity: displayItems is part of useDock's result
   const { displayItems, displayActiveIndex } = useMemo(
     () => computeDockLayout(dockItems, activeItem, pathname),
     [pathname, dockItems, activeItem],

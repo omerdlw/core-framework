@@ -154,7 +154,6 @@ describe("helpers", () => {
       const releaseA = acquireGlobalScrollLock();
       const releaseB = acquireGlobalScrollLock();
       assert.equal(root.overflow, "hidden");
-      // <body> stays as it was, so sticky elements keep the viewport.
       assert.equal(document.body.style.overflow, "");
 
       releaseA();
@@ -525,7 +524,6 @@ describe("user messages", () => {
       USER_MESSAGES.generic,
     );
     assert.equal(toUserMessage(null), USER_MESSAGES.generic);
-    // A NaN status is not an HTTP status, so network detection still applies.
     assert.equal(
       toUserMessage(
         Object.assign(new TypeError("Failed to fetch"), { status: NaN }),

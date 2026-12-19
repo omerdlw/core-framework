@@ -81,8 +81,6 @@ function checkEnums(metadata: Record<string, unknown>, issues: string[]): void {
   }
 }
 
-// ---- Validation ----
-
 export function validateRegistryMetadata(metadata: unknown): ValidationResult {
   if (metadata === undefined || metadata === null)
     return { issues: [], valid: true };
@@ -170,8 +168,6 @@ export function validateRegistryValue(
 
   return { issues, valid: issues.length === 0 };
 }
-
-// ---- Normalization ----
 
 interface NormalizeDefaults {
   defaultCleanupDelayMs?: number | null;

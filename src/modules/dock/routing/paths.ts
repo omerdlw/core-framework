@@ -1,7 +1,6 @@
 import { pathOf } from "@/core/navigation/utils";
 import { normalizePath } from "@/foundation/utils";
 
-/** True when two paths are equal after normalization. */
 export function isSamePath(left: unknown, right: unknown): boolean {
   const normalizedLeft = normalizePath(left);
   const normalizedRight = normalizePath(right);
@@ -10,7 +9,6 @@ export function isSamePath(left: unknown, right: unknown): boolean {
   );
 }
 
-/** True when the candidate path equals or is a parent of the pathname. */
 export function isPathPrefix(
   candidatePath: unknown,
   pathname: unknown,
@@ -23,12 +21,6 @@ export function isPathPrefix(
   return normalizedPathname.startsWith(`${normalizedCandidate}/`);
 }
 
-/**
- * The pathname the dock resolves its cards against: where an in-flight
- * navigation is heading, else the current one. Cards are keyed by pathname,
- * so the target's query and hash are dropped: a step that only changes the
- * query keeps the card it is on.
- */
 export function getDockRoutePathname(
   pathname: string,
   transitionTo?: string | null,
@@ -36,7 +28,6 @@ export function getDockRoutePathname(
   return transitionTo ? pathOf(transitionTo) : pathname;
 }
 
-/** True when an inline action path applies to the current pathname. */
 export function isInlineActionPathMatch(
   path: unknown,
   pathname: unknown,
@@ -51,7 +42,6 @@ function withPrefix(value: string, prefix: string): string {
   return value.startsWith(prefix) ? value : `${prefix}${value}`;
 }
 
-/** Builds a stable pathname+search+hash key for a location. */
 export function getDockLocationKey({
   hash = "",
   pathname = "/",

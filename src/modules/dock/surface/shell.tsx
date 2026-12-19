@@ -38,7 +38,6 @@ const VISUALLY_HIDDEN = {
   width: 1,
 } as const;
 
-/** Elements that keep their own pointer handling and must not start a drag. */
 const SURFACE_DRAG_IGNORE_SELECTOR =
   'input, textarea, select, [role="slider"], [data-no-surface-drag], [data-lenis-prevent]';
 
@@ -158,10 +157,6 @@ export function DockSurfaceShell({
   );
 }
 
-/**
- * Hands the node to a forwarded callback or object ref. Module level: the
- * compiler does not allow writing to a prop inside the hook.
- */
 function forwardRef(
   ref: DockSurfaceShellProps["ref"],
   node: HTMLElement | null,
@@ -170,10 +165,6 @@ function forwardRef(
   else if (ref) (ref as { current: HTMLElement | null }).current = node;
 }
 
-/**
- * State and handlers for a surface shell: focus trap, swipe-to-dismiss drag
- * and body motion variants.
- */
 export function useDockSurfaceShellModel({
   ref,
   onClose = null,
@@ -184,7 +175,6 @@ export function useDockSurfaceShellModel({
   surfaceWidth = null,
 }: DockSurfaceShellProps) {
   const surfaceElementRef = useRef<HTMLElement | null>(null);
-  // stable identity: a callback ref; a new one would detach and reattach the node
   const setSurfaceElementRef = useCallback(
     (node: HTMLElement | null) => {
       surfaceElementRef.current = node;
@@ -196,7 +186,6 @@ export function useDockSurfaceShellModel({
   const titleId =
     surfaceId == null ? undefined : `dock-surface-title-${surfaceId}`;
   const dockMotion = useDockMotion();
-  // stable identity: useTransform input/output ranges
   const dragRanges = useMemo(
     () => ({
       opacity: [...dockMotion.drag.opacity],
@@ -254,7 +243,6 @@ export function useDockSurfaceShellModel({
       transition: surfaceExit,
     },
   };
-  // stable identity: consumers subscribe by reference (SurfaceItemContext)
   const surfaceItemValue = useMemo(
     () => ({ id: resolvedSurfaceId, width: surfaceWidth }),
     [resolvedSurfaceId, surfaceWidth],
@@ -276,7 +264,6 @@ export function useDockSurfaceShellModel({
   };
 }
 
-/** True when a drag ended far or fast enough to dismiss the surface. */
 function isSwipeDismissGesture(
   info: PanInfo,
   dismiss: { offset: number; velocity: number },

@@ -5,17 +5,11 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { isFailure } from "@/foundation/result";
 import { report } from "@/foundation/utils";
 
-/**
- * What `useLoad` returns: loading, the loaded data or the error message.
- */
 export type Loaded<T> =
   | { error: string; status: "error" }
   | { status: "loading" }
   | { data: T; status: "ready" };
 
-/**
- * Options for `useLoad`.
- */
 export interface LoadOptions {
   fallback: string;
   name: string;
@@ -29,12 +23,6 @@ const LOADING = Object.freeze({ status: "loading" as const });
 const messageOf = (error: unknown, fallback: string): string =>
   typeof error === "string" && error.length > 0 ? error : fallback;
 
-/**
- * Loads data when `key` changes and keeps the answer for that key. A
- * `{ success: false }` answer becomes an error; a thrown error is reported
- * under `name` and shown as `fallback`. A null key loads nothing. With
- * `stale`, the last answer stays while the next key loads.
- */
 export function useLoad<T>(
   key: string | null,
   load: () => Promise<T>,

@@ -6,10 +6,6 @@ interface PatienceTimerOptions {
   settings: typeof getNavigationSettings;
 }
 
-/**
- * A single timeout for the active trip. Starting it again replaces the
- * previous one; it calls `onTimeout` with the trip id when time runs out.
- */
 export function createPatienceTimer({
   onTimeout,
   settings,

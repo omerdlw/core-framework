@@ -31,9 +31,6 @@ import {
   type SkeletonValue,
 } from "./types";
 
-/**
- * React context holding the loading store and actions.
- */
 export const LoadingContext =
   getOrCreateGlobalContext<LoadingContextValue | null>("LoadingContext", null);
 
@@ -45,9 +42,6 @@ interface LoadingTask {
   state: Omit<LoadingState, "isLoading">;
 }
 
-/**
- * Store with the default state; used outside a LoadingProvider.
- */
 export const NOOP_LOADING_STORE = createStore<LoadingStateWithPage>(
   DEFAULT_LOADING_STATE_WITH_PAGE,
 );
@@ -60,10 +54,6 @@ interface LoadingTasks {
   setSkeleton: (skeleton: SkeletonValue) => void;
 }
 
-/**
- * Awaits a task and always runs `settle` afterwards. Module level: the
- * compiler cannot lower a try without a catch inside a hook.
- */
 async function runThenSettle<T>(
   task: Promise<T> | (() => Promise<T>),
   settle: () => void,
@@ -75,10 +65,6 @@ async function runThenSettle<T>(
   }
 }
 
-/**
- * Keeps the stack of running loading tasks, the state they show, and the
- * minimum display time before loading may stop.
- */
 function useLoadingTasks(): LoadingTasks {
   const [manualState, setManualState] = useState<LoadingState>(
     DEFAULT_LOADING_STATE,
@@ -90,7 +76,6 @@ function useLoadingTasks(): LoadingTasks {
   const tasksRef = useRef<LoadingTask[]>([]);
   const nextTaskRef = useRef(1);
 
-  // stable identity: createLoadingActions captures it once (lazy useState)
   const clearStopTimer = useCallback(() => {
     if (stopTimerRef.current !== null) {
       clearTimeout(stopTimerRef.current);
@@ -98,7 +83,6 @@ function useLoadingTasks(): LoadingTasks {
     }
   }, []);
 
-  // stable identity: createLoadingActions captures it once (lazy useState)
   const resetState = useCallback(() => {
     clearStopTimer();
     minDurationRef.current = 0;
@@ -106,7 +90,6 @@ function useLoadingTasks(): LoadingTasks {
     setManualState(DEFAULT_LOADING_STATE);
   }, [clearStopTimer]);
 
-  // stable identity: createLoadingActions captures it once (lazy useState)
   const beginTask = useCallback(
     (key: LoadingTaskKey, options: LoadingOptions) => {
       clearStopTimer();
@@ -124,7 +107,6 @@ function useLoadingTasks(): LoadingTasks {
     [clearStopTimer],
   );
 
-  // stable identity: createLoadingActions captures it once (lazy useState)
   const endTask = useCallback(
     (key: LoadingTaskKey) => {
       const tasks = tasksRef.current;
@@ -150,7 +132,6 @@ function useLoadingTasks(): LoadingTasks {
     [clearStopTimer, resetState],
   );
 
-  // stable identity: createLoadingActions captures it once (lazy useState)
   const setSkeleton = useCallback((nextSkeleton: SkeletonValue) => {
     setManualState((currentState) => {
       const skeleton =
@@ -166,7 +147,6 @@ function useLoadingTasks(): LoadingTasks {
     });
   }, []);
 
-  // stable identity: createLoadingActions captures it once (lazy useState)
   const withLoading = useCallback(
     async <T,>(
       task: Promise<T> | (() => Promise<T>),
@@ -187,10 +167,6 @@ function useLoadingTasks(): LoadingTasks {
   return { beginTask, endTask, manualState, setSkeleton, withLoading };
 }
 
-/**
- * Builds the loading actions on top of the task stack. The task functions are
- * stable, so the actions are built once.
- */
 function createLoadingActions({
   beginTask,
   endTask,
@@ -212,10 +188,6 @@ function createLoadingActions({
   };
 }
 
-/**
- * Provides loading state and actions to its children. Page-level loading from
- * the registry takes precedence over manual loading.
- */
 export function LoadingProvider({ children }: LoadingProviderProps) {
   const tasks = useLoadingTasks();
   const { manualState } = tasks;

@@ -8,22 +8,18 @@ import type { CSSProperties } from "react";
 
 import type { ResolvedTheme } from "@/react/theme";
 
-/** Name of a styleable card section: card, icon, title or description. */
 export type DockStyleSectionName = "card" | "icon" | "title" | "description";
 
-/** Class name and inline style for one card section. */
 export type DockVisualStyleSection = Omit<CSSProperties, "scale"> & {
   className?: string;
   scale?: number;
   size?: number;
 };
 
-/** Style sections keyed by section name. */
 export type DockVisualStyleSections = Partial<
   Record<DockStyleSectionName, DockVisualStyleSection>
 >;
 
-/** Style input for a card, with active, inactive and hover variants. */
 export interface DockVisualStyleInput extends DockVisualStyleSections {
   active?: DockVisualStyleSections;
   background?: CSSProperties["background"];
@@ -33,7 +29,6 @@ export interface DockVisualStyleInput extends DockVisualStyleSections {
   scale?: number;
 }
 
-/** Resolved style for each card section. */
 export interface DockVisualStyle extends Record<
   DockStyleSectionName,
   DockVisualStyleSection
@@ -41,7 +36,6 @@ export interface DockVisualStyle extends Record<
   scale?: number;
 }
 
-/** Theme overrides for status cards. */
 export interface DockStatusTheme {
   card?: { className?: string };
   icon?: { className?: string };
@@ -49,7 +43,6 @@ export interface DockStatusTheme {
   description?: { className?: string; opacity?: number };
 }
 
-/** Inputs for computing a stacked card's props. */
 export interface DockItemCardPropsOptions {
   cardScale?: number;
   cardStyle?: DockVisualStyleSection;
@@ -62,7 +55,6 @@ export interface DockItemCardPropsOptions {
   visibleCount?: number;
 }
 
-/** Names of the theme slots the dock styles. */
 export type DockThemeSlot =
   | "stack"
   | "backdrop"
@@ -176,17 +168,14 @@ export type DockThemeSlot =
   | "actionStack"
   | "actionSurface";
 
-/** Class names and inline styles for every dock theme slot. */
 export type DockTheme = ResolvedTheme<DockThemeSlot>;
 
-/** Exit animation target for a card: offset, scale and stack position. */
 export interface DockCardExitInput {
   y: number;
   scale: number | null;
   position: number;
 }
 
-/** Durations of the surface transition phases. */
 export interface DockSurfaceTimings {
   dismissAction: number;
   anticipation: number;
@@ -195,10 +184,8 @@ export interface DockSurfaceTimings {
   restoreHeader: number;
 }
 
-/** Key of a surface transition phase. */
 export type DockSurfacePhaseKey = keyof DockSurfaceTimings | "idle" | "open";
 
-/** Motion settings for one surface phase. */
 export interface DockSurfacePhaseMotion {
   deck: Transition | ((distancePx: number) => Transition) | null;
   transform: Transition | null;
@@ -208,7 +195,6 @@ export interface DockSurfacePhaseMotion {
   headerReturn: Transition | null;
 }
 
-/** Offsets, scales and opacity for stacked cards. */
 export interface DockDeckStacking {
   collapsed: {
     offsetY: number;
@@ -221,7 +207,6 @@ export interface DockDeckStacking {
   visible: { stack: number; extensions: number; status: number };
 }
 
-/** Motion tokens for the dock: transitions, variants and deck settings. */
 export interface DockMotion {
   transitions: {
     stack: Transition;
@@ -257,7 +242,6 @@ export interface DockMotion {
     hud: Variants;
     scrubberTooltip: Variants;
     breadcrumbs: Variants;
-    /** The card's content giving way to the compact row, and back. */
     compact: Variants;
     backdrop: Variants;
     surfaceBody: Variants;
@@ -275,10 +259,6 @@ export interface DockMotion {
   phases: Record<DockSurfacePhaseKey, DockSurfacePhaseMotion>;
   deck: {
     elevation: { rest: string; elevated: string };
-    /**
-     * Offset for a back card while the front card is hovered. `opacity`, when
-     * given, replaces the card's resting opacity so hidden cards can show.
-     */
     peek: (position: number) => {
       lift: number;
       scale: number;
@@ -291,25 +271,8 @@ export interface DockMotion {
     fullscreenOpacity: number;
     origin: string;
     resizeFallback: number;
-    /**
-     * Resting card width in px, used when a card or surface sets none of its
-     * own. Clamped to the viewport like any width. Defaults to 460.
-     */
     width?: number;
-    /**
-     * The card's vertical padding, one side, in px: match the card's CSS.
-     * The card is sized to its content plus this above and below. Defaults
-     * to 10.
-     */
     padding?: number;
-    /**
-     * The CSS custom property the dock height is published as on `<html>`.
-     * `false` publishes none: a variable written on the root restyles every
-     * element on the page each time the dock changes height (twice per
-     * surface open), so an app with a large page can read `dockHeight` from
-     * state (`useDockHeight`) and size only the elements that need it.
-     * Defaults to `--dock-h`.
-     */
     heightVar?: string | false;
   };
   opacity: {
@@ -330,7 +293,6 @@ export interface DockMotion {
     peekStagger: number;
     peekStaggerCap: number;
     staggerExponent?: number;
-    /** Seconds a page change must stay pending before the front card shows its skeleton. */
     pendingSkeleton?: number;
   };
 }

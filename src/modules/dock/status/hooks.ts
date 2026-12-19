@@ -107,10 +107,6 @@ function useDockStatusTimerCleanup(clearAllTimers: () => void) {
   useEffect(() => () => clearAllTimers(), [clearAllTimers]);
 }
 
-/**
- * Status timers and setters. Built once per provider so every function keeps
- * its identity and the subscription effect below runs once.
- */
 function createStatusController(setStatus: StatusSetter) {
   const apiErrorQueueRef: { current: QueuedApiError[] } = { current: [] };
   const batchTimerRef: TimerRef = { current: null };

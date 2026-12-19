@@ -28,9 +28,6 @@ import {
 
 const NO_MODULE_STORE: ExternalStore<unknown> = createStore<unknown>(undefined);
 
-/**
- * Declares a module with full type inference.
- */
 export function defineModule<
   TId extends string,
   TRuntime = never,
@@ -70,8 +67,6 @@ function createModuleHost(
   };
 }
 
-// ---- Host ----
-
 export interface ModuleHostProps {
   boundary?: BoundaryComponent;
   children?: ReactNode;
@@ -79,7 +74,6 @@ export interface ModuleHostProps {
   registryEntries?: readonly AppRegistryEntry[];
 }
 
-/** Renders each module's Backdrop or Overlay inside its own error boundary. */
 function renderModuleSlots(
   modules: readonly AnyCoreModule[],
   slot: "Backdrop" | "Overlay",
@@ -96,10 +90,6 @@ function renderModuleSlots(
   });
 }
 
-/**
- * Installs modules: provides the registry, page controller and each module's
- * provider, backdrop and overlay.
- */
 export function ModuleHost({
   boundary = PassthroughBoundary,
   children,
@@ -137,11 +127,6 @@ export function ModuleHost({
   );
 }
 
-// ---- Hooks ----
-
-/**
- * Returns a module's runtime, or null when it is not installed.
- */
 export function useModule<K extends ModuleId>(
   id: K,
 ): ModuleRuntimeOf<CoreModules[K]> | null {
@@ -166,10 +151,6 @@ export interface ModulePeer<K extends ModuleId> {
   ): T;
 }
 
-/**
- * Defines typed hooks for an optional peer module, falling back to an inert
- * runtime when it is absent.
- */
 export function definePeer<K extends ModuleId>(
   id: K,
   inert: ModuleRuntimeOf<CoreModules[K]>,
@@ -191,10 +172,6 @@ export function definePeer<K extends ModuleId>(
   };
 }
 
-/**
- * Selects state from a module's store, returning the fallback when the module
- * is not installed.
- */
 export function useModuleState<K extends ModuleId, T>(
   id: K,
   selector: (state: ModuleStateOf<K>) => T,
@@ -214,17 +191,11 @@ interface ModuleBoundaryProps {
   name?: string;
 }
 
-/**
- * Wraps children in the error boundary supplied to the module host.
- */
 export function ModuleBoundary({ children, name }: ModuleBoundaryProps) {
   const Boundary = use(ModuleHostContext)?.Boundary ?? PassthroughBoundary;
   return <Boundary name={name}>{children}</Boundary>;
 }
 
-/**
- * True when a module with this id is installed.
- */
 export function useIsModuleInstalled(id: ModuleId): boolean {
   return use(ModuleHostContext)?.byId.has(id) ?? false;
 }

@@ -27,8 +27,6 @@ import type {
 
 function useStableObject<T extends object | null | undefined>(value: T): T {
   const ref = useRef<T>(value);
-  // Compiler exception (docs/architecture-and-rules.md): the ref keeps the
-  // last shallow-equal value; writing it during render is idempotent.
   /* eslint-disable react-hooks/refs */
   if (!shallowEqual(ref.current, value)) {
     ref.current = value;
@@ -37,18 +35,12 @@ function useStableObject<T extends object | null | undefined>(value: T): T {
   /* eslint-enable react-hooks/refs */
 }
 
-/**
- * Extracts a palette from an image and reports whether extraction is still
- * running.
- */
 export function useAmbientColor(
   imageSource: AmbientImageSource,
   options: AmbientExtractOptions | null = null,
 ): { isExtracting: boolean; palette: AmbientPalette | null } {
   const stableOptions = useStableObject(options);
   const offered = useStableObject(options?.initialPalette ?? null);
-  // A palette made for another ground (a server set up differently, an old
-  // cache) is not shown: its page and roles sit at the wrong lightness.
   const ground = resolveAnalysis(stableOptions?.analysis).ground;
   const initialPalette = offered?.ground === ground ? offered : null;
 
@@ -99,7 +91,6 @@ interface ScopedVariablesOptions {
   transition: boolean;
 }
 
-/** Applies a CSS variable map to the target element for as long as it is mounted. */
 function useScopedVariables(
   varMap: Record<string, string>,
   { linger, scope, transition }: ScopedVariablesOptions,
@@ -108,7 +99,6 @@ function useScopedVariables(
     .slots.transition.split(/\s+/)
     .filter(Boolean);
   const transitionKey = transitionClasses.join(" ");
-  // A primitive dep: the effect re-runs only when the variables change.
   const varKey = JSON.stringify(varMap);
 
   useEffect(() => {
@@ -135,10 +125,6 @@ function useScopedVariables(
   }, [linger, scope, transition, transitionKey, varKey]);
 }
 
-/**
- * Extracts a palette and applies it, with any explicit colours, as CSS
- * variables. Returns the extraction state.
- */
 export function useAmbientTheme(
   config: AmbientConfig | string | null = null,
 ): AmbientState {
@@ -162,7 +148,6 @@ export function useAmbientTheme(
   const stableColors = useStableObject(colors);
   const stableCssVars = useStableObject(cssVars);
 
-  // useAmbientColor compares options shallowly, so a fresh object is fine.
   const resolvedOptions: AmbientExtractOptions = {
     ...(stableOptions || {}),
     ...(stableInitialPalette ? { initialPalette: stableInitialPalette } : {}),
@@ -195,10 +180,6 @@ export function useAmbientTheme(
   return { isExtracting, palette: extractedPalette };
 }
 
-/**
- * Reads the shared ambient state and actions; optionally applies a theme from a
- * config or image URL.
- */
 export function useAmbient(
   configOrImage?: AmbientConfig | string | null,
 ): AmbientContextValue {
@@ -210,7 +191,6 @@ export function useAmbient(
   const shared = useStore(store);
   const { isExtracting, palette } = useAmbientTheme(configOrImage ?? null);
 
-  // stable identity: part of the public hook contract
   return useMemo<AmbientContextValue>(
     () =>
       configOrImage

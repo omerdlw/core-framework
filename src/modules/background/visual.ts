@@ -18,9 +18,6 @@ const objectPosition = (value: string): CSSProperties => ({
   objectPosition: value,
 });
 
-/**
- * Maps Tailwind-style `bg-*` tokens to the object-fit/position styles they stand for.
- */
 export const BG_TOKEN_TO_OBJECT_STYLE: Readonly<Record<string, CSSProperties>> =
   Object.freeze({
     "bg-bottom": objectPosition("bottom"),
@@ -39,9 +36,6 @@ export const BG_TOKEN_TO_OBJECT_STYLE: Readonly<Record<string, CSSProperties>> =
     "bg-top": objectPosition("top"),
   });
 
-/**
- * The `object-fit` values accepted for a background video.
- */
 export const OBJECT_FITS = Object.freeze([
   "contain",
   "cover",
@@ -50,25 +44,16 @@ export const OBJECT_FITS = Object.freeze([
   "scale-down",
 ]);
 
-/**
- * Color used for gradients and overlays when none is configured.
- */
 export const DEFAULT_COLOR = "currentColor";
 
 const WIDTH_CLASS = /^(w-|max-w-|min-w-)/;
 
-/** Edge fade, in percent of the width, per unit of gradient strength. */
 const FADE_PERCENT_PER_STRENGTH = 7.5;
 const MIN_FADE_PERCENT = 12;
 const MAX_FADE_PERCENT = 48;
-/** Edge fade used when the video has a custom width but no gradient strength. */
 const WIDTH_FADE_PERCENT = 20;
-/** Overlay opacity per unit of gradient strength. */
 const OPACITY_PER_STRENGTH = 0.22;
 
-/**
- * Splits class names into the object-fit/position styles, the width class and the rest.
- */
 export function resolveVideoClassNames(
   ...inputs: (string | null | undefined)[]
 ): {
@@ -93,9 +78,6 @@ export function resolveVideoClassNames(
   };
 }
 
-/**
- * Fills the video options with their defaults.
- */
 export function resolveVideoOptions(options: VideoOptions = {}) {
   return {
     codec: options.codec || "auto",
@@ -111,9 +93,6 @@ export function resolveVideoOptions(options: VideoOptions = {}) {
   };
 }
 
-/**
- * CSS gradient that fades a color in from the given side.
- */
 export const generateBaseGradient = (
   direction: "left" | "right",
   color: string,
@@ -122,9 +101,6 @@ export const generateBaseGradient = (
   return `linear-gradient(${to}, ${color} 0%, color-mix(in srgb, ${color} 85%, transparent) 15%, color-mix(in srgb, ${color} 50%, transparent) 45%, color-mix(in srgb, ${color} 18%, transparent) 75%, transparent 100%)`;
 };
 
-/**
- * CSS gradient for a video edge that fades a color in from the given side.
- */
 export const generateEdgeGradient = (
   direction: "left" | "right",
   color: string,
@@ -133,9 +109,6 @@ export const generateEdgeGradient = (
   return `linear-gradient(${to}, color-mix(in srgb, ${color} 95%, transparent) 0%, color-mix(in srgb, ${color} 70%, transparent) 25%, color-mix(in srgb, ${color} 35%, transparent) 55%, color-mix(in srgb, ${color} 10%, transparent) 80%, transparent 100%)`;
 };
 
-/**
- * Splits a media style into the plain CSS and the two gradient strengths.
- */
 export function getVisualStyle(currentStyle: BackgroundMediaStyle = {}) {
   const {
     className: _className,
@@ -159,10 +132,6 @@ const fadePercentFor = (strength: number) =>
 const opacityFor = (strength: number) =>
   strength > 0 ? Math.min(1, strength * OPACITY_PER_STRENGTH) : 0;
 
-/**
- * Edge fade widths and overlay opacities from gradient strengths; an explicit
- * `fadeEdges` value overrides the widths.
- */
 export function resolveGradientSettings({
   fadeEdges = null,
   hasWidth = false,
@@ -218,10 +187,6 @@ function formatSmoothstepStop(
   return `color-mix(in srgb, ${color} ${Math.round(strength * 100)}%, transparent) ${position}`;
 }
 
-/**
- * Gradient stops that ease a color in (or out) over the first (or last)
- * `percent` of the width.
- */
 export function generateSmoothstepStops(
   percent: number,
   direction: "in" | "out" = "in",
@@ -250,9 +215,6 @@ export function generateSmoothstepStops(
   );
 }
 
-/**
- * CSS mask image that fades a video's left and right edges to transparent.
- */
 export function getEdgeFadeMask({
   color = DEFAULT_COLOR,
   leftPercent = 0,
@@ -274,7 +236,6 @@ export function getEdgeFadeMask({
   return `linear-gradient(to right, ${leftStops.join(", ")}, ${rightStops.join(", ")})`;
 }
 
-/** Turns a configured width into a CSS length; numbers are pixels. */
 function resolveCssWidth(
   rawWidth: string | number | null | undefined,
 ): string | undefined {
@@ -302,7 +263,6 @@ type FrameInput = Pick<
   theme: Theme;
 };
 
-/** Sizing, fit, edge fade and class names for the video frame. */
 export function resolveVideoFrame({
   baseStyle,
   className,

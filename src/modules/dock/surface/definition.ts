@@ -43,7 +43,6 @@ import {
 import { normalizeSurfaceDefinition } from "./normalize";
 import { EMPTY_SURFACE_STACK } from "./runtime/records";
 
-/** Normalizes any accepted surface input and open options into a definition. */
 export function createSurfaceEntryDefinition(
   input: SurfaceInput | unknown,
   config: OpenSurfaceOptions = {},
@@ -51,10 +50,6 @@ export function createSurfaceEntryDefinition(
   return normalizeSurfaceDefinition(input, config);
 }
 
-/**
- * Creates a callable surface factory from a definition. Calling it with props
- * returns a descriptor ready to open; `open` opens it with a given opener.
- */
 export function createSurfaceFlowBuilder(
   definition: SurfaceBuilderDefinition = {},
 ): SurfaceBuilderFactory {
@@ -97,7 +92,6 @@ export function createSurfaceFlowBuilder(
   return surfaceEntryFactory;
 }
 
-/** Normalizes a one-off surface input (including plain nodes) for opening. */
 export function createInlineSurfaceEntry(
   surface: SurfaceInput | unknown,
 ): NormalizedSurfaceDefinition | null {
@@ -108,11 +102,6 @@ export function createInlineSurfaceEntry(
   );
 }
 
-/**
- * Returns controls for the dock's surfaces. With a definition, returns an
- * `[open, controls]` handle bound to that surface; without, the general
- * open/close API and the current stack.
- */
 export function useSurface(
   surfaceDefinition?: UseSurfaceInput | null,
 ): SurfaceHandle | GeneralSurfaceHandle {
@@ -122,7 +111,6 @@ export function useSurface(
   );
   const surfaceStack = rawSurfaceStack || EMPTY_SURFACE_STACK;
 
-  // stable identity: part of the public hook contract
   const specificSurface = useMemo((): SurfaceHandle | null => {
     if (!surfaceDefinition) return null;
 
@@ -165,7 +153,6 @@ export function useSurface(
     surfaceStack,
   ]);
 
-  // stable identity: part of the public hook contract
   const generalSurface = useMemo(
     (): GeneralSurfaceHandle => ({
       closeAllSurfaces,
@@ -179,10 +166,6 @@ export function useSurface(
   return surfaceDefinition ? specificSurface! : generalSurface;
 }
 
-/**
- * Defines a reusable surface. The returned factory builds descriptors, and
- * its `use()` hook returns the open/close handle for this surface.
- */
 export function defineSurface(
   definition: SurfaceBuilderDefinition = {},
 ): BoundSurfaceFactory {
@@ -194,10 +177,6 @@ export function defineSurface(
   return factory;
 }
 
-/**
- * Defines a multi-step surface. Steps and title may be static or derived
- * from props; `use()` returns the handle bound to this surface.
- */
 export function defineStepSurface(definition: DefineStepSurfaceOptions = {}) {
   const {
     currentStepIndex = 0,
@@ -249,10 +228,6 @@ export function defineStepSurface(definition: DefineStepSurfaceOptions = {}) {
   return stepSurfaceFactory;
 }
 
-/**
- * Step navigation for the topmost surface: current step, position and
- * next, prev, goTo and push controls.
- */
 export function useSurfaceStep() {
   const { closeSurface, goToStep, popStep, pushStep } = useDockActions();
   const surfaceStack =
@@ -267,17 +242,14 @@ export function useSurfaceStep() {
   const isFirst = stepIndex <= 0;
   const isLast = stepsTotal > 0 && stepIndex >= stepsTotal - 1;
 
-  // stable identity: part of the public hook contract
   const next = useCallback(() => {
     if (!isLast) goToStep(stepIndex + 1);
   }, [goToStep, isLast, stepIndex]);
 
-  // stable identity: part of the public hook contract
   const prev = useCallback(() => {
     if (!isFirst) popStep();
   }, [isFirst, popStep]);
 
-  // stable identity: part of the public hook contract
   const goTo = useCallback(
     (idx: number) => {
       goToStep(idx);
@@ -285,7 +257,6 @@ export function useSurfaceStep() {
     [goToStep],
   );
 
-  // stable identity: part of the public hook contract
   const push = useCallback(
     (step: SurfaceStep) => {
       pushStep(step);
@@ -308,7 +279,6 @@ export function useSurfaceStep() {
   };
 }
 
-/** Creates an Error carrying a machine-readable `code`. */
 export function createSurfaceError(
   code: string,
   message: string,
@@ -318,7 +288,6 @@ export function createSurfaceError(
   return error;
 }
 
-/** Validates and normalizes a flow definition, or null when invalid. */
 export function createSurfaceFlowDefinition(
   input: SurfaceFlowDefinitionInput | SurfaceFlowDefinition | null | undefined,
 ): SurfaceFlowDefinition | null {
@@ -337,7 +306,6 @@ export function createSurfaceFlowDefinition(
   };
 }
 
-/** Starts a flow session for a definition with an optional snapshot. */
 export function createSurfaceFlowSession(
   definition: SurfaceFlowDefinition | null,
   { input = null, snapshot }: { input?: unknown; snapshot?: unknown } = {},
@@ -355,7 +323,6 @@ export function createSurfaceFlowSession(
   };
 }
 
-/** Returns the session with a new snapshot, or null without a session. */
 export function updateSurfaceFlowSession(
   session: SurfaceFlowSession | null | undefined,
   snapshot: unknown,

@@ -13,8 +13,6 @@ import type {
 } from "../types/registry";
 import { getSourceRank, hasOwnProperty } from "../utils";
 
-// NUL never appears in sources, instance ids or scopes, so joining on it is
-// unambiguous and avoids JSON.stringify on every register and lookup.
 const SEP = "\u0000";
 
 export type MaybeEntry = RegistryEntryRecords | null | undefined;
@@ -112,7 +110,6 @@ export function resolveRecordPriority(
   return REGISTRY_SOURCE_PRIORITY[source] ?? 0;
 }
 
-/** True for a record built by `buildSourceRecord`: usable without copying. */
 function isNormalizedRecord(value: unknown): value is SourceRecord {
   if (!isObject(value)) return false;
   const record = value as Partial<SourceRecord>;
@@ -133,8 +130,6 @@ export function toSourceRecord(
   source: string = DEFAULT_SOURCE,
 ): SourceRecord | null {
   if (rawValue === undefined) return null;
-  // The registry only stores records it built itself; reading them is the
-  // hot path and must not allocate.
   if (isNormalizedRecord(rawValue)) return rawValue;
   const rawRecord = rawValue as Record<string, unknown>;
 
@@ -250,7 +245,6 @@ export interface KeyedRecord {
   record: SourceRecord;
 }
 
-/** Records an unregister targets: one exact record, or every match. */
 export function findRecordsToRemove(
   entry: RegistryEntryRecords,
   source: string,

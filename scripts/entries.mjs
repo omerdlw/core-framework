@@ -1,7 +1,3 @@
-// The single source of truth for the package's public entry points.
-// tsup, package.json#exports, the "use client" banner pass, declaration
-// shims and the test loader are all derived from this list.
-
 const foundation = (name) => ({
   subpath: `./${name}`,
   source: `src/foundation/${name}/index.ts`,
@@ -19,7 +15,6 @@ const client = (subpath, source, out) => ({
 const moduleEntry = (name) =>
   client(`./${name}`, `src/modules/${name}/index.ts`, `${name}/index`);
 
-/** @type {ReadonlyArray<{ subpath: string; source: string; out: string; client: boolean }>} */
 export const ENTRIES = [
   client(".", "src/index.ts", "index"),
   foundation("result"),
@@ -56,7 +51,6 @@ export const ENTRIES = [
   moduleEntry("notification"),
 ];
 
-/** The `exports` map `package.json` must carry for ENTRIES. */
 export function buildExports() {
   return Object.fromEntries(
     ENTRIES.map((entry) => [

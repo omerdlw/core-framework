@@ -23,34 +23,22 @@ import {
   type ToastOptionsInput,
 } from "./types";
 
-/**
- * React context holding the notification store and actions.
- */
 export const NotificationContext =
   getOrCreateGlobalContext<NotificationContextValue | null>(
     "NotificationContext",
     null,
   );
 
-/**
- * Store with an empty state; used outside a NotificationProvider.
- */
 export const NOOP_NOTIFICATION_STORE = createStore<NotificationState>(
   INITIAL_NOTIFICATION_STATE,
 );
 
 let notificationIdCounter = 0;
-// A function, not `++notificationIdCounter` inline: the compiler cannot lower an
-// update of a module variable inside a hook.
 function nextNotificationId() {
   notificationIdCounter += 1;
   return notificationIdCounter;
 }
 
-/**
- * Provides notification state and actions. Showing a notification replaces the
- * current one and dismisses it after its duration.
- */
 export function NotificationProvider({ children }: NotificationProviderProps) {
   const [store] = useState(() =>
     createStore<NotificationState>(INITIAL_NOTIFICATION_STATE, {
@@ -61,7 +49,6 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
     new Map(),
   );
 
-  // stable identity: part of the notification actions consumers hold by reference
   const clearTimers = useCallback(() => {
     timersRef.current.forEach(clearTimeout);
     timersRef.current.clear();
@@ -69,7 +56,6 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
 
   useEffect(() => clearTimers, [clearTimers]);
 
-  // stable identity: part of the notification actions consumers hold by reference
   const dismissNotification = useCallback(
     (id: string) => {
       clearTimeout(timersRef.current.get(id));
@@ -85,7 +71,6 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
     [store],
   );
 
-  // stable identity: part of the notification actions consumers hold by reference
   const dismissAllNotifications = useCallback(() => {
     clearTimers();
     store.publish((prev) =>
@@ -95,7 +80,6 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
     );
   }, [clearTimers, store]);
 
-  // stable identity: part of the notification actions consumers hold by reference
   const showNotification = useCallback(
     (
       messageOrData: ReactNode | NotificationData,
@@ -127,7 +111,6 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
     [clearTimers, dismissNotification, store],
   );
 
-  // stable identity: part of the public hook contract (useNotificationActions)
   const actions = useMemo<NotificationActions>(
     () => ({
       dismissAllNotifications,
@@ -137,7 +120,6 @@ export function NotificationProvider({ children }: NotificationProviderProps) {
     [dismissAllNotifications, dismissNotification, showNotification],
   );
 
-  // stable identity: consumers subscribe by reference
   const value = useMemo<NotificationContextValue>(
     () => ({ actions, store }),
     [actions, store],

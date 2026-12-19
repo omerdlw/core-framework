@@ -7,16 +7,12 @@ import {
 } from "./constants";
 import type { RegistryMetadata } from "./types/registry";
 
-/** The trimmed string, or null for empty strings and non-strings. */
 const trimmedString = (value: unknown): string | null =>
   typeof value === "string" ? value.trim() || null : null;
 
 const sourceOf = (options: Record<string, unknown>): string =>
   typeof options.source === "string" ? options.source : DEFAULT_SOURCE;
 
-/**
- * Safe own-property check that works on objects without a prototype.
- */
 export function hasOwnProperty(target: object, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(target, key);
 }

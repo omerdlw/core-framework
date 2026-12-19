@@ -42,7 +42,6 @@ function resolveIconAriaLabel(
   return isPlaying ? "Pause" : "Play";
 }
 
-/** Header row of a dock card: icon, title, description and the command bar. */
 export function DockCardHeader({
   item: propItem,
   link,
@@ -202,7 +201,6 @@ function useDockCardHeaderModel({
   return { item, hasBanner, headerKey };
 }
 
-/** Primary title text in a dock card, with an optional enter/exit animation. */
 export function DockTitle({ text, style, animated = true }: DockTitleProps) {
   const dockMotion = useDockMotion();
   const theme = useDockTheme();
@@ -243,7 +241,6 @@ export function DockTitle({ text, style, animated = true }: DockTitleProps) {
   );
 }
 
-/** Secondary line of text in a dock card, with an optional enter/exit animation. */
 export function DockDescription({
   text,
   style,
@@ -255,7 +252,6 @@ export function DockDescription({
   if (text == null || text === "") return null;
 
   const { className, inlineStyle } = splitStyle(style);
-  // A missing opacity falls back to the motion default below.
   const { opacity, ...restStyle } = inlineStyle;
   const isMultiline = Number(maxLines) > 1;
   const targetOpacity =

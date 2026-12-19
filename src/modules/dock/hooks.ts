@@ -34,16 +34,10 @@ function selectDockConfigState(state: DockState) {
   };
 }
 
-/**
- * Registers a dock config (or just a title) for the page and returns the
- * dock state and actions, with safe no-ops outside a provider.
- */
 export function useDockConfig(
   configOrTitle?: string | Record<string, unknown> | null,
   options?: Record<string, unknown>,
 ) {
-  // The registry compares the config by content, so a new `{ title }` per
-  // render is not a change.
   const normalizedConfig =
     typeof configOrTitle === "string"
       ? { title: configOrTitle }
@@ -59,7 +53,6 @@ export function useDockConfig(
     shallowEqual,
   );
 
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       activeItem: state.activeItem,
@@ -79,7 +72,6 @@ export function useDockConfig(
   );
 }
 
-/** Registers a page-level dock config for the lifetime of the calling component. */
 export function useDockRegistration(
   config: DockPageConfig | null | undefined,
   options?: RegistryMetadata & { enabled?: boolean; [key: string]: unknown },
@@ -87,7 +79,6 @@ export function useDockRegistration(
   useModuleRegistration("dock", config, options);
 }
 
-/** Current dock height and width, and whether a surface is open. */
 export function useDockDimensions() {
   const { dockHeight } = useDockHeight();
   const activeItem = useDockSelector((state) => state.activeItem);
@@ -98,7 +89,6 @@ export function useDockDimensions() {
   };
 }
 
-/** Reads and consumes surface return hand-offs recorded for the current page. */
 export function useSurfaceReturn() {
   const pathname = usePathname();
   const { continuity } = useDockActions();
@@ -106,7 +96,6 @@ export function useSurfaceReturn() {
     (state) => state.dockReturnHandoffs,
   );
 
-  // stable identity: part of the public hook contract
   return useMemo(() => {
     const entries = (dockReturnHandoffs || []).filter((handoff) =>
       isSamePath(handoff.path, pathname),
@@ -120,7 +109,6 @@ export function useSurfaceReturn() {
   }, [continuity, dockReturnHandoffs, pathname]);
 }
 
-/** Registers a banner image for the current page's dock card. */
 export function useDockBanner(
   banner: DockBannerInput | null | undefined,
   options?: {
@@ -138,8 +126,6 @@ export function useDockBanner(
   const repeat = options?.repeat;
   const targetPath = options?.path;
 
-  // The registry compares the config by content, so a new object per render
-  // is not a change.
   const config = buildBannerRegistration(banner, {
     opacity,
     path: targetPath,

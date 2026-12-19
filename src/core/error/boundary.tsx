@@ -55,10 +55,6 @@ function DefaultErrorFallback({
   );
 }
 
-/**
- * Base React error boundary: catches render errors, reports them, and renders a
- * fallback until reset.
- */
 export class ErrorBoundaryCore extends React.Component<
   ErrorBoundaryCoreProps,
   ErrorBoundaryCoreState
@@ -155,9 +151,6 @@ export class ErrorBoundaryCore extends React.Component<
   }
 }
 
-/**
- * Application-wide error boundary that resets when the route changes.
- */
 export function GlobalError({ children, fallback, onReset }: GlobalErrorProps) {
   const pathname = usePathname();
 
@@ -175,9 +168,6 @@ export function GlobalError({ children, fallback, onReset }: GlobalErrorProps) {
   );
 }
 
-/**
- * Error boundary scoped to a single module, labelled with its name.
- */
 export function ModuleError({
   children,
   fallback,
@@ -198,9 +188,6 @@ export function ModuleError({
   );
 }
 
-/**
- * Inline error boundary for a single component or section.
- */
 export function ComponentError({
   children,
   fallback,

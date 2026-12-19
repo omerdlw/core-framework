@@ -66,9 +66,6 @@ export function useDockModel() {
   const isNotificationVisible = useDockNotificationVisible();
   const dockRef = useRef<HTMLDivElement>(null);
   const { portalTarget, stackWidth } = useDockViewport(activeItem);
-  // Compiled: the compiler keeps this and handleOutsideDismiss stable while
-  // their inputs are. The effects below clear hover state inline instead of
-  // depending on it.
   const clearHoverState = () => {
     setIsStackHovered(false);
     setIsHovered(false);
@@ -93,14 +90,9 @@ export function useDockModel() {
   const isExtensionsVisible = useIsSurfaceExtensionsVisible(activeItem);
   const isNotFound = Boolean(isNotFoundItem(activeItem));
   const isStatusActive = Boolean(activeItem?.isStatus || isNotFound);
-  // A surface opened from the compact layout grows out of it and folds back
-  // into it: while the surface is not drawn (its action dismissing, its body
-  // collapsing, its header returning) the card keeps the compact row.
   const isSurfaceFacingPage = Boolean(
     activeItem?.isSurface && !isSurfaceLayerShown(activeItem),
   );
-  // A status (signed out, offline…) keeps the compact row and shows there as
-  // a one-line message; the not-found page keeps its full card.
   const isCompactStatus = Boolean(activeItem?.isStatus && !isNotFound);
   const isCompactActive =
     compact &&
@@ -131,7 +123,6 @@ export function useDockModel() {
     useDockHeightController({
       contentKey,
       heightVar: dockMotion.deck.heightVar,
-      // The compact row and an open surface are as tall as their content.
       fitContent: isCompactActive || isSurfaceLayerShown(activeItem),
       isHud: isHudActive,
       padding: dockMotion.deck.padding,

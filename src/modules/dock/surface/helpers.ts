@@ -48,7 +48,6 @@ function nextExtensionId() {
   return `ext-${++generatedExtensionId}`;
 }
 
-/** Normalizes an element or extension descriptor, or null when unusable. */
 export function normalizeSurfaceExtension(
   input: unknown,
 ): NormalizedSurfaceExtension | null {
@@ -140,18 +139,12 @@ export function resolveSurfaceFlowReturnHandshake(
   return createSurfaceReturnHandshake({ ...baseHandshake, ...inputHandshake });
 }
 
-/** What the dock should hand back to a page once a surface flow settles. */
 export interface SurfaceFlowReturn {
   data: unknown;
   handshake: SurfaceReturnHandshake;
   status: "completed" | "cancelled";
 }
 
-/**
- * Decides whether a settled surface flow returns to its page; null when it
- * has no return target, the dock itself cancelled it, or it was cancelled
- * without asking to return.
- */
 export function resolveSurfaceFlowReturn(
   flow: SurfaceFlowSession | null | undefined,
   rawResult: SurfaceResult,

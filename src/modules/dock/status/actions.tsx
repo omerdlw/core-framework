@@ -38,7 +38,6 @@ function ActionButton({ children, onPress }: ActionButtonProps) {
   );
 }
 
-/** Retry and refresh buttons for an error status card. */
 export function ErrorActions({
   onRetry,
   onRefresh,
@@ -78,7 +77,6 @@ export function ErrorActions({
   );
 }
 
-/** Cancel and confirm buttons for a navigation-guard status card. */
 export function GuardActions({
   onCancel,
   onConfirm,
@@ -118,7 +116,6 @@ export function GuardActions({
   );
 }
 
-/** Go-back and home buttons for a not-found status card. */
 export function NotFoundActions({ className = "" }: { className?: string }) {
   const dockMotion = useDockMotion();
   const theme = useDockTheme();

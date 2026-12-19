@@ -23,9 +23,6 @@ import {
   NOOP_NAVIGATION_STORE,
 } from "./context";
 
-/**
- * Returns the navigation actions.
- */
 export function useNavigation(): NavigationActions {
   return useRequiredContext(
     NavigationContext,
@@ -34,17 +31,10 @@ export function useNavigation(): NavigationActions {
   ).actions;
 }
 
-/**
- * Like useNavigation, but returns inert actions outside a NavigationProvider.
- */
 export function useOptionalNavigation(): NavigationActions {
   return use(NavigationContext)?.actions ?? INERT_NAVIGATION_ACTIONS;
 }
 
-/**
- * Subscribes to the navigation state. Accepts a selector; works outside a
- * provider with an idle state.
- */
 export function useNavigationState(): NavigationState;
 export function useNavigationState<T>(
   selector: (state: NavigationState) => T,
@@ -58,10 +48,6 @@ export function useNavigationState<T = NavigationState>(
   return useStore(store, selector as (state: NavigationState) => T, isEqual);
 }
 
-/**
- * Registers a hold that can delay or block navigation while the component is
- * mounted.
- */
 export function useNavigationHold(
   hold: NavigationHold | false | null | undefined,
   { history = true }: NavigationHoldOptions = {},
@@ -77,10 +63,6 @@ export function useNavigationHold(
   }, [enabled, history, navigation]);
 }
 
-/**
- * Attaches a value to every navigation trip under a key while the component is
- * mounted.
- */
 export function useNavigationPayload<K extends NavigationPayloadKey>(
   key: K,
   value: NavigationPayloadValue<K>,
@@ -95,9 +77,6 @@ export function useNavigationPayload<K extends NavigationPayloadKey>(
   );
 }
 
-/**
- * Calls a listener when the user shows intent to navigate to a route.
- */
 export function useNavigationIntent(listener: NavigationIntentListener): void {
   const navigation = useOptionalNavigation();
   const handleIntent = useEffectEvent(
@@ -112,9 +91,6 @@ export function useNavigationIntent(listener: NavigationIntentListener): void {
   );
 }
 
-/**
- * The active trip that is leaving the current page, or null.
- */
 export function useDeparture(): NavigationTrip | null {
   const pathname = usePathname();
   const active = useNavigationState((state) => state.active);
@@ -123,9 +99,6 @@ export function useDeparture(): NavigationTrip | null {
     : null;
 }
 
-/**
- * The trip that just arrived at a page (default: the current one), or null.
- */
 export function useArrival(pathname?: string): NavigationTrip | null {
   const routePathname = usePathname();
   const target = pathname ?? routePathname;

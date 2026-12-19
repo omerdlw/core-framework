@@ -1,8 +1,5 @@
 import { report } from "./report";
 
-/**
- * A minimal store compatible with `useSyncExternalStore`.
- */
 export interface ExternalStore<TState = unknown> {
   readonly getSnapshot: () => TState;
   readonly publish: (
@@ -50,9 +47,6 @@ function freezeStoreSnapshot<TState>(state: TState): TState {
   return state;
 }
 
-/**
- * Options for `createStore`.
- */
 export interface CreateStoreOptions<TState = unknown> {
   equal?: (a: TState, b: TState) => boolean;
   freezeSnapshots?: boolean;
@@ -70,13 +64,6 @@ function notifyListeners(listeners: ReadonlySet<() => void>): void {
   }
 }
 
-/**
- * Creates an external store. The initial state may be a function, called on
- * the first read. Snapshots are deep-frozen outside production unless
- * `freezeSnapshots` is false. `server` is the snapshot used while rendering on
- * the server; `watch` runs while the store has subscribers and returns its
- * cleanup.
- */
 export function createStore<TState = Record<string, unknown>>(
   initialState: TState | (() => TState),
   options: CreateStoreOptions<TState> = {},

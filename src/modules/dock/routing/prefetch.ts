@@ -21,8 +21,6 @@ export function useRoutePrefetch(
 ) {
   const routeStatesRef = useRef(new Map<string, RoutePrefetchState>());
 
-  // Compiled: the compiler keeps both functions and the returned object
-  // stable while router, navigator and intentDelayMs are.
   const cancelRoutePrefetch = (href: string) => {
     const routeState = routeStatesRef.current.get(href);
     if (routeState?.timeoutId == null) return false;

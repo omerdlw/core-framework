@@ -36,7 +36,6 @@ export function applyControlRadius(
   return [stripped, radiusClass].filter(Boolean).join(" ");
 }
 
-/** Button styled for the surface header controls, matching their shared corner radius. */
 export function DockSurfaceHeaderButton({
   children,
   className = "",

@@ -14,16 +14,10 @@ import {
   type ResolvedControlsPairs,
 } from "./types";
 
-/**
- * Whether a value is a valid control side.
- */
 export function isControlSide(value: unknown): value is ControlSide {
   return CONTROL_SIDE_NAMES.includes(value as ControlSide);
 }
 
-/**
- * Whether content is something other than undefined, null or false.
- */
 export function hasContent(content: unknown): boolean {
   return content !== undefined && content !== null && content !== false;
 }
@@ -40,10 +34,6 @@ function isRenderable(value: unknown): boolean {
   return Array.isArray(value) && value.every(isRenderable);
 }
 
-/**
- * Checks that a registered control has an id, side, order and renderable
- * content.
- */
 export function validateControlEntry(entry: unknown): ValidationResult {
   if (!isPlainObject(entry)) {
     return { issues: ["control must be a plain object"], valid: false };
@@ -64,10 +54,6 @@ export function validateControlEntry(entry: unknown): ValidationResult {
   return { issues, valid: issues.length === 0 };
 }
 
-/**
- * Turns a slot into a node, rendering component and function slots with the
- * given props.
- */
 export function resolveSlot(
   slot: ControlSlot | undefined,
   props: Record<string, unknown>,
@@ -78,10 +64,6 @@ export function resolveSlot(
   return slot;
 }
 
-/**
- * Converts a page `controls` setting into a list of entries, or null when it is
- * empty.
- */
 export function normalizePageControls(
   controls: ControlsPageConfig | null | undefined,
 ): PageControlEntry[] | null {
@@ -111,7 +93,6 @@ interface PairRow {
   right?: ControlsPairItem;
 }
 
-/** Groups a path's controls into rows by order; the lowest id wins a side. */
 function groupControlRows(
   entries: Record<string, ControlEntry> | ControlEntry[] | null | undefined,
   pathname: string,
@@ -139,10 +120,6 @@ function groupControlRows(
   return rows;
 }
 
-/**
- * Pairs a path's left and right controls by order. Rows missing either side
- * are dropped.
- */
 export function resolveControlsPairs(
   entries: Record<string, ControlEntry> | ControlEntry[] | null | undefined,
   pathname: string,

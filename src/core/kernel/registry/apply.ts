@@ -33,8 +33,6 @@ function runRegistrationBatch(
     : executor(context);
 }
 
-// ---- Cleanup timers ----
-
 function createEntryCleanupKey(
   type: string,
   key: string,
@@ -87,14 +85,11 @@ function scheduleCleanup(
   scope.set(cleanupKey, lifecycle);
 }
 
-// ---- Collecting registrations ----
-
 type ModuleRegistration = RegistrationEntry & {
   cleanupKey: string;
   type: string;
 };
 
-/** Item-level `registry` metadata, merged over the page-level metadata. */
 function resolveItemMetadata(
   item: unknown,
   pageMetadata: RegistryMetadata,
@@ -104,7 +99,6 @@ function resolveItemMetadata(
   return { ...pageMetadata, ...itemMetadata };
 }
 
-/** The item without its `registry` metadata key, as the module sees it. */
 function stripRegistryKey(item: unknown): unknown {
   if (!isObject(item)) return item;
   return Object.fromEntries(
@@ -196,16 +190,10 @@ function collectRegistrations(
   });
 }
 
-// ---- Apply and teardown ----
-
 function hasCleanupDelay(delayMs: number | null): delayMs is number {
   return typeof delayMs === "number" && delayMs > 0;
 }
 
-/**
- * Builds the teardown for applied registrations: delayed ones are scheduled,
- * the rest are unregistered together in one batch.
- */
 function createTeardown(
   registrations: ModuleRegistration[],
   context: RegistryApplyContext,
@@ -246,10 +234,6 @@ function createTeardown(
   };
 }
 
-/**
- * Registers a page config's module slices into the registry and returns a
- * function that tears them down according to each entry's lifecycle.
- */
 export function applyRegistryConfig(
   config: PageConfig | null | undefined,
   context: RegistryApplyContext,

@@ -23,7 +23,6 @@ const DockBreadcrumbsCard = lazy(() =>
   })),
 );
 
-/** Renders the dock: card stack, backdrop, breadcrumbs and surface controls, in a portal. */
 export function Dock(): ReactPortal | null {
   const dockMotion = useDockMotion();
   const {
@@ -57,7 +56,6 @@ export function Dock(): ReactPortal | null {
     isSurfaceActive: isStackSurfaceActive(activeItem),
     surfacePhase: stackSurfacePhase,
   });
-  // The deck's size follows its mark on one spring (use-size.ts).
   const {
     width: targetWidth,
     height: targetHeight,

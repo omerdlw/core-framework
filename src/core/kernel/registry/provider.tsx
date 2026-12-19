@@ -36,8 +36,6 @@ interface KeyedSubscription {
   subscribe: (listener: () => void) => () => void;
 }
 
-// One subscribe/getSnapshot pair per registry and id, so useSyncExternalStore
-// gets stable functions without hand-written memos.
 const keyedSubscriptions = new WeakMap<
   RegistrySubscription,
   Map<string, KeyedSubscription>
@@ -81,10 +79,6 @@ interface RegistryProviderProps {
   initialEntries?: InitialRegistryEntries;
 }
 
-/**
- * Provides a registry store, optionally seeded with initial entries, to its
- * subtree.
- */
 export function RegistryProvider({
   children,
   definitions,
@@ -115,9 +109,6 @@ function useRegistrySubscription(): RegistryContextValue["subscription"] {
   ).subscription;
 }
 
-/**
- * Subscribes to the resolved value of one registry key.
- */
 export function useRegistryValue<
   K extends string = string,
   T = RegistryValueOf<K>,
@@ -136,9 +127,6 @@ export function useRegistryValue<
     T | undefined;
 }
 
-/**
- * Subscribes to all resolved entries of a registry type.
- */
 export function useRegistryEntries<
   K extends string = string,
   T = RegistryValueOf<K>,

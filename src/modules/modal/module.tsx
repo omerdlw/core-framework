@@ -45,7 +45,6 @@ const IDLE_STORE = createStore<ModalState>(INITIAL_MODAL_STATE, {
 
 const IDLE_PRELOAD_FALLBACK_MS = 2000;
 
-/** Warms the overlay chunk once the page is idle, off the hydration path. */
 function preloadWhenIdle(): () => void {
   const preload = () => void loadOverlay();
   if (typeof window.requestIdleCallback === "function") {
@@ -58,12 +57,6 @@ function preloadWhenIdle(): () => void {
 
 const hasOpenModal = (state: ModalState) => state.isOpen;
 
-/**
- * Mounts the modal overlay the first time a modal opens and keeps it mounted
- * afterwards (exit animations need it). Until then no overlay code runs: no
- * viewport listeners, registry subscription or portal, and its chunk loads
- * on idle instead of during hydration.
- */
 function ModalOverlay() {
   const modal = use(ModalContext);
   const isOpen = useStore(modal?.store ?? IDLE_STORE, hasOpenModal);
@@ -94,7 +87,6 @@ function useModalPage(
     sliceRef.current = slice;
   }, [slice]);
 
-  // stable identity: part of the public hook contract
   return useMemo(
     () => ({
       ...actions,
@@ -111,10 +103,6 @@ function useModalPage(
   );
 }
 
-/**
- * The modal module definition: install it on the framework to render a modal stack
- * and let pages register modals through `page.modal`.
- */
 export const modalModule = defineModule({
   id: "modal",
   context: ModalContext,
@@ -143,9 +131,6 @@ declare module "@omerdlw/base-framework/kernel" {
   }
 }
 
-/**
- * Defines a reusable modal. Its `use` hook returns the `[open, controls]` binding.
- */
 export function defineModal(
   definition: DefineModalOptions = {},
 ): ModalDefinition {

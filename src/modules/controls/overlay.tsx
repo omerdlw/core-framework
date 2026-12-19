@@ -13,9 +13,6 @@ import { resolveControlsPairs } from "./entries";
 import { useControlsLayout } from "./hooks";
 import { type ControlEntry, type ControlsSideProps } from "./types";
 
-/**
- * Portal target, layout, resolved controls and theme for Controls.
- */
 function useControlsModel() {
   const portalTarget = usePortalTarget();
   const layout = useControlsLayout();
@@ -28,9 +25,6 @@ function useControlsModel() {
   return { portalTarget, layout, left, right, theme };
 }
 
-/**
- * One rail of controls beside the dock.
- */
 export function ControlsSide({
   controls,
   geometry,
@@ -77,10 +71,6 @@ export function ControlsSide({
   );
 }
 
-/**
- * Overlay that renders the page's controls in a portal on both sides of the
- * dock.
- */
 export function Controls() {
   const { portalTarget, layout, left, right, theme } = useControlsModel();
   if (!portalTarget || !layout || layout.isHidden || left.length === 0) {

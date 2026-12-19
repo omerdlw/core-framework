@@ -23,7 +23,6 @@ import {
 } from "./records";
 import { syncSurfaceFlowUrlState } from "./url";
 
-/** Builds the surface flow actions on top of `openSurface` and `closeSurface`. */
 export function createSurfaceFlows({
   closeSurface,
   openSurface,

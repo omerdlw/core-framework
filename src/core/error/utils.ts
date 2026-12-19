@@ -29,21 +29,12 @@ interface ReportOptions {
   tags?: Record<string, string>;
 }
 
-/**
- * Current location pathname, or null outside a browser.
- */
 export const getRuntimePath = (): string | null =>
   isBrowser ? window.location.pathname : null;
 
-/**
- * Current user agent string, or null outside a browser.
- */
 export const getUserAgent = (): string | null =>
   HAS_NAVIGATOR ? navigator.userAgent : null;
 
-/**
- * Builds the context metadata attached to an error caught by a boundary.
- */
 export function createErrorContext({
   errorInfo,
   name,
@@ -61,17 +52,11 @@ export function createErrorContext({
   };
 }
 
-/**
- * Coerces a value to a sample rate between 0 and 1; invalid input becomes 1.
- */
 export function normalizeSampleRate(value: unknown): number {
   const sampleRate = Number(value);
   return Number.isFinite(sampleRate) ? Math.min(1, Math.max(0, sampleRate)) : 1;
 }
 
-/**
- * Coerces a value to a non-negative de-duplication window in milliseconds.
- */
 export function normalizeDedupeWindow(value: unknown): number {
   const dedupeWindow = Number(value);
   return Number.isFinite(dedupeWindow)
@@ -79,9 +64,6 @@ export function normalizeDedupeWindow(value: unknown): number {
     : DEFAULT_DEDUPE_WINDOW;
 }
 
-/**
- * Captures route, URL, user agent, platform, language and online state.
- */
 export function getBrowserEnvironment(
   route?: string | null,
 ): BrowserEnvironment {
@@ -95,9 +77,6 @@ export function getBrowserEnvironment(
   };
 }
 
-/**
- * Builds a stable key for an error, used to de-duplicate repeated reports.
- */
 export function fingerprint(
   error: unknown,
   context: Partial<ErrorContextData> = {},
@@ -107,7 +86,6 @@ export function fingerprint(
       ? context.componentStack.split("\n").find(Boolean) || ""
       : "";
 
-  // Thrown values are untyped; read message/name defensively.
   const errObj = error as { message?: string; name?: string } | null;
   // eslint-disable-next-line @typescript-eslint/no-base-to-string -- error is unknown; a thrown plain object becomes "[object Object]"
   const errorMessage = (errObj?.message || String(error || "")).slice(
@@ -122,14 +100,10 @@ export function fingerprint(
     .join(FINGERPRINT_SEPARATOR);
 }
 
-/**
- * Normalizes any thrown value into an ErrorReport.
- */
 export function createReport(
   error: unknown,
   { context = {}, tags = {} }: ReportOptions = {},
 ): ErrorReport {
-  // Thrown values are untyped; read message/name/stack defensively.
   const errObj = error as {
     message?: string;
     name?: string;
@@ -150,9 +124,6 @@ export function createReport(
   };
 }
 
-/**
- * Extracts a trimmed message from any thrown value; empty when there is none.
- */
 export function getErrorMessage(error: unknown): string {
   if (!error) return "";
   if (typeof error === "string") return error.trim();
@@ -163,10 +134,6 @@ export function getErrorMessage(error: unknown): string {
   return String(errObj?.message || errObj?.toString?.() || error).trim();
 }
 
-/**
- * True for errors that should not be reported, such as not-found and network
- * noise.
- */
 export function shouldIgnoreError(error: unknown): boolean {
   if (!error) return true;
 

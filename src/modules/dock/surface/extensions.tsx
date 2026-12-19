@@ -26,7 +26,6 @@ const DockMediaControls = lazy(() =>
   import("../media/controls").then((m) => ({ default: m.DockMediaControls })),
 );
 
-// Stable subscribe for when no store is mounted.
 const NOOP_SUBSCRIBE = () => () => {};
 
 function useDockSurfaceExtension({
@@ -94,7 +93,6 @@ export function useIsSurfaceExtensionsVisible(
     phase === DOCK_SURFACE_PHASE.EXPANDING_BODY ||
     phase === DOCK_SURFACE_PHASE.OPEN;
 
-  // store.subscribe is a stable class-field arrow.
   const subscribe = store?.subscribe ?? NOOP_SUBSCRIBE;
   const getSnapshot = () =>
     store ? store.getExtensionsForSurface(surfaceId).length : 0;
@@ -108,13 +106,11 @@ export function useIsSurfaceExtensionsVisible(
   );
 }
 
-/** Declares the action a surface contributes to its dock card. */
 export function DockSurfaceAction({ children }: { children: ReactNode }) {
   useSurfaceAction(children);
   return null;
 }
 
-/** Marks content as an extension shown in the surface's extensions bar. */
 export function DockSurfaceExtension(props: {
   align?: string;
   children?: ReactNode;

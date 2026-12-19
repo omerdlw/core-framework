@@ -10,7 +10,6 @@ const NOT_FOUND_TYPE = "NOT_FOUND";
 
 const NO_PREFIX_LENGTH = -1;
 
-/** True for the dock item that represents the not-found page. */
 export function isNotFoundItem(item: DockItem | null | undefined): boolean {
   return (
     item?.isNotFound ||
@@ -111,11 +110,6 @@ function resolvePrefixMatch(
   };
 }
 
-/**
- * Finds the dock item for a pathname: selected data source, exact match,
- * then the longest path prefix. `isFallback` marks a match that is only the
- * root or first item.
- */
 export function resolveBaseActiveItemMatch({
   rawItems,
   dockItems,

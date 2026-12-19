@@ -21,10 +21,6 @@ function warnMissingModule(id: string): void {
   );
 }
 
-/**
- * Registers a value for an installed module for as long as the component is
- * mounted. Outside production it warns once when the module is not installed.
- */
 export function useModuleRegistration(
   id: ModuleId,
   value: unknown,

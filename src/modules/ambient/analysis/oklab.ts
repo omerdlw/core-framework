@@ -4,15 +4,11 @@ export type Lab = [l: number, a: number, b: number];
 export type Rgb = [r: number, g: number, b: number];
 
 const DEG = Math.PI / 180;
-/** Tolerance when testing whether a linear sRGB channel is inside the gamut. */
 const GAMUT_EPSILON = 1e-5;
-/** Upper bound for the chroma search, above any sRGB colour's chroma. */
 const CHROMA_SEARCH_LIMIT = 0.4;
 const CHROMA_SEARCH_STEPS = 18;
-/** Chroma below which a colour is treated as achromatic. */
 const ACHROMATIC_CHROMA = 1e-6;
 const DISPLAY_ACHROMATIC_CHROMA = 0.0005;
-/** Share of the gamut's chroma that tones may use, keeping them off the edge. */
 export const GAMUT_HEADROOM = 0.96;
 const DEFAULT_TONE_CHROMA_CAP = 0.3;
 const DEFAULT_MIN_CONTRAST = 4.5;
@@ -28,12 +24,10 @@ for (let i = 0; i < 256; i++) {
   LINEAR_LUT[i] = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
 }
 
-/** Restricts a value to the range from min to max. */
 export function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
-/** Smooth 0-to-1 ramp between two edges. */
 export function smoothstep(
   edge0: number,
   edge1: number,
@@ -43,9 +37,6 @@ export function smoothstep(
   return t * t * (3 - 2 * t);
 }
 
-/**
- * Converts 8-bit sRGB channels to Oklab [L, a, b].
- */
 export function srgbToOklab(r: number, g: number, b: number): Lab {
   const lr = LINEAR_LUT[r & 255];
   const lg = LINEAR_LUT[g & 255];
@@ -90,9 +81,6 @@ export function labToLch([l, a, b]: Lab): OklchColor {
 const inGamut = (rgb: Rgb) =>
   rgb.every((v) => v >= -GAMUT_EPSILON && v <= 1 + GAMUT_EPSILON);
 
-/**
- * Largest chroma that stays inside the sRGB gamut for a lightness and hue.
- */
 export function maxChroma(l: number, h: number): number {
   if (l <= 0 || l >= 1) return 0;
   let low = 0;
@@ -115,9 +103,6 @@ function luminance({ c, h, l }: OklchColor): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/**
- * WCAG contrast ratio between two colours, from 1 to 21.
- */
 export function contrastRatio(a: OklchColor, b: OklchColor): number {
   const la = luminance(a);
   const lb = luminance(b);
@@ -129,18 +114,11 @@ const round = (value: number, digits: number) => {
   return Math.round(value * factor) / factor;
 };
 
-/**
- * Formats a colour as a CSS `oklch()` string.
- */
 export function formatOklch({ c, h, l }: OklchColor): string {
   const chroma = c < DISPLAY_ACHROMATIC_CHROMA ? 0 : c;
   return `oklch(${round(clamp(l, 0, 1), 3).toFixed(3)} ${round(chroma, 3).toFixed(3)} ${round(chroma === 0 ? 0 : h, 1).toFixed(1)})`;
 }
 
-/**
- * Builds a colour at a hue and lightness whose chroma is a fraction of the
- * gamut's room, capped at `cap`.
- */
 export function toneOf(
   h: number,
   l: number,
@@ -151,10 +129,6 @@ export function toneOf(
   return { c: Math.min(cap, clamp(rel, 0, 1) * room), h, l };
 }
 
-/**
- * Picks a near-white or near-black text colour that meets `minContrast` on a
- * background.
- */
 export function onColorFor(
   background: OklchColor,
   minContrast = DEFAULT_MIN_CONTRAST,

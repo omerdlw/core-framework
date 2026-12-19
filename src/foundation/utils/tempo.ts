@@ -1,18 +1,9 @@
 import { isPlainObject } from "./object";
 
-/**
- * A cubic-bezier easing as four control values.
- */
 export type MotionEase = readonly [number, number, number, number];
 
-/**
- * How reduced-motion preference is applied: follow the user, always, or never.
- */
 export type ReducedMotionPolicy = "user" | "always" | "never";
 
-/**
- * Spring transition settings.
- */
 export interface MotionSpring {
   readonly type?: "spring";
   readonly stiffness?: number;
@@ -22,9 +13,6 @@ export interface MotionSpring {
   readonly visualDuration?: number;
 }
 
-/**
- * Motion tokens as written by the app: tempo, policy, durations, easings and springs.
- */
 export interface MotionTokensInput {
   readonly tempo?: number;
   readonly reducedMotion?: ReducedMotionPolicy;
@@ -34,9 +22,6 @@ export interface MotionTokensInput {
   readonly still?: Readonly<Record<string, unknown>>;
 }
 
-/**
- * Motion tokens with `tempo` and `reducedMotion` resolved to concrete values.
- */
 export type MotionTokens<T extends MotionTokensInput = MotionTokensInput> =
   Readonly<
     Omit<T, "tempo" | "reducedMotion"> & {
@@ -58,9 +43,6 @@ const TIME_KEYS = [
 
 const INSTANT = Object.freeze({ type: "tween" as const, duration: 0 });
 
-/**
- * Validates and freezes motion tokens, applying defaults for tempo and policy.
- */
 export function defineMotion<T extends MotionTokensInput>(
   tokens: T,
 ): MotionTokens<T> {
@@ -75,9 +57,6 @@ export function defineMotion<T extends MotionTokensInput>(
   });
 }
 
-/**
- * The tempo and reduced-motion state used to retime transitions.
- */
 export interface MotionClock {
   readonly tempo: number;
   readonly reduced: boolean;
@@ -110,8 +89,6 @@ function retimeTransition(value: Plain, clock: MotionClock): Plain {
   for (const [key, entry] of Object.entries(value)) {
     next[key] = isPlainObject(entry) ? retimeNode(entry, clock) : entry;
   }
-  // Durations scale with tempo. Spring stiffness and damping are scaled so the
-  // spring's timing follows tempo while its damping ratio stays the same.
   for (const key of TIME_KEYS) {
     if (typeof value[key] === "number") next[key] = value[key] * tempo;
   }
@@ -136,10 +113,6 @@ function retimeNode(value: unknown, clock: MotionClock): unknown {
   return next;
 }
 
-/**
- * Scales every transition inside a value by the clock's tempo, or replaces
- * them with the still transition when motion is reduced.
- */
 export function retime<T>(value: T, clock: MotionClock): T {
   if (clock.tempo === NEUTRAL_TEMPO && !clock.reduced) return value;
   return retimeNode(value, clock) as T;
@@ -159,10 +132,6 @@ function retimeSeconds(value: unknown, clock: MotionClock): unknown {
   return next;
 }
 
-/**
- * Like `retime`, for a module motion object whose `timings` entry is in
- * plain seconds.
- */
 export function retimeModuleMotion<M>(motion: M, clock: MotionClock): M {
   if (clock.tempo === NEUTRAL_TEMPO && !clock.reduced) return motion;
   if (!isPlainObject(motion)) return retime(motion, clock);

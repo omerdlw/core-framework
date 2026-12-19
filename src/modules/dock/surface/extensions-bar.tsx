@@ -10,7 +10,6 @@ import { isValidComponentType } from "../utils";
 import { SurfaceExtensionsContext } from "./context";
 import { normalizeSurfaceExtension } from "./helpers";
 
-// Stable subscribe for when no store is mounted.
 const NOOP_SUBSCRIBE = () => () => {};
 
 function renderExtensionContent(ext: NormalizedSurfaceExtension) {
@@ -129,7 +128,6 @@ function useDockSurfaceExtensionsBarModel({
 }) {
   const store = use(SurfaceExtensionsContext)?.extensions ?? null;
   const surfaceId = activeItem?.surfaceId || "active";
-  // store.subscribe is a stable class-field arrow.
   const subscribe = store?.subscribe ?? NOOP_SUBSCRIBE;
   const getSnapshot = () =>
     store ? store.getExtensionsForSurface(surfaceId) : [];

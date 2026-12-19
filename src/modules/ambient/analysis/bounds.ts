@@ -9,18 +9,13 @@ export interface Bounds {
 }
 
 const ALPHA_THRESHOLD = 128;
-/** A bar is dark on average and never bright. */
 const BAR_MEAN_LIGHTNESS = 0.12;
 const BAR_MAX_LIGHTNESS = 0.2;
-/** Letterbox bars are searched for only within this share of each side. */
 const MAX_BAR_SHARE = 0.22;
 
 const lightnessAt = (data: ArrayLike<number>, index: number) =>
   srgbToOklab(data[index], data[index + 1], data[index + 2])[0];
 
-/**
- * Finds the content rectangle of an image, ignoring dark letterbox bars.
- */
 export function findContentBounds({
   data,
   height,

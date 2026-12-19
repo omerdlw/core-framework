@@ -28,26 +28,16 @@ export type RegistryUnregisterFn = <
   sourceOrOptions?: RegistrySourceOrOptions,
 ) => void;
 
-/**
- * The register and unregister functions available inside a batch.
- */
 export interface RegistryQueue {
   register: RegistryRegisterFn;
   unregister: RegistryUnregisterFn;
 }
 
-/**
- * A pending delayed cleanup that can be cancelled.
- */
 export interface RegistryCleanupTimer {
   cancelled: boolean;
   timerId: ReturnType<typeof setTimeout> | null;
 }
 
-/**
- * Everything needed to apply a page config to the registry for one component
- * instance.
- */
 export interface RegistryApplyContext extends RegistryQueue {
   batch: (executor: (queue: RegistryQueue) => void) => number;
   cleanupScope: Map<string, RegistryCleanupTimer>;
@@ -56,10 +46,6 @@ export interface RegistryApplyContext extends RegistryQueue {
   pathname: string;
 }
 
-/**
- * Outcome of a transaction: its status and how many operations were queued and
- * applied.
- */
 export interface RegistryTransactionResult {
   applied?: number;
   queued?: number;
@@ -67,18 +53,12 @@ export interface RegistryTransactionResult {
   traceId: string;
 }
 
-/**
- * Reference to one operation queued in a transaction.
- */
 export interface RegistryTransactionRef {
   index: number;
   status: "open" | "committed" | "rolled-back" | "queued";
   traceId: string;
 }
 
-/**
- * The register and unregister functions available inside a transaction.
- */
 export interface RegistryTransactionQueue {
   register: (
     type: string,
@@ -94,10 +74,6 @@ export interface RegistryTransactionQueue {
   ) => RegistryTransactionRef;
 }
 
-/**
- * The registry store: register, unregister, batch, transaction and snapshot
- * reads.
- */
 export interface RegistryStore {
   batch: (executor: (queue: RegistryQueue) => void) => number;
   dispose: (operation: RegisterOperation, reason?: string) => boolean;

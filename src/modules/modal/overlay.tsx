@@ -19,10 +19,6 @@ import {
 import { getModalLabel } from "./state";
 import type { ModalComponent, ModalEntry, ModalPosition } from "./types";
 
-/**
- * Renders the open modal stack, with backdrop, in a portal on the document body.
- * Mounted once by the modal module as the app overlay.
- */
 export function Modal() {
   const {
     closeModal,

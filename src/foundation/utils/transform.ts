@@ -1,5 +1,4 @@
 const MS_PER_SECOND = 1000;
-// Scale is rounded to three decimals so transforms stay stable between frames.
 const SCALE_PRECISION = 1000;
 
 function numberOf(value: unknown, fallback: number): number {
@@ -14,9 +13,6 @@ function numberOf(value: unknown, fallback: number): number {
   return Number.isFinite(number) ? number : fallback;
 }
 
-/**
- * Builds a `translate3d` + `scale` transform string from numbers or motion values.
- */
 export function gpuTransform(
   y: unknown = 0,
   scale: unknown = 1,
@@ -29,18 +25,12 @@ export function gpuTransform(
   return `translate3d(${translateX}px, ${translateY}px, 0) scale(${scaleValue})`;
 }
 
-/**
- * Converts a motion easing (cubic-bezier tuple or CSS keyword) to a CSS value.
- */
 export function cssEasing(ease: unknown): string {
   if (Array.isArray(ease)) return `cubic-bezier(${ease.join(", ")})`;
   if (typeof ease === "string" && ease.trim()) return ease;
   return "ease";
 }
 
-/**
- * Builds a CSS `transition` entry for one property from a motion transition.
- */
 export function cssTransition(
   property: string,
   transition: { duration?: number; delay?: number; ease?: unknown },

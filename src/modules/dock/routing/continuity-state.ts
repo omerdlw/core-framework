@@ -176,7 +176,6 @@ function recordContinuityEntry(
   return { ...currentState, entries: nextEntries };
 }
 
-/** Reducer for the continuity state: entries per path and return handoffs. */
 export function dockContinuityReducer(
   state: DockContinuityState | null | undefined,
   action: DockContinuityAction | null | undefined,

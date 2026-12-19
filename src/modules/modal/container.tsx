@@ -26,10 +26,6 @@ function resolveContentHeight(
   return hasHeightConstraint(className) ? undefined : "capped";
 }
 
-/**
- * Standard modal body: an optional header and footer row around the content,
- * laid out for the modal's position.
- */
 export function ModalContainer({
   bodyClassName,
   children,

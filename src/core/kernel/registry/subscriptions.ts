@@ -25,7 +25,6 @@ function getOrCreateKeyListeners(
   return getOrInsert(listeners, key, () => new Set());
 }
 
-/** Groups the keys touched by the operations under their registry type. */
 export function collectChangedKeys(
   operations: RegistryOperation[],
   isValidTarget: (type: string, key: unknown) => boolean,
@@ -43,10 +42,6 @@ export function collectChangedKeys(
   return changedKeysByType;
 }
 
-/**
- * Keeps per-type and per-key listeners and notifies the ones whose entries
- * differ between two registry states.
- */
 export function createListenerRegistry() {
   const listenersByType = new Map<string, KeyListeners>();
 

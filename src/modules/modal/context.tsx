@@ -20,17 +20,11 @@ import type {
   ModalState,
 } from "./types";
 
-/**
- * Value of `ModalContext`: the modal state store and the actions.
- */
 export interface ModalContextValue {
   actions: ModalActions;
   store: ExternalStore<ModalState>;
 }
 
-/**
- * React context carrying the modal store and actions; null outside a provider.
- */
 export const ModalContext = getOrCreateGlobalContext<ModalContextValue | null>(
   "ModalContext",
   null,
@@ -41,10 +35,6 @@ interface PendingModal {
   resolve: (result?: unknown) => void;
 }
 
-/**
- * Runs a modal's onClose and reports its failure, sync or async. Module level:
- * the compiler cannot lower optional chaining inside a try block.
- */
 function runOnClose(
   onClose: ((result: unknown) => unknown) | undefined,
   result: unknown,
@@ -59,10 +49,6 @@ function runOnClose(
   }
 }
 
-/**
- * Owns the modal stack and resolves each `openModal` promise when its modal closes.
- * Optionally mounts a renderer next to its children.
- */
 export function ModalProvider({
   children,
   modalRenderer: ModalRenderer = null,
@@ -75,7 +61,6 @@ export function ModalProvider({
   const pendingRef = useRef<Map<number, PendingModal>>(new Map());
   const modalIdRef = useRef(0);
 
-  // stable identity: part of the modal actions consumers hold by reference
   const syncModalStack = useCallback(
     (nextStack: ModalEntry[]) => {
       modalStackRef.current = nextStack;
@@ -84,7 +69,6 @@ export function ModalProvider({
     [store],
   );
 
-  // stable identity: part of the modal actions consumers hold by reference
   const settleModal = useCallback((modalId: number, result: unknown) => {
     const pending = pendingRef.current.get(modalId);
     if (!pending) return;
@@ -94,7 +78,6 @@ export function ModalProvider({
     pending.resolve(result);
   }, []);
 
-  // stable identity: part of the modal actions consumers hold by reference
   const openModal = useCallback<ModalActions["openModal"]>(
     (modalInput, options = {}) => {
       if (!modalInput) return Promise.resolve(null);
@@ -122,7 +105,6 @@ export function ModalProvider({
     [syncModalStack],
   );
 
-  // stable identity: part of the modal actions consumers hold by reference
   const closeModal = useCallback<ModalActions["closeModal"]>(
     (result = null, targetModalId = null) => {
       const stack = modalStackRef.current;
@@ -135,7 +117,6 @@ export function ModalProvider({
     [settleModal, syncModalStack],
   );
 
-  // stable identity: part of the modal actions consumers hold by reference
   const closeAllModals = useCallback<ModalActions["closeAllModals"]>(
     (result = null) => {
       const stack = modalStackRef.current;
@@ -147,13 +128,11 @@ export function ModalProvider({
     [settleModal, syncModalStack],
   );
 
-  // stable identity: part of the public hook contract (useModalActions)
   const actionsValue = useMemo<ModalActions>(
     () => ({ closeAllModals, closeModal, openModal }),
     [openModal, closeModal, closeAllModals],
   );
 
-  // stable identity: consumers subscribe by reference
   const contextValue = useMemo<ModalContextValue>(
     () => ({ actions: actionsValue, store }),
     [actionsValue, store],
