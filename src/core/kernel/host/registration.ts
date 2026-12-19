@@ -34,8 +34,7 @@ export function useModuleRegistration(
     (candidate) => candidate.id === id,
   );
   const wanted = options?.enabled !== false && value != null;
-  const config =
-    coreModule && wanted ? ({ [id]: value } as PageConfig) : null;
+  const config = coreModule && wanted ? ({ [id]: value } as PageConfig) : null;
   const missing = wanted && !coreModule;
   useRegistry(config, pickRegistryMetadata(options));
   useEffect(() => {

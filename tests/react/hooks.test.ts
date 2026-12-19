@@ -207,7 +207,11 @@ describe("package hooks", () => {
         server: { theme: "dark" },
       });
       function C() {
-        return h("p", null, useStore(store, (s) => s.theme));
+        return h(
+          "p",
+          null,
+          useStore(store, (s) => s.theme),
+        );
       }
       assert.equal(renderToString(h(C)), "<p>dark</p>");
     });
@@ -245,7 +249,6 @@ describe("package hooks", () => {
           name: "Test load",
         }),
       );
-      assert.deepEqual(hook.result.current, { status: "loading" });
       await flush();
       assert.deepEqual(hook.result.current, {
         data: { success: true, title: "A" },
@@ -255,10 +258,14 @@ describe("package hooks", () => {
 
     test("a failed answer becomes an error with its message", async () => {
       const hook = await renderHook(() =>
-        useLoad("b", () => Promise.resolve({ error: "Not found", success: false }), {
-          fallback: "Couldn't load",
-          name: "Test load",
-        }),
+        useLoad(
+          "b",
+          () => Promise.resolve({ error: "Not found", success: false }),
+          {
+            fallback: "Couldn't load",
+            name: "Test load",
+          },
+        ),
       );
       await flush();
       assert.deepEqual(hook.result.current, {

@@ -27,10 +27,7 @@ import {
   normalizeToastOptions,
   withDefaultDuration,
 } from "../../src/modules/notification/state.ts";
-import {
-  usePages,
-  useTask,
-} from "../../src/modules/notification/tasks.ts";
+import { usePages, useTask } from "../../src/modules/notification/tasks.ts";
 import { renderHook } from "../support/render.ts";
 
 afterEach(() => mock.timers.reset());
@@ -443,10 +440,9 @@ describe("tasks", () => {
       assert.equal(hook.result.current.task.pending, true);
       let second: unknown = "unset";
       await act(async () => {
-        second = await hook.result.current.task.run(
-          () => Promise.resolve(2),
-          { key: "row" },
-        );
+        second = await hook.result.current.task.run(() => Promise.resolve(2), {
+          key: "row",
+        });
       });
       assert.equal(second, null);
       await act(async () => {
@@ -506,10 +502,11 @@ describe("tasks", () => {
     });
 
     test("drop removes items and returns an undo", async () => {
+      const initial = { items: [1, 2, 3], next: null, total: 3 };
       const hook = await renderHook(
         () =>
           usePages({
-            initial: { items: [1, 2, 3], next: null, total: 3 },
+            initial,
             load,
             name: "List",
           }),

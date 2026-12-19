@@ -1,6 +1,6 @@
-import { isSafeInternalHref } from "@/core/navigation/utils";
 import { isValidElement } from "react";
 
+import { isSafeInternalHref } from "@/core/navigation/utils";
 import { isPlainObject } from "@/foundation/utils";
 
 import { DOCK_FOCUS_RESTORE_BLOCKED_REASONS } from "../constants";

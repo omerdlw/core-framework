@@ -451,7 +451,10 @@ describe("module host", () => {
       });
       const rendered = await view;
       assert.equal(warn.mock.callCount(), 1);
-      assert.match(String(warn.mock.calls[0].arguments[1]), /"absent" is not installed/);
+      assert.match(
+        String(warn.mock.calls[0].arguments[1]),
+        /"absent" is not installed/,
+      );
       await rendered.unmount();
     });
 

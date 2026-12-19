@@ -6,8 +6,8 @@ import {
   defineModule,
   type PageConfig,
   type PageModuleApi,
+  useModuleState,
 } from "@/core/kernel";
-import { useOptionalBackgroundState } from "@/modules/background";
 
 import { AmbientContext, AmbientProvider } from "./context";
 import { useAmbientTheme } from "./hooks";
@@ -60,8 +60,10 @@ function useAmbientPage(
   slice: AmbientPageSlice | null,
   page: PageModuleApi,
 ): AmbientPageApi {
-  const posterUrl = useOptionalBackgroundState(
+  const posterUrl = useModuleState(
+    "background",
     (background) => background.posterUrl,
+    null,
   );
   useAmbientTheme(resolvePageAmbientTheme(slice, posterUrl));
   // stable identity: part of the public hook contract

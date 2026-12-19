@@ -10,6 +10,7 @@ import {
   RegistryProvider,
   usePage,
 } from "../../src/core/kernel/index.ts";
+import { isSafeInternalHref } from "../../src/core/navigation/utils.ts";
 import {
   EVENT_TYPES,
   globalEvents,
@@ -23,10 +24,6 @@ import {
   OVERLAY_STATUS_STORAGE_KEY,
 } from "../../src/modules/dock/constants.ts";
 import { useDockConfig } from "../../src/modules/dock/hooks.ts";
-import {
-  lazySurface,
-  preloadOnIntent,
-} from "../../src/modules/dock/surface/lazy.ts";
 import {
   useDockActions,
   useDockContextActions,
@@ -67,7 +64,6 @@ import {
   getDockLocationKey,
   getDockRoutePathname,
   isPathPrefix,
-  isSafeInternalHref,
   isSamePath,
 } from "../../src/modules/dock/routing/paths.ts";
 import {
@@ -115,6 +111,10 @@ import {
   normalizeSurfaceFlowSnapshot,
   resolveSurfaceFlowReturnHandshake,
 } from "../../src/modules/dock/surface/helpers.ts";
+import {
+  lazySurface,
+  preloadOnIntent,
+} from "../../src/modules/dock/surface/lazy.ts";
 import { normalizeExtensions } from "../../src/modules/dock/surface/normalize.ts";
 import {
   runSurfaceTransition,

@@ -1,9 +1,9 @@
 "use client";
 
-import { isSafeInternalHref } from "@/core/navigation/utils";
 import { useEffect, useRef } from "react";
 
 import type { NavigationActions } from "@/core/navigation/types";
+import { isSafeInternalHref } from "@/core/navigation/utils";
 import { report } from "@/foundation/utils";
 
 import { DOCK_PREFETCH_INTENT_DELAY_MS } from "../constants";

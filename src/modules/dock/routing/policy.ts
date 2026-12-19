@@ -1,4 +1,5 @@
 import { isSafeInternalHref } from "@/core/navigation/utils";
+
 import type {
   DockItem,
   DockRoutePolicy,
