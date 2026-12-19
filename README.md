@@ -219,10 +219,10 @@ The copy is what `npm publish` would ship, so the app sees the real package, wit
 
 ```bash
 npm version 4.2.0
-git push --follow-tags
+git push
 ```
 
-The `v4.2.0` tag starts the Release workflow: it checks the tag against `package.json`, runs `npm run verify` and publishes to npm with provenance. It needs an npm automation token in the repository secret `NPM_TOKEN`.
+Every push to main starts the Release workflow. When the version in `package.json` is not on npm yet, it runs `npm run verify` and publishes it with provenance; otherwise it stops after the check. A `v*` tag or a manual run from the Actions tab does the same. The token is read from the secret `NPM_TOKEN`, either as a repository secret or in the `NPM_TOKEN` environment.
 
 ## License
 
